@@ -28,6 +28,10 @@ import {
   TacticalRadarChart,
   TacticalSparkline,
   TacticalHeatmap,
+  TacticalProgress,
+  TacticalPointCloud,
+  type PointCloudShape,
+  type PointCloudAnimation,
   type TacticalToastItem,
 } from "@/components/obsidian";
 
@@ -83,6 +87,10 @@ export function ComponentDemo({ slug }: { slug: string }) {
       return <SparklineDemo />;
     case "heatmap":
       return <HeatmapDemo />;
+    case "progress":
+      return <ProgressDemo />;
+    case "point-cloud":
+      return <PointCloudDemo />;
     default:
       return null;
   }
@@ -165,6 +173,9 @@ export function ComponentVariantsDemo({ slug }: { slug: string }) {
 
     case "bar-chart":
       return <BarChartVariants />;
+
+    case "progress":
+      return <ProgressVariants />;
 
     default:
       return null;
@@ -863,6 +874,95 @@ function HeatmapDemo() {
         columns={HOURS}
         values={values}
       />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  LOADING & 3D                                                              */
+/* -------------------------------------------------------------------------- */
+
+/** Simulated task: advances, holds at the end, then restarts. */
+function useSimulatedProgress(speed = 0.9) {
+  const [v, setV] = React.useState(12);
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      setV((p) => (p >= 100 ? 0 : Math.min(100, p + speed * (1 + Math.random() * 3))));
+    }, 260);
+    return () => window.clearInterval(id);
+  }, [speed]);
+  return v;
+}
+
+const BOOT_STEPS = [
+  { id: "1", label: "POWER BUS" },
+  { id: "2", label: "SENSOR ARRAY" },
+  { id: "3", label: "CRYPTO ENCLAVE" },
+  { id: "4", label: "UPLINK HANDSHAKE" },
+  { id: "5", label: "TACTICAL OVERLAY" },
+];
+
+function ProgressDemo() {
+  const v = useSimulatedProgress();
+  return (
+    <div className="w-full max-w-xl space-y-6">
+      <TacticalProgress variant="segmented" label="UPLINK TRANSFER" code="TX-04" value={v} etaSeconds={Math.round((100 - v) * 0.6)} />
+      <TacticalProgress variant="chamfer" label="FIRMWARE FLASH" value={v} />
+      <TacticalProgress variant="scan" label="DEEP SECTOR SCAN" indeterminate />
+    </div>
+  );
+}
+
+function ProgressVariants() {
+  const v = useSimulatedProgress(1.4);
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <TacticalCard classification="VARIANT // RULER" code="02">
+        <TacticalProgress variant="ruler" label="CALIBRATION" value={v} />
+      </TacticalCard>
+      <TacticalCard classification="VARIANT // RADIAL" code="03">
+        <div className="flex items-center justify-around gap-4">
+          <TacticalProgress variant="radial" label="SYNC" value={v} size={110} />
+          <TacticalProgress variant="radial" label="SEARCH" indeterminate size={110} />
+        </div>
+      </TacticalCard>
+      <TacticalCard classification="VARIANT // BOOT SEQUENCE" code="04">
+        <TacticalProgress variant="boot" label="SYSTEM BOOT" value={v} steps={BOOT_STEPS} />
+      </TacticalCard>
+      <TacticalCard classification="VARIANT // STATUS" code="05">
+        <div className="space-y-5">
+          <TacticalProgress variant="chamfer" label="BACKUP" value={100} status="success" />
+          <TacticalProgress variant="segmented" label="RELAY SYNC" value={46} status="paused" />
+          <TacticalProgress variant="chamfer" label="KEY ROTATION" value={72} status="error" />
+        </div>
+      </TacticalCard>
+    </div>
+  );
+}
+
+function PointCloudDemo() {
+  const shapes: PointCloudShape[] = ["sphere", "torus", "terrain", "helix", "galaxy"];
+  const [shape, setShape] = React.useState<PointCloudShape>("terrain");
+  const [animation, setAnimation] = React.useState<PointCloudAnimation>("scan");
+  return (
+    <div className="w-full max-w-2xl space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <TacticalTabs
+          value={shape}
+          onValueChange={(id) => setShape(id as PointCloudShape)}
+          items={shapes.map((s, i) => ({ id: s, label: s.toUpperCase(), code: String(i + 1).padStart(2, "0") }))}
+        />
+        <TacticalTabs
+          value={animation}
+          onValueChange={(id) => setAnimation(id as PointCloudAnimation)}
+          items={[
+            { id: "scan", label: "SCAN" },
+            { id: "rotate", label: "ROTATE" },
+            { id: "none", label: "STATIC" },
+          ]}
+        />
+      </div>
+      <TacticalPointCloud shape={shape} animation={animation} description={`${shape} point cloud`} />
     </div>
   );
 }

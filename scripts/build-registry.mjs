@@ -30,6 +30,8 @@ const mapping = [
   { slug: "bar-chart", file: "tactical-bar-chart.tsx", deps: [], extra: ["chart-primitives.tsx"] },
   { slug: "radar-chart", file: "tactical-radar-chart.tsx", deps: [], extra: ["chart-primitives.tsx"] },
   { slug: "sparkline", file: "tactical-sparkline.tsx", deps: [], extra: ["chart-primitives.tsx"] },
+  { slug: "progress", file: "tactical-progress.tsx", deps: [], extra: ["motion.tsx"] },
+  { slug: "point-cloud", file: "tactical-point-cloud.tsx", deps: ["lucide-react"], extra: ["motion.tsx"] },
   { slug: "heatmap", file: "tactical-heatmap.tsx", deps: [], extra: ["chart-primitives.tsx"] },
   { slug: "vector-schematic", file: "vector-schematic.tsx", deps: ["lucide-react"], extra: ["corner-brackets.tsx"] },
   { slug: "schematic-divider", file: "schematic-divider.tsx", deps: [] },

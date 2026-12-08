@@ -29,3 +29,5 @@ export * from "./tactical-radar-chart";
 export * from "./tactical-sparkline";
 export * from "./tactical-heatmap";
 export * from "./motion";
+export * from "./tactical-progress";
+export * from "./tactical-point-cloud";

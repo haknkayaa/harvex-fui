@@ -25,6 +25,7 @@ const slugsWithVariants = new Set([
   "telemetry-meter",
   "line-chart",
   "bar-chart",
+  "progress",
 ]);
 
 export default async function ComponentDocPage({

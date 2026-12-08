@@ -1195,6 +1195,87 @@ export function Example() {
       },
     ],
   },
+  // LOADING & 3D
+  {
+    slug: "progress",
+    name: "TacticalProgress",
+    category: "hud",
+    code: "HUD-07",
+    verb: { tr: "Yükle", en: "Load" },
+    summary: {
+      tr: "6 varyantlı yükleme çubuğu: segmentli, pahlı, tarama, cetvel, boot ve dairesel.",
+      en: "Loading bar in 6 variants: segmented, chamfer, scan, ruler, boot log and radial.",
+    },
+    description: {
+      tr: "Belirli (value/max) ve belirsiz (indeterminate) ilerlemeyi aynı API ile gösterir. Durum (running, paused, success, error), kalan süre (T-mm:ss) ve boot varyantında aşama listesi destekler. Değer değişimleri 320ms'lik kesintisiz geçişle sayılır; ekran okuyucular için doğru progressbar rolü ve değer metni üretir.",
+      en: "One API for determinate (value/max) and indeterminate progress. Supports status (running, paused, success, error), ETA (T-mm:ss), and a staged step list in the boot variant. Value changes interpolate over an interruptible 320ms; emits a correct progressbar role and value text for screen readers.",
+    },
+    usageCode: `import { TacticalProgress } from "@/components/obsidian";
+
+export function Example() {
+  return (
+    <>
+      <TacticalProgress variant="segmented" label="UPLINK TRANSFER" value={64} etaSeconds={42} />
+      <TacticalProgress variant="scan" label="DEEP SCAN" indeterminate />
+      <TacticalProgress
+        variant="boot"
+        label="SYSTEM BOOT"
+        value={58}
+        steps={[
+          { id: "1", label: "POWER BUS" },
+          { id: "2", label: "SENSOR ARRAY" },
+          { id: "3", label: "CRYPTO ENCLAVE" },
+          { id: "4", label: "UPLINK HANDSHAKE" },
+        ]}
+      />
+    </>
+  );
+}`,
+    props: [
+      { name: "variant", type: '"segmented" | "chamfer" | "scan" | "ruler" | "boot" | "radial"', defaultValue: '"chamfer"', description: { tr: "Görsel varyant.", en: "Visual variant." } },
+      { name: "value / max", type: "number", defaultValue: "0 / 100", description: { tr: "Mevcut ilerleme ve üst sınır.", en: "Current progress and upper bound." } },
+      { name: "indeterminate", type: "boolean", defaultValue: "false", description: { tr: "Süresi bilinmeyen işlemler için tarama bloğu.", en: "Travelling scan block for unknown durations." } },
+      { name: "status", type: '"running" | "paused" | "success" | "error"', defaultValue: '"running"', description: { tr: "İşlem durumu; renk ve etiket değişir.", en: "Lifecycle state; changes color and label." } },
+      { name: "label / code / etaSeconds", type: "string / string / number", defaultValue: "undefined", description: { tr: "Başlık, sağ kod ve kalan süre.", en: "Label, right-side code, and ETA." } },
+      { name: "steps", type: "ProgressBootStep[]", defaultValue: "undefined", description: { tr: "Boot varyantında aşama listesi.", en: "Stage list for the boot variant." } },
+      { name: "getValueText", type: "(value, max) => string", defaultValue: '"NN%"', description: { tr: "Görünen ve erişilebilir değer metni.", en: "Visible and accessible value text." } },
+    ],
+  },
+  {
+    slug: "point-cloud",
+    name: "TacticalPointCloud",
+    category: "hud",
+    code: "HUD-08",
+    verb: { tr: "Tara", en: "Scan" },
+    summary: {
+      tr: "Canvas tabanlı animasyonlu nokta bulutu: LIDAR taraması, yörünge ve şekil morph'u.",
+      en: "Animated canvas point cloud: lidar acquisition sweep, orbit, and shape morphing.",
+    },
+    description: {
+      tr: "Küre, torus, arazi, sarmal ve galaksi geometrilerini 1–2px kare noktalarla çizer. Varsayılan davranış tek seferlik bir tarama düzlemiyle noktaları 'elde edip' durmaktır; sürekli dönme için duraklatma kontrolü sunar. Şekil değişince noktalar bulundukları yerden yeni şekle morph olur. Ekran dışındayken ve sekme gizliyken durur, DPR 2 ile sınırlıdır, hareket kapalıyken statik kare çizer.",
+      en: "Renders sphere, torus, terrain, helix, and galaxy geometry as 1–2px square points. By default a single scan plane 'acquires' the points and settles; continuous rotation ships with a pause control. Changing shape morphs points from wherever they are. Pauses offscreen and in hidden tabs, caps DPR at 2, and draws a static frame when motion is off.",
+    },
+    usageCode: `import { TacticalPointCloud } from "@/components/obsidian";
+
+export function Example() {
+  return (
+    <TacticalPointCloud
+      shape="terrain"
+      animation="scan"
+      description="Lidar scan of sector 04 terrain"
+    />
+  );
+}`,
+    props: [
+      { name: "shape", type: '"sphere" | "torus" | "terrain" | "helix" | "galaxy"', defaultValue: '"sphere"', description: { tr: "Geometri; değişince morph olur.", en: "Geometry; morphs on change." } },
+      { name: "animation", type: '"none" | "rotate" | "scan"', defaultValue: '"scan"', description: { tr: "Davranış; geometriden bağımsız.", en: "Behaviour, independent of geometry." } },
+      { name: "loop", type: "boolean", defaultValue: "false", description: { tr: "Taramayı sürekli tekrarlar (duraklatma kontrolü çıkar).", en: "Repeats the sweep (adds a pause control)." } },
+      { name: "count / height", type: "number", defaultValue: "2600 / 320", description: { tr: "Nokta sayısı ve yükseklik.", en: "Point count and height." } },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: { tr: "Sürükleme ve ok tuşlarıyla yörünge.", en: "Drag and arrow-key orbit." } },
+      { name: "description", type: "string", defaultValue: "undefined", description: { tr: "Metin alternatifi; yoksa dekoratif sayılır.", en: "Text alternative; decorative when omitted." } },
+    ],
+  },
+
   // CHARTS & DATA VISUALIZATION
   {
     slug: "line-chart",
