@@ -66,7 +66,7 @@ function RadialDistributionBody({ samples, domain, bins = 40, unit = "ms", label
         <Arc r={r0 - 2} start={START} end={END} tone="ink-3" ends="tick-out" endLength={r1 - r0 + 6} weight="hair" />
         <Arc r={(r0 + r1) / 2} start={START} end={END} tone="ink-5" dash="1 2" weight="hair" />
       </Sequence>
-      <RadialHistogram r0={r0} r1={r1} values={counts} start={START} end={END} barWidth={0.7} tone="ink-3" threshold={Infinity} />
+      <RadialHistogram r0={r0} r1={r1} values={counts} start={START} end={END} barWidth={0.42} tone="ink-4" threshold={Infinity} />
       <path d={cdfD} fill="none" stroke={tone("ink")} strokeWidth={sw("fine")} {...draw(2, 1600)} />
       <AngularIndicator r={r0 - 12} from={toA(mu - sigma)} to={toA(mu + sigma)} label="±1σ" tone="ink-2" extend={3} />
       <RadialPointer angle={toA(mu)} r0={r0 - 6} r1={r1 + 4} variant="split" hub={false} tone="accent" />

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { labelProps, tone, useStroke } from "../core/graphic";
+import { labelProps, tone, useDefId, useStroke } from "../core/graphic";
 import { Sequence } from "../core/motion";
 import { clamp, polar, r2 } from "../core/math";
 import { useHatch } from "../core/defs";
@@ -35,6 +35,7 @@ function CalibrationInstrumentBody({ axes, label = "AXIS CALIBRATION" }: Calibra
   const r = 118;
   const sw = useStroke();
   const hatch = useHatch({ tone: "ink-3", spacing: 2.4 });
+  const clipId = useDefId("plot");
   const plotR = 58;
   const [ax, ay] = axes;
   const px = c + clamp(ax.value / ax.range, -1, 1) * plotR;
@@ -44,6 +45,11 @@ function CalibrationInstrumentBody({ axes, label = "AXIS CALIBRATION" }: Calibra
   return (
     <>
       {hatch.def}
+      <defs>
+        <clipPath id={clipId}>
+          <circle cx={c} cy={c} r={plotR} />
+        </clipPath>
+      </defs>
       <Sequence mode="sweep" stagger={110}>
         {axes.map((a, i) => {
           const mid = i * 120;
@@ -64,7 +70,9 @@ function CalibrationInstrumentBody({ axes, label = "AXIS CALIBRATION" }: Calibra
         })}
         <g>
           <circle cx={c} cy={c} r={plotR} fill="none" stroke={tone("ink-4")} strokeWidth={sw("hair")} />
-          <GeometryGrid x={c - plotR} y={c - plotR} width={plotR * 2} height={plotR * 2} cell={plotR / 5} major={5} tone="ink-5" opacity={0.7} />
+          <g clipPath={`url(#${clipId})`}>
+            <GeometryGrid x={c - plotR} y={c - plotR} width={plotR * 2} height={plotR * 2} cell={plotR / 5} major={5} tone="ink-5" opacity={0.7} />
+          </g>
           <circle cx={c} cy={c} r={tolR} fill="none" stroke={tone("ink-2")} strokeWidth={sw("fine")} strokeDasharray="2 1.5" />
           <Arc r={plotR + 4} start={-30} end={30} tone="ink-4" weight="hair" />
           <Arc r={plotR + 4} start={90} end={150} tone="ink-4" weight="hair" />

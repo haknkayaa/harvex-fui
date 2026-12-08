@@ -12,6 +12,16 @@ Matte obsidian surfaces, hairline 1px architectural framing, 45° chamfer geomet
   - **Overlay & Disclosure:** `TacticalDialog`, `TacticalAccordion`, `TacticalToast`
   - **Tactical HUD & Telemetry:** `RadialReticle`, `TelemetryMeter`, `TacticalGlobe`, `SystemLog`, `VectorSchematic`, `SchematicDivider`, `TacticalBackdrop`, `TacticalPointCloud`
   - **Tactical Charts:** `TacticalLineChart`, `TacticalBarChart`, `TacticalRadarChart`, `TacticalSparkline`, `TacticalHeatmap`
+- **Harvex Graphics Engine (`src/components/harvex/`):** a programmable SVG/canvas layer for cinematic FUI graphics.
+  - `core/`: the `<Graphic>` coordinate space (nestable, transparent, monochrome-safe tone system, stroke weights), math and scales, and a motion layer (`useTween`, `Sequence`, `ScanSweep`, `DataFlow`…) that respects `prefers-reduced-motion` and the FX toggle.
+  - `radial/`: 20 radial primitives (scales, arcs, rings, pointers, readouts, polar grids). `geometry/`: 19 technical primitives (frames, callouts, rulers, measurement lines, grids, connectors). `symbols/`: 60+ original technical glyphs.
+  - `instruments/`: 12 composite radial instruments with typed data (PrecisionAngularScale, DiagnosticRings, CapacityIndicator, OrbitalDataView…).
+  - `scientific/`: 15 visualizations (oscilloscope, spectrum analyzer, waterfall, spectrogram, contour, vector field, correlation matrix, timelines…).
+  - `spatial/`: 14 3D point/particle/mesh components on a shared projection engine; `TacticalPointCloud` accepts external point data.
+  - `geo/`: orthographic, Equal Earth, equirectangular and Mercator maps, globes, great-circle routes, coverage caps and elevation contours on real data.
+  - `composition/`: `Surface` modes (transparent, frameless, instrument, panel, overlay, dense) and `GraphicStack` annotations.
+- **Graphics Atlas (`/tr/atlas`, `/en/atlas`):** a contact sheet of every graphic plus per-entry playgrounds (colour, mono, stroke scale, size, motion, parameters, code and registry install).
+- **Showcases (`/[locale]/examples/*`):** Scientific Analysis, Network Operations, Embedded Diagnostics, Spatial Exploration, Engineering Console.
 - **User-Selectable Matte Accents & Motion Toggle:** Live theme switcher (`Steel`, `Crimson`, `Cobalt`, `Emerald`, `Amber`, or custom hex) powered by `--obs-accent` / `--obs-accent-rgb` CSS tokens plus `FX: ON/OFF` motion control.
 - **Bilingual Documentation (`/tr/docs` & `/en/docs`):** Interactive live previews, copyable code tabs, prop tables, dashboard examples, and `⌘K` search.
 - **Shadcn Registry & AI Ready:** Static registry JSONs in `public/r/` and `/llms.txt`.
@@ -31,4 +41,13 @@ Open `http://localhost:3000` or `http://localhost:3000/tr/docs`.
 node scripts/build-registry.mjs
 npm run typecheck
 npm run build
+npm run test:visual          # Playwright visual + behaviour tests (system Chrome)
+npm run test:visual:update   # refresh snapshots
+npm run geo:data             # regenerate geo datasets
 ```
+
+## Data attribution
+
+- Land, coastlines and borders: [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain), via the `world-atlas` TopoJSON package (ISC).
+- Elevation grid (1°): derived from [Mapzen Terrarium terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS Open Data (sources include ETOPO1 and SRTM; see the tiles' attribution notes).
+- All other sample data is synthetic and deterministic.

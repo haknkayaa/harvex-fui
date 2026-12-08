@@ -40,19 +40,26 @@ const mapping = [
 ];
 
 const allFiles = [];
+const srcRoot = path.join(root, "src");
 
 for (const item of mapping) {
-  const files = [item.file, ...(item.extra ?? [])].map((fileName) => ({
-    path: `components/obsidian/${fileName}`,
-    type: "registry:ui",
-    content: fs.readFileSync(path.join(componentsDir, fileName), "utf8"),
+  const resolved = closure(path.join(componentsDir, item.file));
+  for (const extra of item.extra ?? []) {
+    const dependencies = closure(path.join(componentsDir, extra));
+    resolved.files.push(...dependencies.files);
+    resolved.npm.push(...dependencies.npm);
+  }
+  const files = [...new Set(resolved.files)].map((file) => ({
+    path: path.relative(srcRoot, file).split(path.sep).join("/"),
+    type: file.includes("/lib/") ? "registry:lib" : "registry:ui",
+    content: fs.readFileSync(file, "utf8"),
   }));
 
   const payload = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: `harvex-${item.slug}`,
     type: "registry:ui",
-    dependencies: ["clsx", "tailwind-merge", ...item.deps],
+    dependencies: [...new Set(["clsx", "tailwind-merge", ...item.deps, ...resolved.npm])],
     files,
   };
 
@@ -68,6 +75,77 @@ for (const item of mapping) {
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Harvex graphics layer: one item per graphics file, with the transitive    */
+/*  closure of its local imports, so every item installs standalone.          */
+/* -------------------------------------------------------------------------- */
+
+const harvexDir = path.join(srcRoot, "components/harvex");
+
+function resolveLocal(fromFile, spec) {
+  let base;
+  if (spec.startsWith("@/")) base = path.join(srcRoot, spec.slice(2));
+  else if (spec.startsWith(".")) base = path.resolve(path.dirname(fromFile), spec);
+  else return null;
+  for (const ext of ["", ".tsx", ".ts", "/index.ts", "/index.tsx"]) {
+    const f = base + ext;
+    if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+  }
+  return null;
+}
+
+function closure(entry) {
+  const seen = new Set();
+  const npm = new Set();
+  const visit = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const code = fs.readFileSync(file, "utf8");
+    for (const m of code.matchAll(/(?:import|export)[^"']*?from\s+["']([^"']+)["']/g)) {
+      const spec = m[1];
+      const local = resolveLocal(file, spec);
+      if (local) visit(local);
+      else if (!spec.startsWith(".") && !spec.startsWith("@/") && !["react", "react-dom"].includes(spec)) {
+        npm.add(spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]);
+      }
+    }
+  };
+  visit(entry);
+  return { files: [...seen], npm: [...npm] };
+}
+
+const walk = (dir) =>
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]))
+    : [];
+
+const graphicsItems = [];
+for (const file of walk(harvexDir)) {
+  if (!/\.(tsx|ts)$/.test(file)) continue;
+  const rel = path.relative(harvexDir, file);
+  const name = path.basename(file).replace(/\.(tsx|ts)$/, "");
+  if (name === "index" || name === "base" || name === "types" || rel.startsWith("geo/data/")) continue;
+  if (rel.startsWith("core/") && name !== "motion") continue; // core/motion pulls in the whole core
+  const family = rel.split(path.sep)[0];
+  const slug = family === "core" ? "graphics-core" : `graphics-${family === name ? family : `${family}-${name}`}`;
+  const { files, npm } = closure(file);
+  const payload = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `harvex-${slug}`,
+    type: "registry:ui",
+    dependencies: [...new Set(["clsx", "tailwind-merge", ...npm])],
+    files: files.map((f) => ({
+      path: path.relative(srcRoot, f).split(path.sep).join("/"),
+      type: f.includes("/lib/") ? "registry:lib" : "registry:ui",
+      content: fs.readFileSync(f, "utf8"),
+    })),
+  };
+  fs.writeFileSync(path.join(outDir, `${slug}.json`), JSON.stringify(payload, null, 2) + "\n");
+  graphicsItems.push(slug);
+  for (const f of payload.files) if (!allFiles.some((e) => e.path === f.path)) allFiles.push(f);
+}
+fs.writeFileSync(path.join(outDir, "graphics-index.json"), JSON.stringify(graphicsItems.sort(), null, 2) + "\n");
+
 const bundle = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "harvex-fui",
@@ -81,4 +159,4 @@ fs.writeFileSync(
   JSON.stringify(bundle, null, 2) + "\n"
 );
 
-console.log(`Generated ${mapping.length + 1} registry files in public/r/`);
+console.log(`Generated ${mapping.length + 1} UI + ${graphicsItems.length} graphics registry files in public/r/`);

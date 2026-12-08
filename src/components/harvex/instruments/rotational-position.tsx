@@ -36,17 +36,17 @@ function RotationalPositionBody({ angle, target, rpm = 0, indexMarks = 6, phases
         <DegreeScale r={134} major={30} mid={10} minor={2} labelOffset={5} labelSize={6.5} />
         <RadialTicks r={140} count={360} length={1} tone="ink-5" orientation="out" />
         {target !== undefined ? (
-          <RadialMarkers r={136} orientation="out" size={4} markers={[{ angle: target, shape: "tri", tone: "accent", label: "CMD" }]} labelOffset={1} />
+          <RadialMarkers r={136} orientation="out" size={4} markers={[{ angle: target, shape: "tri", tone: "accent" }]} />
         ) : (
           <g />
         )}
       </Sequence>
       {/* Rotor */}
       <g transform={`rotate(${a} ${c} ${c})`}>
-        <ArcTrack r={100} thickness={10} tone="ink-3" />
+        <ArcTrack r={100} thickness={10} tone="ink-3" fill="ink-5" />
         <RadialSector r0={62} r1={95} start={-5} end={5} hatch tone="ink-2" edges="radial" />
-        <RadialMarkers r={105} orientation="out" size={3.5} markers={Array.from({ length: indexMarks }, (_, i) => ({ angle: (360 / indexMarks) * i, shape: "bar" as const, tone: i === 0 ? ("accent" as const) : ("ink" as const) }))} />
-        <RadialTicks r={95} count={indexMarks * 6} length={3} tone="ink-3" />
+        <RadialMarkers r={95} orientation="in" size={3.4} markers={Array.from({ length: indexMarks }, (_, i) => ({ angle: (360 / indexMarks) * i, shape: "tri" as const, tone: i === 0 ? ("accent" as const) : ("ink-2" as const) }))} />
+        <RadialTicks r={105} count={indexMarks * 12} length={10} every={2} majorLength={10} tone="ink-5" majorTone="ink-4" />
         <circle cx={c} cy={c} r={44} fill="none" stroke={tone("ink-3")} strokeWidth={sw("fine")} />
         {Array.from({ length: 5 }, (_, i) => {
           const [x, y] = polar(c, c, 28, i * 72 + 36);
@@ -59,7 +59,7 @@ function RotationalPositionBody({ angle, target, rpm = 0, indexMarks = 6, phases
         </Spin>
       )}
       {target !== undefined && Math.abs(err) > 0.05 && (
-        <AngularIndicator r={120} from={angle} to={angle + err} label={`Δ${err > 0 ? "+" : "−"}${Math.abs(err).toFixed(1)}°`} tone="accent" extend={4} labelRadius={120} labelAt="end" />
+        <AngularIndicator r={113} from={angle} to={angle + err} label={`Δ${err > 0 ? "+" : "−"}${Math.abs(err).toFixed(1)}°`} tone="accent" extend={4} labelRadius={113} labelAt="end" />
       )}
       {phases.map((p, i) => {
         const [x, y] = polar(c, c, 54, (360 / phases.length) * i);
@@ -76,6 +76,16 @@ function RotationalPositionBody({ angle, target, rpm = 0, indexMarks = 6, phases
       <text x={8} y={28} {...labelProps(11, "ink", 0.02)}>
         {norm.toFixed(1).padStart(5, "0")}°
       </text>
+      {target !== undefined && (
+        <>
+          <text x={W_RP - 8} y={14} textAnchor="end" {...labelProps(5.5, "accent", 0.18)}>
+            COMMAND
+          </text>
+          <text x={W_RP - 8} y={28} textAnchor="end" {...labelProps(11, "ink-2", 0.02)}>
+            {(((target % 360) + 360) % 360).toFixed(1).padStart(5, "0")}°
+          </text>
+        </>
+      )}
       <text x={W_RP - 8} y={W_RP - 22} textAnchor="end" {...labelProps(5.5, "ink-3", 0.18)}>
         ROTOR SPEED
       </text>

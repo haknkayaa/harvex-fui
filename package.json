@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "geo:data": "node scripts/build-geo-data.mjs",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

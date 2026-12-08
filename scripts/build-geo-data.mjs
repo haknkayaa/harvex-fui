@@ -71,6 +71,40 @@ function inRing(lon, lat, ring) {
   }
   return inside;
 }
+/**
+ * Rings that cross the antimeridian are cut there and closed along the ±180°
+ * meridian (or via the pole for rings that wrap one), so planar
+ * point-in-polygon tests see proper closed polygons.
+ */
+function planarize(ring) {
+  const jumps = [];
+  for (let i = 1; i < ring.length; i++) if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) jumps.push(i);
+  if (!jumps.length) return [ring];
+  const n = ring.length;
+  const rot = [];
+  for (let i = 0; i < n; i++) rot.push(ring[(jumps[0] + i) % n]);
+  const pieces = [];
+  let cur = [rot[0]];
+  for (let i = 1; i < n; i++) {
+    if (Math.abs(rot[i][0] - rot[i - 1][0]) > 180) {
+      pieces.push(cur);
+      cur = [];
+    }
+    cur.push(rot[i]);
+  }
+  pieces.push(cur);
+  const edge = (p) => (p[0] > 0 ? 180 : -180);
+  if (jumps.length % 2 === 1) {
+    const all = pieces.flat();
+    const pole = all.reduce((a, p) => a + p[1], 0) / all.length < 0 ? -90 : 90;
+    const first = all[0];
+    const last = all[all.length - 1];
+    return [[...all, [edge(last), last[1]], [edge(last), pole], [-edge(last), pole], [-edge(last), first[1]]]];
+  }
+  return pieces.map((p) => [...p, [edge(p[p.length - 1]), p[p.length - 1][1]], [edge(p[p.length - 1]), p[0][1]]]);
+}
+const planarRings = rings.flatMap(planarize);
+
 const W = 360;
 const H = 180;
 const bits = new Uint8Array((W * H) / 8);
@@ -79,7 +113,7 @@ for (let row = 0; row < H; row++) {
   for (let col = 0; col < W; col++) {
     const lon = -179.5 + col;
     let inside = false;
-    for (const r of rings) if (inRing(lon, lat, r)) inside = !inside;
+    for (const r of planarRings) if (inRing(lon, lat, r)) inside = !inside;
     if (inside) {
       const k = row * W + col;
       bits[k >> 3] |= 1 << (k & 7);

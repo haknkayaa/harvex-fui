@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import { PrecisionAngularScale } from "@/components/harvex/instruments/precision-angular-scale";
 import { PolarChannelMonitor } from "@/components/harvex/instruments/polar-channel-monitor";
 import { CapacityIndicator } from "@/components/harvex/instruments/capacity-indicator";
@@ -17,7 +19,8 @@ import * as S from "@/lib/graphics-samples";
 const spec = S.spectrum();
 
 export default function Lab() {
-  const mono = typeof window !== "undefined" && window.location.search.includes("mono");
+  const [mono, setMono] = React.useState(false);
+  React.useEffect(() => setMono(window.location.search.includes("mono")), []);
   const p = { animate: false, monochrome: mono, size: 330 };
   return (
     <div className="obs-stage min-h-screen p-6">

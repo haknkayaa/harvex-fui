@@ -3,6 +3,17 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useMountCountUp } from "./motion";
+import { Graphic } from "../harvex/core/graphic";
+import { Spin } from "../harvex/core/motion";
+import {
+  Arc,
+  DashedRing,
+  DataArc,
+  DegreeScale,
+  FragmentedRing,
+  RadialMarkers,
+  RadialTicks,
+} from "../harvex/radial/radial";
 
 export interface RadialReticleProps {
   /** Primary numeric metric (0-100) */
@@ -15,6 +26,10 @@ export interface RadialReticleProps {
   className?: string;
 }
 
+/**
+ * Compact radial readout, assembled from Harvex radial primitives:
+ * degree scale → machined fragment ring → value arc → counter-rotating reticle.
+ */
 export function RadialReticle({
   value = 78,
   label = "SONAR LOCK",
@@ -25,11 +40,9 @@ export function RadialReticle({
   className,
 }: RadialReticleProps) {
   const clamped = Math.max(0, Math.min(100, value));
-  const r = 74;
-  const circumference = 2 * Math.PI * r;
-  // Arc and readout sweep up from zero on mount, then ease between values.
-  const shown = useMountCountUp(clamped, 700);
-  const dashOffset = circumference * (1 - shown / 100);
+  // Readout sweeps up from zero on mount, then eases between values.
+  const counted = useMountCountUp(clamped, 700);
+  const shown = animated ? counted : clamped;
 
   return (
     <div
@@ -39,119 +52,20 @@ export function RadialReticle({
       )}
     >
       <div className="relative" style={{ width: size, height: size }}>
-        <svg
-          viewBox="0 0 220 220"
-          className="h-full w-full overflow-visible"
-          aria-label={`${label}: ${clamped}${unit}`}
-        >
-          {/* Outer faint reference circle */}
-          <circle
-            cx="110"
-            cy="110"
-            r="102"
-            fill="none"
-            stroke="rgba(218, 226, 236, 0.10)"
-            strokeWidth="1"
-          />
-
-          {/* 36 calibrated degree ticks */}
-          <g>
-            {Array.from({ length: 36 }).map((_, i) => {
-              const angle = (i * 10 * Math.PI) / 180;
-              const isMajor = i % 3 === 0;
-              const r1 = isMajor ? 92 : 96;
-              const r2 = 102;
-              const x1 = 110 + r1 * Math.cos(angle);
-              const y1 = 110 + r1 * Math.sin(angle);
-              const x2 = 110 + r2 * Math.cos(angle);
-              const y2 = 110 + r2 * Math.sin(angle);
-              return (
-                <line
-                  key={i}
-                  x1={x1.toFixed(2)}
-                  y1={y1.toFixed(2)}
-                  x2={x2.toFixed(2)}
-                  y2={y2.toFixed(2)}
-                  stroke={
-                    isMajor
-                      ? "rgba(218, 226, 236, 0.36)"
-                      : "rgba(218, 226, 236, 0.14)"
-                  }
-                  strokeWidth={isMajor ? "1.2" : "0.8"}
-                />
-              );
-            })}
-          </g>
-
-          {/* Slow rotating segmented technical ring */}
-          <g
-            className={cn(
-              "origin-center",
-              animated && "animate-obs-spin"
-            )}
-            style={{ transformOrigin: "110px 110px" }}
-          >
-            <circle
-              cx="110"
-              cy="110"
-              r="85"
-              fill="none"
-              stroke="var(--obs-accent)"
-              strokeOpacity="0.38"
-              strokeWidth="1"
-              strokeDasharray="28 14 6 14"
-            />
-          </g>
-
-          {/* Value track background */}
-          <circle
-            cx="110"
-            cy="110"
-            r={r}
-            fill="none"
-            stroke="rgba(218, 226, 236, 0.08)"
-            strokeWidth="3"
-          />
-
-          {/* Active dynamic accent telemetry arc */}
-          <circle
-            cx="110"
-            cy="110"
-            r={r}
-            fill="none"
-            stroke="var(--obs-accent)"
-            strokeWidth="3"
-            strokeDasharray={circumference}
-            strokeDashoffset={dashOffset}
-            strokeLinecap="butt"
-            transform="rotate(-90 110 110)"
-          />
-
-          {/* Counter-rotating inner dashed reticle */}
-          <g
-            className={cn(
-              "origin-center",
-              animated && "animate-obs-spin-reverse"
-            )}
-            style={{ transformOrigin: "110px 110px" }}
-          >
-            <circle
-              cx="110"
-              cy="110"
-              r="60"
-              fill="none"
-              stroke="rgba(218, 226, 236, 0.16)"
-              strokeWidth="1"
-              strokeDasharray="3 7"
-            />
-          </g>
-
-          {/* Hairline cardinal crosshairs */}
-          <line x1="110" y1="2" x2="110" y2="20" stroke="rgba(218, 226, 236, 0.35)" strokeWidth="1" />
-          <line x1="110" y1="200" x2="110" y2="218" stroke="rgba(218, 226, 236, 0.35)" strokeWidth="1" />
-          <line x1="2" y1="110" x2="20" y2="110" stroke="rgba(218, 226, 236, 0.35)" strokeWidth="1" />
-          <line x1="200" y1="110" x2="218" y2="110" stroke="rgba(218, 226, 236, 0.35)" strokeWidth="1" />
-        </svg>
+        <Graphic width={220} size={size} animate={animated} title={`${label}: ${clamped}${unit}`} className="h-full w-full">
+          <Arc r={104} tone="ink-5" weight="hair" />
+          <DegreeScale r={102} major={30} mid={10} minor={5} lengths={[8, 5, 2.5]} labels={false} tone="ink-4" majorTone="ink-3" />
+          <Spin period={40}>
+            <FragmentedRing r={88} varied seed={21} fragments={9} coverage={0.6} tone="accent-2" step={1.5} />
+          </Spin>
+          <DataArc r={76} value={clamped} min={0} max={100} start={0} end={360} thickness={3} tone="accent" />
+          <RadialMarkers r={81} orientation="out" size={2.4} markers={[{ angle: 0, shape: "tri", tone: "ink-3" }]} />
+          <Spin period={60} reverse>
+            <DashedRing r={62} dash={1.5} gap={5} tone="ink-4" />
+          </Spin>
+          <RadialTicks r={56} count={24} length={2} tone="ink-5" orientation="in" />
+          <path d="M110 0v14M110 206v14M0 110h14M206 110h14" stroke="var(--hx-ink, #E6E9EE)" strokeOpacity={0.35} strokeWidth={1} />
+        </Graphic>
 
         {/* Center Readout */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">

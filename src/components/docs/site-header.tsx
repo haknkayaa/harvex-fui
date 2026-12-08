@@ -63,9 +63,11 @@ export function SiteHeader({
   const isComponents = pathname.includes("/components/");
   const isExamples = pathname.includes("/examples");
   const isTokens = pathname.endsWith("/design-tokens");
+  const isAtlas = pathname.includes("/atlas");
   const links = [
-    { href: `/${locale}/docs`, label: dict.nav.docs, active: pathname.includes("/docs") && !isComponents && !isTokens },
+    { href: `/${locale}/docs`, label: dict.nav.docs, active: pathname.includes("/docs") && !isComponents && !isTokens && !isAtlas },
     { href: `/${locale}/docs/components/button`, label: dict.nav.components, active: isComponents },
+    { href: `/${locale}/atlas`, label: "Atlas", active: isAtlas },
     { href: `/${locale}/examples`, label: locale === "tr" ? "Örnekler" : "Examples", active: isExamples },
     { href: `/${locale}/docs/design-tokens`, label: dict.nav.tokens, active: isTokens },
   ];

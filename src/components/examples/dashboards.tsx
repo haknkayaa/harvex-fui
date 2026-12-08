@@ -16,6 +16,11 @@ import {
   TelemetryMeter,
   type SystemLogEntry,
 } from "@/components/obsidian";
+import { ScientificAnalysis } from "./showcase-scientific";
+import { NetworkOperations } from "./showcase-network";
+import { EmbeddedDiagnostics } from "./showcase-embedded";
+import { EngineeringConsole } from "./showcase-engineering";
+import { SpatialExploration } from "./showcase-spatial";
 
 /* -------------------------------------------------------------------------- */
 /*  Deterministic sample data (stable across server + client renders)        */
@@ -373,6 +378,16 @@ export function DashboardBySlug({ slug }: { slug: string }) {
       return <ThreatIntelDashboard />;
     case "fleet-telemetry":
       return <FleetTelemetryDashboard />;
+    case "scientific-analysis":
+      return <ScientificAnalysis />;
+    case "network-operations":
+      return <NetworkOperations />;
+    case "embedded-diagnostics":
+      return <EmbeddedDiagnostics />;
+    case "engineering-console":
+      return <EngineeringConsole />;
+    case "spatial-exploration":
+      return <SpatialExploration />;
     default:
       return null;
   }

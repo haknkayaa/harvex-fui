@@ -66,7 +66,8 @@ export function useCountUp(target: number, duration = 240) {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = duration > 0 ? Math.min(1, (now - start) / duration) : 1;
+      // rAF timestamps can precede `start`; clamp so easing never extrapolates.
+      const t = duration > 0 ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
       const v = fromRef.current + (target - fromRef.current) * easeOut(t);
       displayRef.current = v;
       setDisplay(v);

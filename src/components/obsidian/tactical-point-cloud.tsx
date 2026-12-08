@@ -20,8 +20,20 @@ export interface TacticalPointCloudProps {
   animation?: PointCloudAnimation;
   /** Repeat the scan sweep continuously (shows a pause control). */
   loop?: boolean;
-  /** Number of points. ~2–4k is a desktop budget. */
+  /** Number of points. ~2–4k is a desktop budget. Ignored when `points` is set. */
   count?: number;
+  /**
+   * External point data: flat xyz Float32Array or [x, y, z] tuples. Points are
+   * centred and scaled into view. Replaces `shape`; a new array of the same
+   * length morphs from the current positions.
+   */
+  points?: Float32Array | [number, number, number][];
+  /** Perspective (default) or orthographic projection. */
+  projection?: "perspective" | "orthographic";
+  /** Point size in px (default 1.4; near points grow in perspective). */
+  pointSize?: number;
+  /** 0 = flat alpha, 1 = strong depth falloff (default 0.8). */
+  depthAttenuation?: number;
   height?: number;
   /** Allow pointer drag / arrow keys to orbit the camera. */
   interactive?: boolean;
@@ -58,6 +70,30 @@ function buildSeeds(count: number) {
   const seeds = new Float32Array(count * 3);
   for (let i = 0; i < seeds.length; i++) seeds[i] = rnd();
   return seeds;
+}
+
+/** Centre and uniformly scale external points into the view volume. */
+function fitPoints(src: Float32Array | [number, number, number][]): Float32Array {
+  let flat: Float32Array;
+  if (src instanceof Float32Array) flat = src;
+  else {
+    flat = new Float32Array(src.length * 3);
+    src.forEach((p, i) => flat.set([p[0], p[1], p[2]], i * 3));
+  }
+  const n = flat.length / 3;
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++)
+    for (let k = 0; k < 3; k++) {
+      const v = flat[i * 3 + k];
+      if (v < min[k]) min[k] = v;
+      if (v > max[k]) max[k] = v;
+    }
+  const span = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) || 1;
+  const s = 1.84 / span;
+  const out = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) out[i * 3 + k] = (flat[i * 3 + k] - (min[k] + max[k]) / 2) * s;
+  return out;
 }
 
 function buildShape(shape: PointCloudShape, seeds: Float32Array, out: Float32Array) {
@@ -147,7 +183,11 @@ export function TacticalPointCloud({
   shape = "sphere",
   animation = "scan",
   loop = false,
-  count = 2600,
+  count: countProp = 2600,
+  points,
+  projection = "perspective",
+  pointSize = 1.4,
+  depthAttenuation = 0.8,
   height = 320,
   interactive = true,
   description,
@@ -162,6 +202,8 @@ export function TacticalPointCloud({
   const [scanPct, setScanPct] = React.useState(animation === "scan" ? 0 : 100);
 
   const continuous = animation === "rotate" || (animation === "scan" && loop);
+  const external = React.useMemo(() => (points ? fitPoints(points) : null), [points]);
+  const count = external ? external.length / 3 : countProp;
 
   // Mutable renderer state lives outside React state.
   const st = React.useRef({
@@ -193,12 +235,30 @@ export function TacticalPointCloud({
     s.to = new Float32Array(count * 3);
     s.cur = new Float32Array(count * 3);
     s.from = new Float32Array(count * 3);
-    buildShape(shape, s.seeds, s.to);
+    if (external) s.to.set(external);
+    else buildShape(shape, s.seeds, s.to);
     s.cur.set(s.to);
     s.morphStart = -1;
     s.dirty = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
+
+  /* --- New external data of the same length morphs in place -------------- */
+  const firstExternal = React.useRef(true);
+  React.useEffect(() => {
+    const s = st.current;
+    if (firstExternal.current) {
+      firstExternal.current = false;
+      return;
+    }
+    if (!external || !s.cur || !s.from || !s.to || s.cur.length !== external.length) return;
+    s.from.set(s.cur);
+    s.to.set(external);
+    s.morphStart = reduced ? -1 : s.elapsed;
+    if (reduced) s.cur.set(s.to);
+    s.dirty = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [external]);
 
   /* --- Morph to a new shape from wherever points currently are ---------- */
   const firstShape = React.useRef(true);
@@ -209,6 +269,7 @@ export function TacticalPointCloud({
       firstShape.current = false;
       return;
     }
+    if (external) return;
     s.from.set(s.cur);
     buildShape(shape, s.seeds, s.to);
     s.morphStart = reduced ? -1 : s.elapsed;
@@ -301,18 +362,18 @@ export function TacticalPointCloud({
         const z1 = x * sy + z * cy;
         const y2 = y * cp - z1 * sp;
         const z2 = y * sp + z1 * cp;
-        const persp = camD / (camD + z2);
+        const persp = projection === "perspective" ? camD / (camD + z2) : 1;
         const px = cx0 + x1 * scale * persp;
         const py = cy0 - y2 * scale * persp;
         const depth = (1 - z2) / 2; // ~0 far .. ~1 near
 
-        let alpha = 0.18 + depth * 0.62;
+        let alpha = (1 - depthAttenuation) * 0.8 + depthAttenuation * (0.18 + depth * 0.62);
         if (scanning) {
           const dist = y - planeY;
           if (dist < -0.02) alpha *= 0.22; // not yet acquired: faint ghost
           else if (dist < 0.06) alpha = 1; // on the plane
         }
-        const size = persp > 1.05 ? 2 : 1.4;
+        const size = projection === "perspective" && persp > 1.05 ? pointSize * 1.43 : pointSize;
         ctx.globalAlpha = alpha;
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
@@ -388,7 +449,7 @@ export function TacticalPointCloud({
       alive = false;
       cancelAnimationFrame(raf);
     };
-  }, [animation, loop, inView, paused, reduced]);
+  }, [animation, loop, inView, paused, reduced, projection, pointSize, depthAttenuation]);
 
   /* --- Orbit controls ------------------------------------------------------ */
   const onPointerDown = (e: React.PointerEvent) => {
@@ -486,7 +547,7 @@ export function TacticalPointCloud({
         <div className="obs-grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block" />
         <span className="pointer-events-none absolute bottom-2 left-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#545E6C]">
-          {shape} · {count.toLocaleString("en-US")} PTS
+          {external ? "external" : shape} · {count.toLocaleString("en-US")} PTS{projection === "orthographic" ? " · ORTHO" : ""}
         </span>
       </div>
     </div>

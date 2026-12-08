@@ -45,7 +45,7 @@ function PolarDistributionMapBody({ points, maxRange, unit = "km", bins = 36, sc
       <Sequence mode="sweep" stagger={80}>
         <PolarGrid r={R} rings={[1, 2, 3, 4].map((k) => k * ringStep)} max={maxRange} spokes={12} format={(v) => `${Math.round(v)}${v === maxRange ? unit : ""}`} ringLabelAngle={4} />
         <DegreeScale r={R + 4} major={30} mid={10} minor={5} lengths={[5, 3, 1.5]} orientation="out" labels={false} />
-        <RadialHistogram r0={R + 12} r1={R + 30} values={counts} barWidth={0.7} tone="ink-3" threshold={counts[maxBin]} thresholdTone="accent" />
+        <RadialHistogram r0={R + 12} r1={R + 24} values={counts} barWidth={0.5} tone="ink-4" threshold={counts[maxBin]} thresholdTone="accent" />
       </Sequence>
       <RadialSector r0={0} r1={R} start={maxBin * binA} end={(maxBin + 1) * binA} fillOpacity={0.07} edges="radial" tone="accent" weight="hair" />
       {scan && <ScanSweep r1={R} angle={maxBin * binA} trail={28} period={8} tone="ink-3" />}

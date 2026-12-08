@@ -6,6 +6,7 @@ import { dashboardExamples } from "@/lib/dashboard-examples";
 import { LandingConsole } from "@/components/docs/landing-console";
 import { ComponentCardPreview } from "@/components/docs/component-card-preview";
 import { CodeBlock } from "@/components/docs/code-block";
+import { GraphicsShowcase } from "@/components/docs/graphics-showcase";
 import { SiteHeader } from "@/components/docs/site-header";
 import { PageFrame } from "@/components/docs/docs-shell";
 
@@ -58,6 +59,19 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1360px] px-4 sm:px-6">
         <div className="obs-stage overflow-hidden rounded-2xl p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)] sm:p-6">
           <LandingConsole />
+        </div>
+      </section>
+
+      {/* Graphics layer — composite instruments on an open canvas */}
+      <section className="mx-auto max-w-[1360px] px-4 pt-20 sm:px-6">
+        <div className="mb-6 max-w-2xl space-y-2">
+          <h2 className="font-display text-[28px] leading-tight">Grafik motoru</h2>
+          <p className="text-sm leading-relaxed text-site-subtle">
+            Dairesel ve geometrik ilkellerden kurulan, tipli veri alan birleşik enstrümanlar. Şeffaf arka plan, ortak koordinat alanı, monokromda da okunur.
+          </p>
+        </div>
+        <div className="obs-stage overflow-hidden rounded-2xl p-6 sm:p-10">
+          <GraphicsShowcase />
         </div>
       </section>
 

@@ -114,3 +114,125 @@ export function waveform(n: number, seed: number, harmonics: [number, number, nu
     return v + (r() - 0.5) * noise * 2;
   });
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Scientific visualization samples                                          */
+/* -------------------------------------------------------------------------- */
+
+/** Log-spaced analyzer sweep: freq (Hz) and level (dB). */
+export function analyzerSweep(n = 240, seed = 21, range: [number, number] = [20, 20000]) {
+  const r = rng(seed);
+  const freq = Array.from({ length: n }, (_, i) => range[0] * Math.pow(range[1] / range[0], i / (n - 1)));
+  const db = freq.map((f) => {
+    const lf = Math.log10(f);
+    return (
+      -78 +
+      r() * 6 +
+      48 * Math.exp(-((lf - Math.log10(1000)) ** 2) / 0.0012) +
+      30 * Math.exp(-((lf - Math.log10(2000)) ** 2) / 0.0012) +
+      18 * Math.exp(-((lf - Math.log10(3000)) ** 2) / 0.0012) +
+      22 * Math.exp(-((lf - 2.0) ** 2) / 0.08) -
+      8 * (lf - 1.3)
+    );
+  });
+  const peak = db.map((d, i) => Math.max(d, d + 3 + r() * 4 - (i % 7 === 0 ? 0 : 1)));
+  return { freq, db, peak };
+}
+
+/** Successive spectra for a waterfall, newest last, values in dB. */
+export function waterfallFrames(frames = 28, bins = 96, seed = 31) {
+  const r = rng(seed);
+  return Array.from({ length: frames }, (_, t) =>
+    Array.from({ length: bins }, (_, i) => {
+      const x = i / bins;
+      const drift = 0.3 + 0.25 * Math.sin(t / 6);
+      return -76 + r() * 7 + 52 * Math.exp(-((x - drift) ** 2) / 0.0009) + 34 * Math.exp(-((x - 0.68) ** 2) / 0.002) * (t % 9 < 5 ? 1 : 0.25) + 20 * Math.exp(-((x - 0.12) ** 2) / 0.004);
+    })
+  );
+}
+
+/** Calibration-style scatter with errors and a few outliers. */
+export function scatterSample(n = 46, seed = 41) {
+  const r = rng(seed);
+  return Array.from({ length: n }, (_, i) => {
+    const x = 2 + (i / n) * 36 + r() * 1.2;
+    const out = i === 11 || i === 33;
+    return { x, y: 4.2 + 0.86 * x + gauss(r, 0, 1.6) + (out ? (i === 11 ? 9 : -8) : 0), ey: 0.8 + r() * 1.4 };
+  });
+}
+
+/** Symmetric correlation matrix derived from synthetic channels. */
+export function correlationSample(labels = ["TEMP", "PRESS", "FLOW", "VIB", "CURR", "RPM", "HUM"], seed = 51) {
+  const r = rng(seed);
+  const n = 200;
+  const base = Array.from({ length: n }, () => gauss(r));
+  const base2 = Array.from({ length: n }, () => gauss(r));
+  const mix: [number, number][] = [[0.9, 0.1], [0.7, -0.4], [-0.6, 0.5], [0.2, 0.9], [0.8, 0.3], [0.75, 0.2], [-0.5, -0.3]];
+  const ch = mix.slice(0, labels.length).map(([a, b]) => base.map((v, i) => a * v + b * base2[i] + gauss(r, 0, 0.45)));
+  const corr = ch.map((x) =>
+    ch.map((y) => {
+      const mx = x.reduce((s, v) => s + v, 0) / n;
+      const my = y.reduce((s, v) => s + v, 0) / n;
+      let sxy = 0, sxx = 0, syy = 0;
+      for (let i = 0; i < n; i++) {
+        sxy += (x[i] - mx) * (y[i] - my);
+        sxx += (x[i] - mx) ** 2;
+        syy += (y[i] - my) ** 2;
+      }
+      return sxy / Math.sqrt(sxx * syy);
+    })
+  );
+  return { labels, matrix: corr };
+}
+
+/** Wind-rose style stacked shares (16 sectors). */
+export function roseSample(seed = 61) {
+  const r = rng(seed);
+  const shape = (i: number) => 0.4 + Math.exp(-((((i - 10 + 16) % 16) - 0) ** 2) / 6) * 2.2 + Math.exp(-((((i - 3 + 16) % 16)) ** 2) / 3) * 0.9;
+  const classes = ["0–2 m/s", "2–5 m/s", "5–8 m/s", "8–12 m/s", ">12 m/s"];
+  const split = [0.3, 0.32, 0.2, 0.12, 0.06];
+  return classes.map((label, k) => ({ label, values: Array.from({ length: 16 }, (_, i) => Math.round(shape(i) * split[k] * (2.6 + r()) * 10) / 10) }));
+}
+
+/* ---- Showcase generators (fork E) ------------------------------------- */
+
+/**
+ * One spectrogram row (0–1 power per frequency bin) at time step `t`:
+ * a sweeping chirp, a steady tone with AM, a gated burst band and a noise floor.
+ * Deterministic per (t, seed), so a rolling buffer renders identically on SSR.
+ */
+export function spectrogramRow(t: number, cols = 128, seed = 11) {
+  const r = rng(seed * 7919 + t * 104729);
+  const row = new Float32Array(cols);
+  const phase = (t % 120) / 120;
+  const chirp = 0.18 + 0.56 * phase + 0.03 * Math.sin(t / 5);
+  const harmonic = Math.min(0.97, chirp * 1.62);
+  for (let f = 0; f < cols; f++) {
+    const x = f / cols;
+    let v = 0.07 + r() * 0.12 + 0.05 * Math.exp(-x * 4);
+    v += 0.78 * Math.exp(-((x - chirp) ** 2) / 0.00045);
+    v += 0.3 * Math.exp(-((x - harmonic) ** 2) / 0.0004);
+    v += 0.5 * Math.exp(-((x - 0.28) ** 2) / 0.00012) * (0.62 + 0.38 * Math.sin(t / 3));
+    v += 0.36 * Math.exp(-((x - 0.73) ** 2) / 0.004) * (t % 18 < 6 ? 1 : 0.08);
+    row[f] = Math.min(1, v);
+  }
+  return row;
+}
+
+/** Rolling spectrogram buffer: row 0 = newest (t), last row = oldest. */
+export function spectrogramWindow(t: number, rows = 72, cols = 128, seed = 11) {
+  const out = new Float32Array(rows * cols);
+  for (let i = 0; i < rows; i++) out.set(spectrogramRow(t - i, cols, seed), i * cols);
+  return out;
+}
+
+/** Clock / data / chip-select logic traces for a bus capture (0 or 1 levels). */
+export function busCapture(n = 240, seed = 71) {
+  const r = rng(seed);
+  const bits = Array.from({ length: 32 }, () => (r() > 0.5 ? 1 : 0));
+  const cs = Array.from({ length: n }, (_, i) => (i > 18 && i < n - 24 ? 0 : 1));
+  const sck = Array.from({ length: n }, (_, i) => (cs[i] === 0 ? (Math.floor(i / 3) % 2) : 0));
+  const mosi = Array.from({ length: n }, (_, i) => (cs[i] === 0 ? bits[Math.floor((i - 19) / 6) % 32] : 1));
+  const miso = Array.from({ length: n }, (_, i) => (cs[i] === 0 ? bits[(Math.floor((i - 19) / 6) + 7) % 32] : 0));
+  return { cs, sck, mosi, miso };
+}

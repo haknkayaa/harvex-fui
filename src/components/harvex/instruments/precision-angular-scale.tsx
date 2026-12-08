@@ -37,7 +37,7 @@ export interface PrecisionAngularScaleProps {
 
 /**
  * Compass-card instrument: the 360° card rotates under a fixed lubber line,
- * with a ×9 vernier sub-scale magnifying ±10° around the heading.
+ * with a ×4 vernier sub-scale magnifying ±10° around the heading.
  */
 const W_PrecisionAngularScale = 320;
 

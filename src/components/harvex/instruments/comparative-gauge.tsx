@@ -52,20 +52,20 @@ function ComparativeGaugeBody({ a, b, min = 0, max = 100, unit = "", label = "Δ
       {/* Ghost of A on B's side, with the signed span between them. */}
       <path d={radialLine(c, c, r - 8, r + 8, aRight)} stroke={tone("ink-2")} strokeWidth={sw("fine")} strokeDasharray="1.5 1.5" />
       <AngularIndicator r={r - 16} from={Math.min(aRight, bRight)} to={Math.max(aRight, bRight)} label={`${delta >= 0 ? "+" : "−"}${Math.abs(delta).toFixed(1)}`} tone="accent-2" extend={2} labelRadius={r - 30} />
-      <line x1={c} y1={c - 96} x2={c} y2={c + 96} stroke={tone("ink-4")} strokeWidth={sw("hair")} strokeDasharray="0.5 2.5" />
-      <text x={c - 10} y={28} textAnchor="end" {...labelProps(5.5, "ink-3", 0.18)}>
+      <line x1={c} y1={c - 40} x2={c} y2={c - 32} stroke={tone("ink-4")} strokeWidth={sw("hair")} strokeDasharray="0.5 2.5" />
+      <text x={c - 8} y={c - 60} textAnchor="end" {...labelProps(5.5, "ink-3", 0.18)}>
         A · {a.label}
       </text>
-      <text x={c + 10} y={28} {...labelProps(5.5, "accent", 0.18)}>
+      <text x={c + 8} y={c - 60} {...labelProps(5.5, "accent", 0.18)}>
         B · {b.label}
       </text>
-      <text x={c - 10} y={40} textAnchor="end" {...labelProps(9, "ink-2", 0.02)}>
+      <text x={c - 8} y={c - 47} textAnchor="end" {...labelProps(9, "ink-2", 0.02)}>
         {a.value.toFixed(1)}
       </text>
-      <text x={c + 10} y={40} {...labelProps(9, "ink", 0.02)}>
+      <text x={c + 8} y={c - 47} {...labelProps(9, "ink", 0.02)}>
         {b.value.toFixed(1)}
       </text>
-      <TechSymbol name="notation.delta" x={c} y={c - 30} size={10} tone="ink-3" weight="fine" />
+      <TechSymbol name="notation.delta" x={c} y={c - 26} size={10} tone="ink-3" weight="fine" />
       <CenterReadout value={pct} digits={1} unit="%" size={24} sublabel={`${delta >= 0 ? "+" : "−"}${Math.abs(delta).toFixed(2)} ${unit}`} y={c + 2} />
       <text x={c} y={W_CG - 14} textAnchor="middle" {...labelProps(5.5, "ink-3", 0.22)}>
         {label}
