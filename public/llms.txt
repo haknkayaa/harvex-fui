@@ -1,4 +1,4 @@
-# OBSIDIAN FUI
+# HARVEX FUI
 
 > Cinematic Batman / Tactical Steel Sci-Fi UI Kit for React 19 and Tailwind CSS v4.
 > Matte obsidian surfaces, hairline 1px technical framing, 45° chamfer geometry, and cold steel telemetry instrumentation. Zero neon glow, zero arcade game UI clichés.
@@ -13,7 +13,7 @@
 
 ## Shadcn Registry Install
 ```bash
-npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json
+npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json
 ```
 
 ## Components (25)

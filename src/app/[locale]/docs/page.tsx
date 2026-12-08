@@ -50,7 +50,7 @@ export default async function DocsIntroPage({
                 : "Cinematic tactical interface components for React. Copy the file, get exactly what you see in the demo."
             }
             next={{ href: `/${locale}/docs/installation`, title: dict.sidebar.installation }}
-            copyText={`# Obsidian FUI\n\n${dict.intro.lead}`}
+            copyText={`# Harvex FUI\n\n${dict.intro.lead}`}
             labels={{ copyPage: tr ? "Sayfayı kopyala" : "Copy page", copied: dict.docs.copied, source: tr ? "Kaynak" : "Source" }}
           />
           <p className="text-[15px] leading-[1.75] text-site-subtle">{dict.intro.lead}</p>
@@ -89,7 +89,7 @@ export default async function DocsIntroPage({
         <DocSection id="quick-install" title={dict.docs.installCli}>
           <CodeBlock
             compact
-            code="npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json"
+            code="npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json"
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           />

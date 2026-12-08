@@ -45,7 +45,7 @@ export default function HomePage() {
           <div className="max-w-xl">
             <CodeBlock
               compact
-              code="npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json"
+              code="npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json"
               copyLabel={dict.docs.copy}
               copiedLabel={dict.docs.copied}
             />
@@ -106,7 +106,7 @@ export default function HomePage() {
 
       <footer className="border-t border-site-border">
         <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-site-subtle sm:flex-row sm:px-6">
-          <span>Obsidian UI</span>
+          <span>Harvex FUI</span>
           <div className="flex items-center gap-4">
             <Link href="/tr/docs" className="hover:text-site-fg">Türkçe</Link>
             <Link href="/en/docs" className="hover:text-site-fg">English</Link>

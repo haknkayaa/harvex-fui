@@ -3,7 +3,7 @@ import { ObsidianThemeProvider } from "@/components/obsidian";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OBSIDIAN FUI — Tactical Sci-Fi UI Kit for React & Tailwind",
+  title: "HARVEX FUI — Tactical Sci-Fi UI Kit for React & Tailwind",
   description:
     "Matte obsidian surfaces, hairline 1px technical framing, and cold steel telemetry controls. Zero neon, zero game-UI clichés.",
 };

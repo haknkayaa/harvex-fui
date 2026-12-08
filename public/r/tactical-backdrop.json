@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-tactical-backdrop",
+  "name": "harvex-tactical-backdrop",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-system-log",
+  "name": "harvex-system-log",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

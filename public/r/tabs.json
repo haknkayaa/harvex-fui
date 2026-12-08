@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-tabs",
+  "name": "harvex-tabs",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

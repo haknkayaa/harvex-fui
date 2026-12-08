@@ -71,13 +71,13 @@ export default async function InstallationPage({
           <div className="space-y-3">
             <CodeBlock
               compact
-              code="npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json"
+              code="npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json"
               copyLabel={dict.docs.copy}
               copiedLabel={dict.docs.copied}
             />
             <CodeBlock
               compact
-              code="npx shadcn@latest add https://obsidian-fui.dev/r/radial-reticle.json"
+              code="npx shadcn@latest add https://harvex-fui.dev/r/radial-reticle.json"
               copyLabel={dict.docs.copy}
               copiedLabel={dict.docs.copied}
             />
@@ -121,7 +121,7 @@ export function cn(...inputs: ClassValue[]) {
           </p>
           <CodeBlock
             compact
-            code="curl https://obsidian-fui.dev/llms.txt"
+            code="curl https://harvex-fui.dev/llms.txt"
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           />

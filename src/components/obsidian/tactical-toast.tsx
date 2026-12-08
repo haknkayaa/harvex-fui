@@ -45,12 +45,12 @@ export function TacticalToast({
     <div
       role="status"
       className={cn(
-        "relative flex w-full max-w-sm overflow-hidden border border-white/16 bg-[#0B0D11] shadow-2xl",
+        "obs-anim-slide-r relative flex w-full max-w-sm overflow-hidden border border-white/16 bg-[#0B0D11] shadow-2xl",
         className
       )}
     >
       {/* Left vertical telemetry status bar */}
-      <span aria-hidden="true" className={cn("w-1 shrink-0", barColors[severity])} />
+      <span aria-hidden="true" className={cn("obs-anim-grow-y w-1 shrink-0", barColors[severity])} />
 
       <div className="flex-1 px-3.5 py-3 space-y-1">
         <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.15em]">

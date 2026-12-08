@@ -52,18 +52,9 @@ export function TacticalSlider({
         {/* Track Base */}
         <div className="relative h-1.5 w-full border border-white/14 bg-[#090B0E]">
           <div
-            className="h-full bg-[var(--obs-accent)] transition-[width] duration-75"
+            className="obs-anim-grow-x h-full bg-[var(--obs-accent)] transition-[width] duration-75"
             style={{ width: `${pct}%` }}
           />
-        </div>
-
-        {/* Visual Mechanical Handle */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 h-5 w-3 -translate-x-1/2 -translate-y-1/2 border border-[#E6E9EE] bg-[#101319] flex items-center justify-center"
-          style={{ left: `${pct}%` }}
-        >
-          <span className="h-2.5 w-px bg-[var(--obs-accent)]" />
         </div>
 
         {/* Native accessible range overlay */}
@@ -75,14 +66,27 @@ export function TacticalSlider({
           value={current}
           onChange={handleChange}
           aria-label={label ?? "Calibrated slider"}
-          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
         />
+
+        {/* Visual mechanical handle; follows the native input's focus and press state */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute top-1/2 flex h-5 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[#E6E9EE] bg-[#101319]",
+            "transition-[scale] duration-150 peer-active:scale-y-110 motion-reduce:transition-none",
+            "peer-focus-visible:ring-1 peer-focus-visible:ring-[var(--obs-accent)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#060709]"
+          )}
+          style={{ left: `${pct}%` }}
+        >
+          <span className="h-2.5 w-px bg-[var(--obs-accent)]" />
+        </div>
       </div>
 
       {/* Calibrated Tick Ruler */}
       <div
         aria-hidden="true"
-        className="flex items-start justify-between px-0.5"
+        className="obs-anim-fade flex items-start justify-between px-0.5"
       >
         {Array.from({ length: ticks }).map((_, i) => (
           <span

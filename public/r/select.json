@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-select",
+  "name": "harvex-select",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-telemetry-meter",
+  "name": "harvex-telemetry-meter",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

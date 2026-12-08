@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-line-chart",
+  "name": "harvex-line-chart",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

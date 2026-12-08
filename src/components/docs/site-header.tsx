@@ -38,7 +38,7 @@ function AccentPicker({ locale }: { locale: Locale }) {
 export function Wordmark() {
   return (
     <Link href="/" className="flex items-baseline font-display text-[20px] leading-none tracking-tight text-site-fg">
-      <span className="font-light">Obsidian</span>
+      <span className="font-light">Harvex</span>
       <span>FUI</span>
     </Link>
   );

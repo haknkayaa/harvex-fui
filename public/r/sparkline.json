@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-sparkline",
+  "name": "harvex-sparkline",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

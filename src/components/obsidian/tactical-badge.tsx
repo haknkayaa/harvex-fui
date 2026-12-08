@@ -41,7 +41,7 @@ export function TacticalBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] leading-4 select-none",
+        "obs-anim-fade inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] leading-4 select-none",
         variantClasses[variant],
         className
       )}

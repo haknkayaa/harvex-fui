@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-toast",
+  "name": "harvex-toast",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

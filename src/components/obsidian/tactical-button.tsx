@@ -46,6 +46,7 @@ export const TacticalButton = React.forwardRef<
       chamfer = false,
       children,
       disabled,
+      type = "button",
       ...props
     },
     ref
@@ -53,9 +54,10 @@ export const TacticalButton = React.forwardRef<
     return (
       <button
         ref={ref}
+        type={type}
         disabled={disabled}
         className={cn(
-          "group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] transition-colors duration-150 select-none cursor-pointer",
+          "group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] obs-press select-none cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[#060709]",
           "disabled:pointer-events-none disabled:opacity-40",
           variantStyles[variant],

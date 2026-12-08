@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-progress",
+  "name": "harvex-progress",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

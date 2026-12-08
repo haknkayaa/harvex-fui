@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-heatmap",
+  "name": "harvex-heatmap",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

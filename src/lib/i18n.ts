@@ -59,8 +59,8 @@ export const dictionary = {
     },
     intro: {
       eyebrow: "BAŞLARKEN // MİMARİ",
-      title: "Obsidian FUI",
-      lead: "Obsidian FUI; Batman filmlerindeki taktik analiz terminalleri ve endüstriyel vektör FUI sistemlerinden ilham alan, React 19 ve Tailwind CSS v4 tabanlı açık kaynaklı bileşen kütüphanesidir.",
+      title: "Harvex FUI",
+      lead: "Harvex FUI; Batman filmlerindeki taktik analiz terminalleri ve endüstriyel vektör FUI sistemlerinden ilham alan, React 19 ve Tailwind CSS v4 tabanlı açık kaynaklı bileşen kütüphanesidir.",
       principlesTitle: "Tasarım İlkeleri",
       principles: [
         {
@@ -91,7 +91,7 @@ export const dictionary = {
     install: {
       eyebrow: "BAŞLARKEN // KURULUM",
       title: "Kurulum",
-      lead: "Obsidian FUI bileşenlerini shadcn CLI ile tek komutta ekleyebilir veya kaynak dosyalarını doğrudan projenize kopyalayabilirsiniz.",
+      lead: "Harvex FUI bileşenlerini shadcn CLI ile tek komutta ekleyebilir veya kaynak dosyalarını doğrudan projenize kopyalayabilirsiniz.",
       reqTitle: "Gereksinimler",
       reqs: [
         "React 19 (Next.js 15+, Vite veya React Router)",
@@ -171,8 +171,8 @@ export const dictionary = {
     },
     intro: {
       eyebrow: "GETTING STARTED // ARCHITECTURE",
-      title: "Obsidian FUI",
-      lead: "Obsidian FUI is an open-source React 19 and Tailwind CSS v4 component library inspired by Batman's tactical command interfaces and precision vector FUI drafting systems.",
+      title: "Harvex FUI",
+      lead: "Harvex FUI is an open-source React 19 and Tailwind CSS v4 component library inspired by Batman's tactical command interfaces and precision vector FUI drafting systems.",
       principlesTitle: "Design Principles",
       principles: [
         {
@@ -203,7 +203,7 @@ export const dictionary = {
     install: {
       eyebrow: "GETTING STARTED // SETUP",
       title: "Installation",
-      lead: "Install Obsidian FUI components with one shadcn CLI command or copy the source files directly into your workspace.",
+      lead: "Install Harvex FUI components with one shadcn CLI command or copy the source files directly into your workspace.",
       reqTitle: "Requirements",
       reqs: [
         "React 19 (Next.js 15+, Vite, or React Router)",
@@ -212,7 +212,7 @@ export const dictionary = {
         "Configured @/ import alias",
       ],
       cliTitle: "Install via Shadcn Registry",
-      cliDesc: "Install the entire Obsidian FUI set or add individual components on demand:",
+      cliDesc: "Install the entire Harvex FUI set or add individual components on demand:",
       manualTitle: "Manual Setup",
       manualDesc:
         "1. Install helper dependencies, 2. Copy the Obsidian CSS tokens from `src/app/globals.css`, 3. Drop any component file from `src/components/obsidian/` into your project.",

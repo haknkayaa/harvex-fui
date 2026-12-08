@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-button-group",
+  "name": "harvex-button-group",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

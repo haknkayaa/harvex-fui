@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-card",
+  "name": "harvex-card",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

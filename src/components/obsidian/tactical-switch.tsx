@@ -66,8 +66,9 @@ export function TacticalSwitch({
         className="group inline-flex items-center gap-2.5 cursor-pointer select-none focus-visible:outline-none"
       >
         <span
+          key={isChecked ? "on" : "off"}
           className={cn(
-            "font-mono text-[10px] uppercase tracking-[0.14em] transition-colors w-16 text-right",
+            "obs-anim-fade font-mono text-[10px] uppercase tracking-[0.14em] w-16 text-right",
             isChecked ? "text-[var(--obs-accent)]" : "text-[#545E6C]"
           )}
         >
@@ -90,7 +91,7 @@ export function TacticalSwitch({
           />
           <span
             className={cn(
-              "relative z-10 h-4 w-5 border transition-transform duration-150",
+              "relative z-10 h-4 w-5 border transition-[translate,background-color,border-color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
               isChecked
                 ? "translate-x-[22px] border-[#E6E9EE] bg-[#E6E9EE]"
                 : "translate-x-0 border-white/25 bg-[#1B2029]"

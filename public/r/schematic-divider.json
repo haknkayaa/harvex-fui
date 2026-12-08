@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-schematic-divider",
+  "name": "harvex-schematic-divider",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

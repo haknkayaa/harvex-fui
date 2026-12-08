@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-input",
+  "name": "harvex-input",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

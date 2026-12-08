@@ -50,7 +50,7 @@ for (const item of mapping) {
 
   const payload = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: `obsidian-${item.slug}`,
+    name: `harvex-${item.slug}`,
     type: "registry:ui",
     dependencies: ["clsx", "tailwind-merge", ...item.deps],
     files,
@@ -70,14 +70,14 @@ for (const item of mapping) {
 
 const bundle = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
-  name: "obsidian-fui",
+  name: "harvex-fui",
   type: "registry:ui",
   dependencies: ["clsx", "tailwind-merge", "lucide-react"],
   files: allFiles,
 };
 
 fs.writeFileSync(
-  path.join(outDir, "obsidian-fui.json"),
+  path.join(outDir, "harvex-fui.json"),
   JSON.stringify(bundle, null, 2) + "\n"
 );
 

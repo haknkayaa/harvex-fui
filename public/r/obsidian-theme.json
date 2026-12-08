@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-obsidian-theme",
+  "name": "harvex-obsidian-theme",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

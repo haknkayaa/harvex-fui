@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-accordion",
+  "name": "harvex-accordion",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

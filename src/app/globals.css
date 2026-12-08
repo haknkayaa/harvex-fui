@@ -463,6 +463,16 @@ body {
   to   { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes obs-drop {
+  from { opacity: 0; transform: scaleY(0.92) translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes obs-pop {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
 @keyframes obs-nudge-x {
   0%, 100% { transform: translateX(0); }
   50%      { transform: translateX(3px); }
@@ -487,33 +497,44 @@ body {
 
 /* --- Utilities ----------------------------------------------------------- */
 
-.obs-anim-frame   { animation: obs-frame-open var(--obs-dur-slow) var(--obs-ease-servo) both; }
-.obs-anim-rise    { animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) both; }
-.obs-anim-flicker { animation: obs-flicker-in 600ms steps(1, end) both; animation-timing-function: linear; }
-.obs-anim-fade    { animation: obs-fade-in var(--obs-dur-base) ease-out both; }
-.obs-anim-slide-r { animation: obs-slide-in-right var(--obs-dur-base) var(--obs-ease-servo) both; }
+/* Entrance utilities use fill-mode "backwards": the start state applies during
+   any delay, and nothing lingers afterwards. A persisted transform/clip-path
+   would create containing blocks and clip popovers inside panels. */
+.obs-anim-frame   { animation: obs-frame-open var(--obs-dur-slow) var(--obs-ease-servo) backwards; }
+.obs-anim-rise    { animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) backwards; }
+.obs-anim-flicker { animation: obs-flicker-in 600ms linear backwards; }
+.obs-anim-fade    { animation: obs-fade-in var(--obs-dur-base) ease-out backwards; }
+.obs-anim-slide-r { animation: obs-slide-in-right var(--obs-dur-base) var(--obs-ease-servo) backwards; }
+.obs-anim-drop    { animation: obs-drop var(--obs-dur-fast) var(--obs-ease-servo) backwards; transform-origin: top; }
+.obs-anim-pop     { animation: obs-pop var(--obs-dur-base) var(--obs-ease-servo) backwards; }
 .obs-anim-nudge   { animation: obs-nudge-x 1.6s ease-in-out infinite; }
 .obs-anim-blink   { animation: obs-blink-step 1s steps(1, end) infinite; }
 
 .obs-anim-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  animation: obs-stroke-draw var(--obs-dur-boot) var(--obs-ease-servo) both;
+  animation: obs-stroke-draw var(--obs-dur-boot) var(--obs-ease-servo) backwards;
 }
 
 .obs-anim-grow-y {
   transform-box: fill-box;
   transform-origin: bottom;
-  animation: obs-grow-y var(--obs-dur-slow) var(--obs-ease-servo) both;
+  animation: obs-grow-y var(--obs-dur-slow) var(--obs-ease-servo) backwards;
 }
 
 .obs-anim-grow-x {
   transform-box: fill-box;
   transform-origin: left;
-  animation: obs-grow-x var(--obs-dur-slow) var(--obs-ease-servo) both;
+  animation: obs-grow-x var(--obs-dur-slow) var(--obs-ease-servo) backwards;
+}
+/* Indicator bars that grow out from their centre (tabs, selections). */
+.obs-anim-grow-c {
+  transform-origin: center;
+  animation: obs-grow-x var(--obs-dur-base) var(--obs-ease-servo) backwards;
 }
 
-/* Boot scan: a single hairline sweeps over the element once on mount. */
+/* Boot scan: a single hairline sweeps over the element once on mount.
+   Invisible at rest so the kill switches leave no stray line behind. */
 .obs-anim-scan {
   position: relative;
 }
@@ -523,30 +544,61 @@ body {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
+  opacity: 0;
   background: linear-gradient(90deg, transparent, rgb(var(--obs-accent-rgb) / 0.7), transparent);
-  animation: obs-scan-once var(--obs-dur-boot) var(--obs-ease-snap) both;
+  animation: obs-scan-once var(--obs-dur-boot) var(--obs-ease-snap);
 }
 
 /* Children reveal in sequence: set --i on each child. */
 .obs-stagger > * {
-  animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) both;
+  animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) backwards;
   animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Mechanical 1px press for clickable controls. */
+.obs-press {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--obs-dur-fast);
+  transition-timing-function: var(--obs-ease-snap);
+}
+.obs-press:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Disclosure body: animates grid rows 0fr -> 1fr. */
+.obs-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--obs-dur-base) var(--obs-ease-servo);
+}
+.obs-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.obs-collapse > * {
+  min-height: 0;
+  overflow: hidden;
 }
 
 /* --- Kill switches ------------------------------------------------------- */
 
 [data-obs-motion="off"] :is(.obs-anim-frame, .obs-anim-rise, .obs-anim-flicker, .obs-anim-fade,
-  .obs-anim-slide-r, .obs-anim-nudge, .obs-anim-blink, .obs-anim-draw, .obs-anim-grow-y,
-  .obs-anim-grow-x, .obs-stagger > *),
+  .obs-anim-slide-r, .obs-anim-drop, .obs-anim-pop, .obs-anim-nudge, .obs-anim-blink,
+  .obs-anim-draw, .obs-anim-grow-y, .obs-anim-grow-x, .obs-anim-grow-c, .obs-stagger > *),
 [data-obs-motion="off"] .obs-anim-scan::after {
   animation: none !important;
 }
+[data-obs-motion="off"] :is(.obs-press, .obs-collapse) {
+  transition: none !important;
+}
+[data-obs-motion="off"] .obs-press:active { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   :is(.obs-anim-frame, .obs-anim-rise, .obs-anim-flicker, .obs-anim-fade, .obs-anim-slide-r,
-    .obs-anim-nudge, .obs-anim-blink, .obs-anim-draw, .obs-anim-grow-y, .obs-anim-grow-x,
-    .obs-stagger > *),
+    .obs-anim-drop, .obs-anim-pop, .obs-anim-nudge, .obs-anim-blink, .obs-anim-draw,
+    .obs-anim-grow-y, .obs-anim-grow-x, .obs-anim-grow-c, .obs-stagger > *),
   .obs-anim-scan::after {
     animation: none !important;
   }
+  :is(.obs-press, .obs-collapse) { transition: none !important; }
+  .obs-press:active { transform: none; }
 }

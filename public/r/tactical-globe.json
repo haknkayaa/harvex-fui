@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "obsidian-tactical-globe",
+  "name": "harvex-tactical-globe",
   "type": "registry:ui",
   "dependencies": [
     "clsx",

@@ -47,14 +47,17 @@ export function TacticalAccordion({
     >
       {items.map((item, index) => {
         const isOpen = openIds.includes(item.id);
+        const panelId = `obs-acc-${item.id}`;
         return (
           <div key={item.id} className="group">
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => toggle(item.id)}
               className={cn(
                 "flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer",
+                "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[var(--obs-accent)]",
                 isOpen
                   ? "bg-[#10141B] text-[#E6E9EE]"
                   : "text-[#B6C0CC] hover:bg-white/[0.025] hover:text-[#E6E9EE]"
@@ -70,18 +73,21 @@ export function TacticalAccordion({
               </span>
               <span className="flex h-5 w-5 items-center justify-center border border-white/12 text-[#8E98A6]">
                 {isOpen ? (
-                  <Minus className="h-3 w-3 text-[var(--obs-accent)]" />
+                  <Minus key="m" className="obs-anim-fade h-3 w-3 text-[var(--obs-accent)]" />
                 ) : (
-                  <Plus className="h-3 w-3" />
+                  <Plus key="p" className="obs-anim-fade h-3 w-3" />
                 )}
               </span>
             </button>
 
-            {isOpen && (
-              <div className="border-t border-white/6 bg-[#080A0D] px-4 py-4 pl-11 text-sm leading-relaxed text-[#9AA4B2]">
-                {item.content}
+            {/* Always mounted so height can animate; inert while closed. */}
+            <div id={panelId} role="region" className="obs-collapse" data-open={isOpen} inert={!isOpen}>
+              <div>
+                <div className="border-t border-white/6 bg-[#080A0D] px-4 py-4 pl-11 text-sm leading-relaxed text-[#9AA4B2]">
+                  {item.content}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

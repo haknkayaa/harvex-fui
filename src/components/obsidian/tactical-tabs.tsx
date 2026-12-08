@@ -65,17 +65,17 @@ export function TacticalTabs({
               aria-selected={isActive}
               onClick={() => setActive(item.id)}
               className={cn(
-                "relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 cursor-pointer select-none",
+                "obs-press relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
                 variant === "segmented" && "h-8 px-3.5",
                 variant === "segmented" &&
                   (isActive
                     ? "bg-[#151A22] text-[#E6E9EE] border border-white/18"
                     : "border border-transparent text-[#8E98A6] hover:text-[#E6E9EE] hover:bg-white/[0.03]"),
-                variant === "rail" && "h-10 px-4 border-b-2 -mb-px",
+                variant === "rail" && "h-10 px-4 border-b-2 border-transparent -mb-px",
                 variant === "rail" &&
                   (isActive
-                    ? "border-[var(--obs-accent)] text-[#E6E9EE] bg-white/[0.02]"
+                    ? "text-[#E6E9EE] bg-white/[0.02]"
                     : "border-transparent text-[#8E98A6] hover:text-[#E6E9EE]")
               )}
             >
@@ -83,7 +83,14 @@ export function TacticalTabs({
               {variant === "segmented" && isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-2 right-2 h-[1.5px] bg-[var(--obs-accent)]"
+                  className="obs-anim-grow-c absolute top-0 left-2 right-2 h-[1.5px] bg-[var(--obs-accent)]"
+                />
+              )}
+              {/* Rail indicator draws out from the centre when a tab is selected */}
+              {variant === "rail" && isActive && (
+                <span
+                  aria-hidden="true"
+                  className="obs-anim-grow-c absolute inset-x-0 -bottom-0.5 h-0.5 bg-[var(--obs-accent)]"
                 />
               )}
               <span className="obs-tabular text-[9px] text-[#545E6C]">

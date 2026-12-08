@@ -49,12 +49,12 @@ export function TacticalDialog({
       {/* Matte dark tactical veil */}
       <div
         onClick={() => onOpenChange(false)}
-        className="fixed inset-0 bg-[#040507]/80 backdrop-blur-[2px]"
+        className="obs-anim-fade fixed inset-0 bg-[#040507]/80 backdrop-blur-[2px]"
       />
 
       <div
         className={cn(
-          "relative z-10 w-full max-w-lg border border-white/18 bg-[#0B0D11] shadow-2xl",
+          "obs-anim-pop relative z-10 w-full max-w-lg border border-white/18 bg-[#0B0D11] shadow-2xl",
           className
         )}
       >
