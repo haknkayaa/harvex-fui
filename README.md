@@ -70,3 +70,33 @@ npm run dev -- -p 3141
 npm run previews
 # Or: PREVIEW_BASE_URL=http://localhost:3000 npm run previews
 ```
+
+## Reference component counterparts
+
+The [Liquid Glass component catalogue](https://liquidglass.onemorethink.dev/tr/docs) is mapped to 21 Harvex controls, each with three independently rendered documentation variations. The implementation uses the project’s tactical surfaces and existing light/dark and motion settings.
+
+| Reference | Harvex component | Documented variations |
+| --- | --- | --- |
+| button | `TacticalButton` | `primary`, `soft`, `outline` |
+| action-button | `TacticalActionButton` | `module`, `joined`, `compact` |
+| tabs | `TacticalTabs` | `segmented`, `rail`, `pill` |
+| badge | `TacticalBadge` | `steel`, `nominal`, `outline` |
+| slide-to-confirm | `SlideToAuthorize` | `rail`, `rounded`, `boxed` |
+| card | `TacticalCard` | `default`, `elevated`, `interactive` |
+| slider | `TacticalSlider` | `ruler`, `minimal`, `stepped` |
+| switch | `TacticalSwitch` | `square`, `pill`, `compact` |
+| checkbox | `TacticalCheckbox` | `square`, `circle`, `card` |
+| select | `TacticalSelect` | `outline`, `filled`, `compact` |
+| button-group | `TacticalButtonGroup` | `segmented`, `toolbar`, `pills` |
+| dropdown-menu | `TacticalDropdownMenu` | `panel`, `compact`, `command` |
+| popover | `TacticalPopover` | `panel`, `compact`, `command` |
+| menu | `TacticalMenu` | `panel`, `compact`, `command` |
+| search | `TacticalSearch` | `inline`, `command`, `compact` |
+| input | `TacticalInput` | `outline`, `filled`, `underline` |
+| dialog | `TacticalDialog` | `center`, `sheet`, `fullscreen` |
+| accordion | `TacticalAccordion` | `panel`, `separated`, `minimal` |
+| toast | `TacticalToast` | `panel`, `compact`, `outline` |
+| date-reel | `TacticalDateReel` | `reel`, `compact`, `instrument` |
+| sweep | `TacticalSweep` | `scan`, `shutter`, `fade` |
+
+Menu, dropdown, popover and select surfaces render above preview clipping and reposition at viewport edges. Search supports categorized static results and cancellable asynchronous sources. Date Reel accepts local ISO date/time values, keyboard entry and focused-wheel adjustment, with native form submission. `TacticalSweep` animates a local view; `tacticalSweepPage({ change, work, variant, direction })` provides a page cover, waits for optional work, calls `change` once, and skips animation for reduced motion.

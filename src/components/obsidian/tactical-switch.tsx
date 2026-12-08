@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface TacticalSwitchProps {
+  variant?: "square" | "pill" | "compact";
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -16,6 +17,7 @@ export interface TacticalSwitchProps {
 }
 
 export function TacticalSwitch({
+  variant = "square",
   checked,
   defaultChecked = false,
   onCheckedChange,
@@ -38,6 +40,7 @@ export function TacticalSwitch({
 
   return (
     <div
+      data-obs-control="switch" data-variant={variant}
       className={cn(
         "flex items-center justify-between gap-4",
         disabled && "opacity-45",

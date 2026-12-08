@@ -1,3 +1,4 @@
+import { referenceVariants } from "@/lib/reference-variants";
 import fs from "node:fs";
 import path from "node:path";
 import { notFound } from "next/navigation";
@@ -77,7 +78,7 @@ export default async function ComponentDocPage({
     : { href: `/${locale}/docs/design-tokens`, title: dict.sidebar.designTokens };
   const next = nextComp ? { href: `/${locale}/docs/components/${nextComp.slug}`, title: nextComp.name } : undefined;
 
-  const hasVariants = slugsWithVariants.has(slug);
+  const hasVariants = Boolean(referenceVariants[slug]) || slugsWithVariants.has(slug);
   const registry = readRegistry(slug);
   const tr = locale === "tr";
 

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { CornerBrackets } from "./corner-brackets";
 
 export interface TacticalDialogProps {
+  variant?: "center" | "sheet" | "fullscreen";
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
@@ -18,6 +19,7 @@ export interface TacticalDialogProps {
 }
 
 export function TacticalDialog({
+  variant = "center",
   open,
   onOpenChange,
   title,
@@ -28,19 +30,32 @@ export function TacticalDialog({
   children,
   className,
 }: TacticalDialogProps) {
+  const panelRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onOpenChange(false);
+    const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusable = () => Array.from(panelRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex="0"]') ?? []);
+    const raf = requestAnimationFrame(() => (focusable()[0] ?? panelRef.current)?.focus());
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); onOpenChange(false); }
+      if (event.key === "Tab") {
+        const elements = focusable(), first = elements[0], last = elements[elements.length - 1];
+        if (!first) { event.preventDefault(); panelRef.current?.focus(); }
+        else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => { cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey); document.body.style.overflow = overflow; if (previous?.isConnected) previous.focus(); };
   }, [open, onOpenChange]);
 
   if (!open) return null;
 
   return (
     <div
+      data-obs-control="dialog" data-variant={variant}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -53,6 +68,7 @@ export function TacticalDialog({
       />
 
       <div
+        ref={panelRef} tabIndex={-1}
         className={cn(
           "obs-anim-pop relative z-10 w-full max-w-lg border border-[var(--obs-ink)]/18 bg-[var(--obs-surface)] shadow-2xl",
           className

@@ -4,6 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface TacticalSliderProps {
+  variant?: "ruler" | "minimal" | "stepped";
   value?: number;
   defaultValue?: number;
   min?: number;
@@ -17,6 +18,7 @@ export interface TacticalSliderProps {
 }
 
 export function TacticalSlider({
+  variant = "ruler",
   value,
   defaultValue = 64,
   min = 0,
@@ -39,7 +41,7 @@ export function TacticalSlider({
   };
 
   return (
-    <div className={cn("w-full space-y-2.5", className)}>
+    <div data-obs-control="slider" data-variant={variant} className={cn("w-full space-y-2.5", className)}>
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em]">
         <span className="text-[var(--obs-text-muted)]">{label ?? "CALIBRATION"}</span>
         <span className="obs-tabular border border-[var(--obs-ink)]/12 bg-[var(--obs-surface-elevated)] px-2 py-0.5 text-[var(--obs-text)]">

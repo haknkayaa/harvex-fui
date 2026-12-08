@@ -4,11 +4,11 @@
 > Matte obsidian surfaces, hairline 1px technical framing, 45° chamfer geometry, and cold steel telemetry instrumentation. Zero neon glow, zero arcade game UI clichés.
 
 ## Documentation Routes
-- `/` — Interactive Batcomputer live telemetry showcase & component directory
+- `/` — Interactive everyday controls, laptop example previews and graphics
 - `/tr/docs` — Turkish documentation overview
 - `/en/docs` — English documentation overview
 - `/tr/docs/installation` — Installation & shadcn CLI setup
-- `/tr/examples` — Dashboard examples (Operations Center, Threat Intelligence, Fleet Telemetry)
+- `/tr/examples` — Workspace, Access & Security, Cloud Resources and five technical showcases
 - `/tr/docs/design-tokens` — Batcomputer / Tactical Steel color tokens, typography, and chamfer geometry
 
 ## Shadcn Registry Install
@@ -16,7 +16,7 @@
 npx shadcn@latest add https://harvex-fui.vercel.app/r/harvex-fui.json
 ```
 
-## Components (25)
+## Components
 
 ### Core Controls
 - `TacticalButton` (`/r/button.json`) — Press: Matte command button with corner reticle lock-on, code channel, and chamfer option
@@ -60,3 +60,16 @@ Single-series charts follow the kit accent (`--obs-accent`); multi-series charts
 - `/tr/examples/ops-center` — Operations Center: KPI tiles, live throughput, sector load, diagnostic stream
 - `/tr/examples/threat-intel` — Threat Intelligence: intrusion heatmap, attack-vector radar, exposure bars
 - `/tr/examples/fleet-telemetry` — Fleet Telemetry: unit selector, capability radar, orbital globe, power distribution
+
+## Reference counterparts and variations
+
+21 controls have three rendered variations each at `/[locale]/docs/components/[slug]`. All respect the shared palette and reduced-motion settings.
+- `TacticalCheckbox` — `/tr/docs/components/checkbox` / `/r/checkbox.json`
+- `TacticalDropdownMenu` — `/tr/docs/components/dropdown-menu` / `/r/dropdown-menu.json`
+- `TacticalPopover` — `/tr/docs/components/popover` / `/r/popover.json`
+- `TacticalMenu` — `/tr/docs/components/menu` / `/r/menu.json`
+- `TacticalSearch` — `/tr/docs/components/search` / `/r/search.json`
+- `TacticalDateReel` — `/tr/docs/components/date-reel` / `/r/date-reel.json`
+- `TacticalSweep` — `/tr/docs/components/sweep` / `/r/sweep.json`
+
+Search accepts static layers or abortable async search callbacks. Date Reel supports local ISO values, min/max, date/time modes, segment keyboard input and wheel controls. Menu supports nested actions and checked options. Popups render in a portal with viewport placement and focus restoration. Sweep includes local `TacticalSweep` and async `tacticalSweepPage`.

@@ -2,12 +2,14 @@
 
 import * as React from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { useObsReducedMotion } from "./motion";
 import { cn } from "@/lib/utils";
 
 export type ActionState = "idle" | "executing" | "confirmed";
 
 export interface TacticalActionButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
+  variant?: "module" | "joined" | "compact";
   label: string;
   executingLabel?: string;
   confirmedLabel?: string;
@@ -17,6 +19,7 @@ export interface TacticalActionButtonProps
 }
 
 export function TacticalActionButton({
+  variant = "module",
   label,
   executingLabel = "EXECUTING...",
   confirmedLabel = "CONFIRMED",
@@ -27,6 +30,7 @@ export function TacticalActionButton({
   disabled,
   ...props
 }: TacticalActionButtonProps) {
+  const reduced = useObsReducedMotion();
   const [state, setState] = React.useState<ActionState>("idle");
   const [progress, setProgress] = React.useState(0);
   const mounted = React.useRef(true);
@@ -93,6 +97,7 @@ export function TacticalActionButton({
 
   return (
     <button
+      data-obs-control="action" data-variant={variant}
       type="button"
       onClick={handleTrigger}
       disabled={disabled || state === "executing"}
@@ -159,7 +164,7 @@ export function TacticalActionButton({
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         )}
         {state === "executing" && (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--obs-accent)]" />
+          <Loader2 className={cn("h-3.5 w-3.5 text-[var(--obs-accent)]", !reduced && "animate-spin")} />
         )}
         {state === "confirmed" && <Check className="obs-anim-pop h-3.5 w-3.5" />}
       </span>

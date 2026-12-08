@@ -46,7 +46,7 @@ export interface DocsShellProps {
 }
 
 /** Components shipped in the latest release get a "new" badge in the sidebar. */
-const NEW_SLUGS = new Set(["progress", "point-cloud", "line-chart", "bar-chart", "radar-chart", "sparkline", "heatmap"]);
+const NEW_SLUGS = new Set(["checkbox", "dropdown-menu", "popover", "menu", "search", "date-reel", "sweep", "progress", "point-cloud", "line-chart", "bar-chart", "radar-chart", "sparkline", "heatmap"]);
 
 function SidebarGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -296,7 +296,7 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
             className="flex h-8 items-center gap-2 rounded-lg border border-site-border bg-site-surface px-2.5 text-[13px] text-site-subtle transition-colors hover:border-site-border-strong hover:text-site-fg"
           >
             <Search className="h-3.5 w-3.5" />
-            <span className="hidden xl:inline">{dict.nav.searchPlaceholder}</span>
+            <span className="hidden whitespace-nowrap xl:inline">{locale === "tr" ? "Ara" : "Search"}</span>
             <kbd className="font-site-mono text-[11px] text-site-faint">{dict.nav.searchShortcut}</kbd>
           </button>
         }

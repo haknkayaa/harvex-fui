@@ -11,6 +11,7 @@ export interface TacticalButtonGroupItem {
 }
 
 export interface TacticalButtonGroupProps {
+  variant?: "segmented" | "toolbar" | "pills";
   items: TacticalButtonGroupItem[];
   value?: string;
   defaultValue?: string;
@@ -19,6 +20,7 @@ export interface TacticalButtonGroupProps {
 }
 
 export function TacticalButtonGroup({
+  variant = "segmented",
   items,
   value,
   defaultValue,
@@ -37,6 +39,7 @@ export function TacticalButtonGroup({
 
   return (
     <div
+      data-obs-control="button-group" data-variant={variant}
       role="group"
       className={cn(
         "inline-flex items-stretch border border-[var(--obs-ink)]/14 bg-[var(--obs-surface)] divide-x divide-[var(--obs-ink)]/12",

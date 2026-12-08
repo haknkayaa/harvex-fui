@@ -1,3 +1,5 @@
+import { referenceComponentCatalog } from "@/lib/reference-components";
+import { ComponentCardPreview } from "@/components/docs/component-card-preview";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getDict } from "@/lib/i18n";
@@ -37,6 +39,11 @@ export default function HomePage() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5"><div className="max-w-xl"><span className="font-site-mono text-[10px] tracking-[0.2em] text-site-faint">01 / EVERYDAY COMPONENTS</span><h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Güzel görünür. İş de görür.</h2><p className="mt-3 text-sm leading-relaxed text-site-subtle">Üzerine gel, tıkla, değiştir. Yaygın bileşenleri farklı yüzeyler, durumlar ve kontrollü hareketlerle keşfet.</p></div><Link href="/tr/docs/components" className="inline-flex items-center gap-2 text-sm font-medium">{componentCatalog.length} bileşeni incele <ArrowUpRight size={15} /></Link></div>
         <EverydayShowcase />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-site-subtle"><span>↔ Açık ve koyu tema</span><span>⌨ Klavye etkileşimleri</span><span>◌ Azaltılmış hareket desteği</span><span>↗ Kopyalanabilir kaynak kod</span></div>
+      </section>
+
+      <section id="extended-controls" className="px-5 pb-14 sm:px-10">
+        <div className="mb-7 max-w-xl"><span className="font-site-mono text-[10px] tracking-[0.2em] text-site-faint">MORE WAYS TO INTERACT</span><h2 className="mt-3 font-display text-3xl">Ürününü tamamlayan parçalar.</h2><p className="mt-3 text-sm leading-relaxed text-site-subtle">Seçim, arama, açılır yüzeyler ve tarih kontrolleri. Her bileşenin üç farklı varyasyonunu dokümanda karşılaştır.</p></div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{referenceComponentCatalog.map((component) => <article key={component.slug} className="overflow-hidden rounded-2xl border border-site-border"><div className="obs-stage flex min-h-56 items-center justify-center overflow-hidden p-5"><ComponentCardPreview slug={component.slug} /></div><Link href={`/tr/docs/components/${component.slug}`} className="block space-y-2 p-5 transition-colors hover:bg-site-muted"><h3 className="text-sm font-semibold">{component.name}</h3><p className="text-xs leading-relaxed text-site-subtle">{component.summary.tr}</p><span className="block text-xs font-medium">3 varyasyonu incele ↗</span></Link></article>)}</div>
       </section>
 
       <section id="examples" className="border-y border-site-border px-5 py-14 sm:px-10">

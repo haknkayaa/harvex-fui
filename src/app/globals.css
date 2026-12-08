@@ -702,3 +702,55 @@ body {
 :root[data-theme="dark"] .device-dark { display: block; }
 
 [data-obs-motion="off"] .obs-press { transform: none !important; }
+
+@keyframes obs-sweep-beam {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(105%); }
+}
+@keyframes obs-sweep-vertical {
+  from { transform: translateY(-105%); }
+  to { transform: translateY(105%); }
+}
+@keyframes obs-sweep-shutter {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+.obs-sweep-beam { background: linear-gradient(90deg, transparent 35%, rgb(var(--obs-accent-rgb) / 0.22) 50%, transparent 65%); animation: obs-sweep-beam 650ms var(--obs-ease-servo) both; }
+.obs-sweep-vertical { background: linear-gradient(0deg, transparent 35%, rgb(var(--obs-accent-rgb) / 0.22) 50%, transparent 65%); animation-name: obs-sweep-vertical; }
+.obs-sweep-shutter { animation: obs-sweep-shutter 380ms var(--obs-ease-servo) both; }
+[data-obs-motion="off"] :is(.obs-sweep-beam, .obs-sweep-shutter) { animation: none !important; }
+[data-obs-motion="off"] .obs-sweep-beam { display: none; }
+@media (prefers-reduced-motion: reduce) { .obs-sweep-beam { display: none; } .obs-sweep-shutter { animation: none; } }
+
+/* Tactical controls share a palette while their surface variants remain distinct. */
+[data-obs-control="action"][data-variant="joined"] > span:last-child { margin-left: 0; border-left: 0; }
+[data-obs-control="action"][data-variant="compact"] > span { height: 32px; }
+[data-obs-control="action"][data-variant="compact"] > span:first-child > .obs-tabular { display: none; }
+[data-obs-control="switch"][data-variant="pill"] button > span:last-child,
+[data-obs-control="switch"][data-variant="pill"] button > span:last-child > span:last-child { border-radius: 999px; }
+[data-obs-control="switch"][data-variant="compact"] button > span:first-child { display: none; }
+[data-obs-control="slider"][data-variant="minimal"] > div:last-child { display: none; }
+[data-obs-control="slider"][data-variant="minimal"] > div:nth-child(2) > div:first-child { height: 3px; border: 0; }
+[data-obs-control="slider"][data-variant="stepped"] > div:nth-child(2) > div:first-child { height: 12px; background-image: repeating-linear-gradient(90deg, transparent 0 8%, rgb(var(--obs-ink-rgb)/0.18) 8% 10%); }
+[data-obs-control="button-group"][data-variant="toolbar"] { border: 0; background: transparent; gap: 4px; }
+[data-obs-control="button-group"][data-variant="toolbar"] > button { border: 1px solid var(--obs-border); }
+[data-obs-control="button-group"][data-variant="pills"] { border-radius: 999px; padding: 4px; gap: 4px; }
+[data-obs-control="button-group"][data-variant="pills"] > button { border: 0; border-radius: 999px; }
+[data-obs-control="button-group"][data-variant="pills"] > button > span:first-child[aria-hidden] { display: none; }
+[data-obs-control="select"][data-variant="filled"] > button { background: var(--obs-surface-elevated); }
+[data-obs-control="select"][data-variant="compact"] > button { height: 32px; border-radius: 6px; }
+[data-obs-control="accordion"][data-variant="separated"] { border: 0; background: transparent; }
+[data-obs-control="accordion"][data-variant="separated"] > div { margin-bottom: 8px; border: 1px solid var(--obs-border); background: var(--obs-surface); }
+[data-obs-control="accordion"][data-variant="minimal"] { border-left: 0; border-right: 0; background: transparent; }
+[data-obs-control="toast"][data-variant="compact"] { border-radius: 8px; box-shadow: none; }
+[data-obs-control="toast"][data-variant="compact"] > div { padding: 8px 12px; }
+[data-obs-control="toast"][data-variant="outline"] { background: var(--obs-bg); border-color: var(--obs-accent); box-shadow: none; }
+[data-obs-control="dialog"][data-variant="sheet"] { justify-content: flex-end; padding: 0; }
+[data-obs-control="dialog"][data-variant="sheet"] > div:last-child { height: 100dvh; overflow: auto; }
+[data-obs-control="dialog"][data-variant="fullscreen"] { padding: 12px; }
+[data-obs-control="dialog"][data-variant="fullscreen"] > div:last-child { width: 100%; max-width: none; height: calc(100dvh - 24px); overflow: auto; }
+[data-obs-control="slide"][data-variant="rounded"] > div:nth-child(2) { border-radius: 999px; }
+[data-obs-control="slide"][data-variant="boxed"] { padding: 16px; border: 1px solid var(--obs-border); background: var(--obs-surface-elevated); }
+.obs-floating { background-color: var(--obs-surface); }
+.obs-floating[data-surface-variant="command"] { background-color: var(--obs-surface-elevated); border-color: var(--obs-accent); }
+.obs-floating[data-surface-variant="compact"] { border-radius: 6px; }

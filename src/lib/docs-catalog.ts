@@ -1,3 +1,4 @@
+import { referenceComponentCatalog } from "./reference-components";
 export type ComponentCategory = "core" | "form" | "overlay" | "hud" | "charts";
 
 export interface PropDoc {
@@ -23,6 +24,7 @@ export interface ComponentDocItem {
 }
 
 export const componentCatalog: ComponentDocItem[] = [
+  ...referenceComponentCatalog,
   // CORE CONTROLS
   {
     slug: "button",
@@ -129,6 +131,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"module\" | \"joined\" | \"compact\"", "defaultValue": "\"module\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "label",
         type: "string",
@@ -316,6 +320,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"rail\" | \"rounded\" | \"boxed\"", "defaultValue": "\"rail\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "label",
         type: "string",
@@ -460,6 +466,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"segmented\" | \"toolbar\" | \"pills\"", "defaultValue": "\"segmented\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "items",
         type: "TacticalButtonGroupItem[]",
@@ -587,6 +595,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"square\" | \"pill\" | \"compact\"", "defaultValue": "\"square\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "checked / defaultChecked",
         type: "boolean",
@@ -644,6 +654,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"ruler\" | \"minimal\" | \"stepped\"", "defaultValue": "\"ruler\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "value / defaultValue",
         type: "number",
@@ -702,6 +714,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"outline\" | \"filled\" | \"compact\"", "defaultValue": "\"outline\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "options",
         type: "TacticalSelectOption[]",
@@ -771,6 +785,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"center\" | \"sheet\" | \"fullscreen\"", "defaultValue": "\"center\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "open",
         type: "boolean",
@@ -827,6 +843,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"panel\" | \"separated\" | \"minimal\"", "defaultValue": "\"panel\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "items",
         type: "TacticalAccordionItem[]",
@@ -877,6 +895,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"panel\" | \"compact\" | \"outline\"", "defaultValue": "\"panel\"", "description": {"tr": "Aynı davranış için farklı yüzey ve yerleşim seçenekleri.", "en": "Surface and layout choices for the same interaction."}},
+
       {
         name: "item",
         type: "TacticalToastItem",

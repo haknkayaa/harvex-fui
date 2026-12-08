@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { ReferenceDemo, ReferenceVariations } from "./reference-demos";
+import { referenceVariants } from "@/lib/reference-variants";
 import { ButtonVariations, CardVariations, DisclosureVariations, FeedbackVariations, FormVariations, NavigationVariations } from "./everyday-demos";
 import { Crosshair, Radio, Shield, Radar } from "lucide-react";
 import {
@@ -37,6 +39,7 @@ import {
 } from "@/components/obsidian";
 
 export function ComponentDemo({ slug }: { slug: string }) {
+  if (["checkbox", "dropdown-menu", "popover", "menu", "search", "date-reel", "sweep"].includes(slug)) return <ReferenceDemo slug={slug} />;
   switch (slug) {
     case "button":
       return <ButtonDemo />;
@@ -98,6 +101,7 @@ export function ComponentDemo({ slug }: { slug: string }) {
 }
 
 export function ComponentVariantsDemo({ slug }: { slug: string }) {
+  if (referenceVariants[slug]) return <ReferenceVariations slug={slug} />;
   switch (slug) {
     case "button": return <ButtonVariations />;
     case "tabs": return <NavigationVariations />;

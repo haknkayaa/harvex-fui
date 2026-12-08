@@ -29,12 +29,14 @@ const tagColors: Record<ToastSeverity, string> = {
 };
 
 export interface TacticalToastProps {
+  variant?: "panel" | "compact" | "outline";
   item: TacticalToastItem;
   onDismiss?: (id: string) => void;
   className?: string;
 }
 
 export function TacticalToast({
+  variant = "panel",
   item,
   onDismiss,
   className,
@@ -43,6 +45,7 @@ export function TacticalToast({
 
   return (
     <div
+      data-obs-control="toast" data-variant={variant}
       role="status"
       className={cn(
         "obs-anim-slide-r relative flex w-full max-w-sm overflow-hidden border border-[var(--obs-ink)]/16 bg-[var(--obs-surface)] shadow-2xl",

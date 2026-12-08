@@ -5,6 +5,7 @@ import { Check, ChevronsRight, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface SlideToAuthorizeProps {
+  variant?: "rail" | "rounded" | "boxed";
   label?: string;
   authorizedLabel?: string;
   code?: string;
@@ -14,6 +15,7 @@ export interface SlideToAuthorizeProps {
 }
 
 export function SlideToAuthorize({
+  variant = "rail",
   label = "SLIDE TO AUTHORIZE OVERRIDE",
   authorizedLabel = "AUTHORIZATION CONFIRMED",
   code = "AUTH-09",
@@ -101,7 +103,7 @@ export function SlideToAuthorize({
   const percent = Math.round(ratio * 100);
 
   return (
-    <div className={cn("w-full max-w-md space-y-2", className)}>
+    <div data-obs-control="slide" data-variant={variant} className={cn("w-full max-w-md space-y-2", className)}>
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--obs-text-muted)]">
         <span>{code}</span>
         <span className="obs-tabular text-[var(--obs-accent)]">

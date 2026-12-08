@@ -12,6 +12,7 @@ export interface TacticalAccordionItem {
 }
 
 export interface TacticalAccordionProps {
+  variant?: "panel" | "separated" | "minimal";
   items: TacticalAccordionItem[];
   defaultOpenId?: string;
   allowMultiple?: boolean;
@@ -19,11 +20,13 @@ export interface TacticalAccordionProps {
 }
 
 export function TacticalAccordion({
+  variant = "panel",
   items,
   defaultOpenId,
   allowMultiple = false,
   className,
 }: TacticalAccordionProps) {
+  const uid = React.useId();
   const [openIds, setOpenIds] = React.useState<string[]>(
     defaultOpenId ? [defaultOpenId] : items[0] ? [items[0].id] : []
   );
@@ -40,6 +43,7 @@ export function TacticalAccordion({
 
   return (
     <div
+      data-obs-control="accordion" data-variant={variant}
       className={cn(
         "w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] divide-y divide-[var(--obs-ink)]/10",
         className
@@ -47,7 +51,7 @@ export function TacticalAccordion({
     >
       {items.map((item, index) => {
         const isOpen = openIds.includes(item.id);
-        const panelId = `obs-acc-${item.id}`;
+        const panelId = `${uid}-obs-acc-${item.id}`;
         return (
           <div key={item.id} className="group">
             <button
