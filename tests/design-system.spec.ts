@@ -16,8 +16,14 @@ test("configurator applies theme files and preserves valid preview on error", as
   await expect(preview).toHaveAttribute("data-harvex-theme","light");
   await page.getByRole("combobox",{name:"Format",exact:true}).selectOption("yaml");
   await expect(editor).toHaveValue(serializeThemeConfig(THEME_PRESETS.paper,"yaml"));
-  await preview.locator('[data-harvex-navigation="vertical"]').getByRole("button",{name:/Signals/}).click();
-  await expect(preview.getByRole("heading",{name:"Signal intelligence"})).toBeVisible();
+  await expect(preview.locator('[data-showcase="orbital-observatory"]')).toBeVisible();
+  await preview.getByRole("button",{name:/LONDON/}).click();
+  await expect(preview.getByRole("button",{name:/LONDON/})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("combobox",{name:"Select example"}).selectOption("sensor-fusion");
+  await expect(preview.locator('[data-showcase="sensor-fusion"]')).toBeVisible();
+  await page.getByRole("checkbox",{name:"Motion",exact:true}).uncheck();
+  await expect(preview).toHaveAttribute("data-harvex-motion","off");
+  await expect(preview.locator("svg animateTransform")).toHaveCount(0);
 });
 
 test("unified catalog finds navigation from conventional terminology",async({page})=>{

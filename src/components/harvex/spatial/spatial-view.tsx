@@ -131,6 +131,9 @@ export function SpatialView({
     ro.observe(wrap);
     const mo = new MutationObserver(readPalette);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
+    for (let ancestor = wrap.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.hasAttribute("data-harvex-theme")) mo.observe(ancestor, { attributes: true, attributeFilter: ["style", "data-harvex-theme"] });
+    }
     return () => {
       ro.disconnect();
       mo.disconnect();
