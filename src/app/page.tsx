@@ -4,6 +4,7 @@ import { getDict } from "@/lib/i18n";
 import { componentCatalog } from "@/lib/docs-catalog";
 import { dashboardExamples } from "@/lib/dashboard-examples";
 import { LandingConsole } from "@/components/docs/landing-console";
+import { ComponentCardPreview } from "@/components/docs/component-card-preview";
 import { CodeBlock } from "@/components/docs/code-block";
 import { SiteHeader } from "@/components/docs/site-header";
 import { PageFrame } from "@/components/docs/docs-shell";
@@ -90,16 +91,38 @@ export default function HomePage() {
             {dict.docs.exploreDocs} →
           </Link>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {componentCatalog.map((comp) => (
-            <Link
+            <article
               key={comp.slug}
-              href={`/tr/docs/components/${comp.slug}`}
-              className="rounded-2xl border border-site-border p-4 transition-colors hover:bg-site-muted"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-site-border bg-site-bg transition-colors hover:border-site-border-strong"
             >
-              <div className="text-sm font-semibold">{comp.name}</div>
-              <p className="mt-1 text-sm leading-relaxed text-site-subtle">{comp.summary.tr}</p>
-            </Link>
+              {/* Live Harvex FUI dark preview stage */}
+              <div className="obs-stage obs-grid-bg relative flex h-52 w-full items-center justify-center overflow-hidden border-b border-site-border p-4">
+                <ComponentCardPreview slug={comp.slug} />
+              </div>
+
+              {/* Card footer linking to full component documentation */}
+              <Link
+                href={`/tr/docs/components/${comp.slug}`}
+                className="flex flex-1 flex-col justify-between gap-2 p-4 transition-colors hover:bg-site-muted"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-sm font-semibold text-site-fg">
+                    {comp.name}
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-site-subtle">
+                    {comp.code}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-site-subtle">
+                  {comp.summary.tr}
+                </p>
+                <div className="pt-1 text-xs font-medium text-site-subtle transition-colors group-hover:text-site-fg">
+                  Dokümantasyon →
+                </div>
+              </Link>
+            </article>
           ))}
         </div>
       </section>
