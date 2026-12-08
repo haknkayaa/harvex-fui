@@ -41,7 +41,8 @@ export function SystemLog({
   return (
     <div
       className={cn(
-        "w-full border border-white/12 bg-[#080A0D] font-mono",
+        // The panel opens once; streamed rows never animate in.
+        "obs-anim-frame w-full border border-white/12 bg-[#080A0D] font-mono",
         className
       )}
     >
@@ -59,7 +60,7 @@ export function SystemLog({
                 type="button"
                 onClick={() => setFilter(lvl)}
                 className={cn(
-                  "px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] border transition-colors cursor-pointer",
+                  "obs-press px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] border cursor-pointer",
                   filter === lvl
                     ? "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[#151A22] text-[#E6E9EE]"
                     : "border-transparent text-[#545E6C] hover:text-[#8E98A6]"

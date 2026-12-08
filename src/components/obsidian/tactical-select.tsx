@@ -103,7 +103,7 @@ export function TacticalSelect({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 top-full z-40 mt-1 border border-white/18 bg-[#0B0D11] py-1 shadow-2xl"
+          className="obs-anim-drop absolute left-0 right-0 top-full z-40 mt-1 border border-white/18 bg-[#0B0D11] py-1 shadow-2xl"
         >
           {options.map((opt) => {
             const active = opt.value === selectedValue;

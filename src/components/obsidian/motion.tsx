@@ -66,7 +66,7 @@ export function useCountUp(target: number, duration = 240) {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = duration > 0 ? Math.min(1, (now - start) / duration) : 1;
       const v = fromRef.current + (target - fromRef.current) * easeOut(t);
       displayRef.current = v;
       setDisplay(v);
@@ -87,4 +87,21 @@ export function useMountCountUp(target: number, duration = 600) {
   const [started, setStarted] = React.useState(false);
   React.useEffect(() => setStarted(true), []);
   return useCountUp(started ? target : 0, started ? duration : 0);
+}
+
+/**
+ * Inline readout that counts up once on mount and then eases between values.
+ * Use where a hook can't be called (inside a list map).
+ */
+export function CountUp({
+  value,
+  duration = 600,
+  format = (v: number) => String(Math.round(v)),
+}: {
+  value: number;
+  duration?: number;
+  format?: (v: number) => string;
+}) {
+  const v = useMountCountUp(value, duration);
+  return <>{format(v)}</>;
 }

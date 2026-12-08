@@ -13,7 +13,7 @@
 
 ## Shadcn Registry Install
 ```bash
-npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json
+npx shadcn@latest add https://harvex-fui.vercel.app/r/harvex-fui.json
 ```
 
 ## Components (25)

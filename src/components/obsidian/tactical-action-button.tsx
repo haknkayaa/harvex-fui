@@ -29,34 +29,56 @@ export function TacticalActionButton({
 }: TacticalActionButtonProps) {
   const [state, setState] = React.useState<ActionState>("idle");
   const [progress, setProgress] = React.useState(0);
+  const mounted = React.useRef(true);
+  const raf = React.useRef(0);
+  const timers = React.useRef<number[]>([]);
+
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      cancelAnimationFrame(raf.current);
+      timers.current.forEach((t) => window.clearTimeout(t));
+      timers.current = [];
+    };
+  }, []);
+
+  const wait = (ms: number) =>
+    new Promise<void>((resolve) => {
+      timers.current.push(window.setTimeout(resolve, ms));
+    });
 
   const handleTrigger = async () => {
     if (state !== "idle" || disabled) return;
     setState("executing");
     setProgress(0);
 
+    // Time-based progress holds at 90% until the real work settles, so the
+    // bar never claims completion for a task that is still running.
     const start = performance.now();
+    let settled = false;
     const tick = (now: number) => {
-      const pct = Math.min(100, ((now - start) / durationMs) * 100);
-      setProgress(pct);
-      if (pct < 100) {
-        requestAnimationFrame(tick);
-      }
+      if (!mounted.current || settled) return;
+      setProgress(Math.min(90, ((now - start) / durationMs) * 90));
+      raf.current = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    raf.current = requestAnimationFrame(tick);
 
     try {
-      await Promise.all([
-        onExecute?.(),
-        new Promise((resolve) => setTimeout(resolve, durationMs)),
-      ]);
+      await Promise.all([onExecute?.(), wait(durationMs)]);
+      settled = true;
+      cancelAnimationFrame(raf.current);
+      if (!mounted.current) return;
       setProgress(100);
       setState("confirmed");
-      setTimeout(() => {
-        setState("idle");
-        setProgress(0);
-      }, 1800);
+      await wait(1800);
+      if (!mounted.current) return;
+      setState("idle");
+      setProgress(0);
     } catch {
+      settled = true;
+      cancelAnimationFrame(raf.current);
+      if (!mounted.current) return;
       setState("idle");
       setProgress(0);
     }
@@ -75,7 +97,7 @@ export function TacticalActionButton({
       onClick={handleTrigger}
       disabled={disabled || state === "executing"}
       className={cn(
-        "group relative inline-flex items-stretch font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 cursor-pointer select-none",
+        "obs-press group relative inline-flex items-stretch font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
         "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
         "disabled:cursor-wait",
         className
@@ -139,7 +161,7 @@ export function TacticalActionButton({
         {state === "executing" && (
           <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--obs-accent)]" />
         )}
-        {state === "confirmed" && <Check className="h-3.5 w-3.5" />}
+        {state === "confirmed" && <Check className="obs-anim-pop h-3.5 w-3.5" />}
       </span>
     </button>
   );

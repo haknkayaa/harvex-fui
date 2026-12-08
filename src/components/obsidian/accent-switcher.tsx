@@ -49,7 +49,7 @@ export function AccentSwitcher({
     return (
       <div
         className={cn(
-          "border border-white/12 bg-[#0B0D11] p-4 space-y-4",
+          "obs-anim-frame border border-white/12 bg-[#0B0D11] p-4 space-y-4",
           className
         )}
       >
@@ -169,7 +169,7 @@ export function AccentSwitcher({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1.5 w-64 border border-white/18 bg-[#0B0D11] p-3.5 shadow-2xl space-y-3">
+        <div className="obs-anim-drop absolute right-0 top-full z-50 mt-1.5 w-64 border border-white/18 bg-[#0B0D11] p-3.5 shadow-2xl space-y-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[10px] uppercase tracking-[0.15em]">
             <span className="text-[#8E98A6]">
               {locale === "tr" ? "YARDIMCI RENK" : "ACCENT CHANNEL"}

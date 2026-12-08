@@ -49,7 +49,7 @@ export function TacticalRadarChart({
   const n = axes.length;
   const angle = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
   const point = (i: number, v: number) => {
-    const k = Math.max(0, Math.min(1, v / max));
+    const k = max > 0 && Number.isFinite(v) ? Math.max(0, Math.min(1, v / max)) : 0;
     return [c + Math.cos(angle(i)) * r * k, c + Math.sin(angle(i)) * r * k] as const;
   };
 
@@ -149,6 +149,8 @@ export function TacticalRadarChart({
                   stroke={colors[si]}
                   strokeWidth={2}
                   strokeLinejoin="round"
+                  className="obs-anim-pop"
+                  style={{ transformBox: "fill-box", transformOrigin: "center", animationDelay: `${si * 90}ms` }}
                 />
                 {s.values.map((v, i) => {
                   const [px, py] = point(i, v);

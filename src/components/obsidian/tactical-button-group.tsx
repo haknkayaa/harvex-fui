@@ -52,7 +52,7 @@ export function TacticalButtonGroup({
             aria-pressed={isActive}
             onClick={() => select(item.id)}
             className={cn(
-              "relative inline-flex h-9 items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 cursor-pointer select-none",
+              "obs-press relative inline-flex h-9 items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
               "focus-visible:outline-none focus-visible:z-10 focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
               isActive
                 ? "bg-[#161B23] text-[#E6E9EE]"
@@ -62,7 +62,7 @@ export function TacticalButtonGroup({
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--obs-accent)]"
+                className="obs-anim-grow-c absolute inset-x-0 bottom-0 h-[2px] bg-[var(--obs-accent)]"
               />
             )}
             {item.icon && (

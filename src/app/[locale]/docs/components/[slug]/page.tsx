@@ -84,7 +84,7 @@ export default async function ComponentDocPage({
     { id: "api", label: tr ? "API referansı" : "API reference" },
   ];
 
-  const copyText = `# ${comp.name}\n\n${comp.description[locale]}\n\n## ${tr ? "Kurulum" : "Installation"}\n\n\`\`\`bash\nnpx shadcn@latest add https://harvex-fui.dev/r/${comp.slug}.json\n\`\`\`\n\n## ${tr ? "Kullanım" : "Usage"}\n\n\`\`\`tsx\n${comp.usageCode}\n\`\`\`\n`;
+  const copyText = `# ${comp.name}\n\n${comp.description[locale]}\n\n## ${tr ? "Kurulum" : "Installation"}\n\n\`\`\`bash\nnpx shadcn@latest add https://harvex-fui.vercel.app/r/${comp.slug}.json\n\`\`\`\n\n## ${tr ? "Kullanım" : "Usage"}\n\n\`\`\`tsx\n${comp.usageCode}\n\`\`\`\n`;
 
   return (
     <DocsShell locale={locale} toc={toc}>
@@ -117,7 +117,7 @@ export default async function ComponentDocPage({
 
         <DocSection id="install" title={tr ? "Kurulum" : "Installation"}>
           <InstallCommand
-            url={`https://harvex-fui.dev/r/${comp.slug}.json`}
+            url={`https://harvex-fui.vercel.app/r/${comp.slug}.json`}
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           />

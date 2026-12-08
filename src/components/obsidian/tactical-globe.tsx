@@ -57,7 +57,7 @@ export function TacticalGlobe({
   return (
     <div
       className={cn(
-        "relative w-full border border-white/12 bg-[#0B0D11] p-4",
+        "obs-anim-frame relative w-full border border-white/12 bg-[#0B0D11] p-4",
         className
       )}
     >

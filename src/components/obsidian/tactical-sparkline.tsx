@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { CHART_ACCENT, formatValue, useElementWidth } from "./chart-primitives";
+import { CHART_ACCENT, finiteExtent, formatValue, useElementWidth } from "./chart-primitives";
 
 export interface TacticalSparklineProps {
   label: string;
@@ -37,13 +37,16 @@ export function TacticalSparkline({
   const [ref, width] = useElementWidth<HTMLDivElement>(200);
   const [hover, setHover] = React.useState<number | null>(null);
 
-  const min = Math.min(...data);
-  const max = Math.max(...data);
+  const [min, max] = finiteExtent(data);
   const span = max - min || 1;
   const n = data.length;
   const x = (i: number) => (n <= 1 ? width / 2 : (i / (n - 1)) * (width - 4) + 2);
   const y = (v: number) => 3 + (1 - (v - min) / span) * (height - 6);
-  const line = data.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
+  let line = "";
+  data.forEach((v, i) => {
+    if (!Number.isFinite(v)) return;
+    line += `${line && Number.isFinite(data[i - 1]) ? " L" : line ? " M" : "M"}${x(i)},${y(v)}`;
+  });
 
   const shown = hover !== null ? data[hover] : (value ?? data[n - 1]);
   const display = typeof shown === "number" ? formatValue(shown, "") : shown;
@@ -96,7 +99,7 @@ export function TacticalSparkline({
           }}
           onPointerLeave={() => setHover(null)}
         >
-          <path d={line} fill="none" stroke={CHART_ACCENT} strokeWidth={1.5} strokeLinejoin="round" />
+          <path d={line} fill="none" stroke={CHART_ACCENT} strokeWidth={1.5} strokeLinejoin="round" pathLength={1} className="obs-anim-draw" />
           {(() => {
             const i = hover ?? n - 1;
             return (
@@ -104,7 +107,7 @@ export function TacticalSparkline({
                 {hover !== null && (
                   <line x1={x(i)} x2={x(i)} y1={0} y2={height} stroke="rgba(218,226,236,0.25)" />
                 )}
-                <rect x={x(i) - 3} y={y(data[i]) - 3} width={6} height={6} fill={CHART_ACCENT} stroke="#0B0D11" strokeWidth={1.5} />
+                {Number.isFinite(data[i]) && <rect x={x(i) - 3} y={y(data[i]) - 3} width={6} height={6} fill={CHART_ACCENT} stroke="#0B0D11" strokeWidth={1.5} />}
               </>
             );
           })()}

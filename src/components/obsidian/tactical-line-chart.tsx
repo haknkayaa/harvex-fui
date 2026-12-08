@@ -9,6 +9,7 @@ import {
   ChartMarker,
   ChartTooltip,
   markerShape,
+  finiteExtent,
   formatValue,
   niceTicks,
   seriesColor,
@@ -58,10 +59,12 @@ export function TacticalLineChart({
   const [hover, setHover] = React.useState<number | null>(null);
   const gradId = React.useId().replace(/:/g, "");
 
+  // Non-finite samples (NaN, ±Infinity) are gaps, never part of the scale.
   const all = series.flatMap((s) => s.values);
   if (threshold) all.push(threshold.value);
-  const rawMin = zeroBaseline ? Math.min(0, ...all) : Math.min(...all);
-  const rawMax = Math.max(...all);
+  const [lo, hi] = finiteExtent(all);
+  const rawMin = zeroBaseline ? Math.min(0, lo) : lo;
+  const rawMax = hi;
   const ticks = niceTicks(rawMin, rawMax, 4);
   const yMin = ticks[0];
   const yMax = ticks[ticks.length - 1];
@@ -177,14 +180,22 @@ export function TacticalLineChart({
 
           {/* Areas then lines */}
           {series.map((s, i) => {
-            const pts = s.values.map((v, j) => `${x(j)},${y(v)}`);
-            const line = `M${pts.join(" L")}`;
+            let line = "";
+            s.values.forEach((v, j) => {
+              if (!Number.isFinite(v)) return;
+              const joined = j > 0 && Number.isFinite(s.values[j - 1]) && line !== "";
+              line += `${joined ? " L" : line ? " M" : "M"}${x(j)},${y(v)}`;
+            });
+            if (!line) return null;
+            const gapless = s.values.length > 0 && s.values.every(Number.isFinite);
             return (
               <g key={s.id}>
-                {area && (
+                {area && gapless && (
                   <path
                     d={`${line} L${x(s.values.length - 1)},${y(Math.max(yMin, 0))} L${x(0)},${y(Math.max(yMin, 0))} Z`}
                     fill={`url(#${gradId}-${i})`}
+                    className="obs-anim-fade"
+                    style={{ animationDelay: "320ms" }}
                   />
                 )}
                 <path
@@ -195,6 +206,10 @@ export function TacticalLineChart({
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   opacity={hover !== null ? 1 : 0.95}
+                  // Draws once on mount; data updates morph without replaying.
+                  pathLength={1}
+                  className="obs-anim-draw"
+                  style={{ animationDelay: `${i * 90}ms` }}
                 />
               </g>
             );
@@ -218,7 +233,7 @@ export function TacticalLineChart({
             {series.map((s, i) =>
               s.values.map((v, j) => {
                 const active = hover === j;
-                if (!showPoints && !active) return null;
+                if (!Number.isFinite(v) || (!showPoints && !active)) return null;
                 return (
                   <ChartMarker
                     key={`${s.id}-${j}`}
@@ -250,7 +265,7 @@ export function TacticalLineChart({
         {hover !== null && (
           <ChartTooltip
             x={x(hover)}
-            y={Math.min(...series.map((s) => y(s.values[hover])))}
+            y={Math.min(PAD.top + innerH, ...series.filter((s) => Number.isFinite(s.values[hover])).map((s) => y(s.values[hover])))}
             containerWidth={width}
             heading={labels[hover]}
             rows={series.map((s, i) => ({

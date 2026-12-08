@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { CountUp } from "./motion";
 
 export interface TelemetryChannel {
   id: string;
@@ -28,7 +29,7 @@ export function TelemetryMeter({
   return (
     <div
       className={cn(
-        "w-full border border-white/12 bg-[#0B0D11] p-4 space-y-4",
+        "obs-anim-frame w-full border border-white/12 bg-[#0B0D11] p-4 space-y-4",
         className
       )}
     >
@@ -47,7 +48,7 @@ export function TelemetryMeter({
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
                 <span className="text-[#CFD5DE]">{ch.label}</span>
                 <span className="obs-tabular text-[var(--obs-accent)]">
-                  {String(clamped).padStart(2, "0")}
+                  <CountUp value={clamped} format={(v) => String(Math.round(v)).padStart(2, "0")} />
                   {ch.unit ?? "%"}
                 </span>
               </div>
@@ -67,8 +68,10 @@ export function TelemetryMeter({
                   return (
                     <span
                       key={idx}
+                      // Segments power on left to right once, on mount only.
+                      style={{ animationDelay: `${idx * 18}ms` }}
                       className={cn(
-                        "h-3 transition-colors duration-200",
+                        "obs-anim-fade h-3 transition-colors duration-200",
                         !isFilled && "bg-white/[0.05]",
                         isFilled && !isWarn && !isHigh && "bg-[var(--obs-accent)]",
                         isFilled && isWarn && "bg-[#B89254]",

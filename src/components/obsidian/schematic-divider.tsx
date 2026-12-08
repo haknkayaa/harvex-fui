@@ -35,7 +35,7 @@ export function SchematicDivider({
       )}
 
       {/* 1px hairline rail with optional sweeping accent trace */}
-      <div className="relative h-px flex-1 overflow-hidden bg-white/12">
+      <div className="obs-anim-grow-x relative h-px flex-1 overflow-hidden bg-white/12">
         {animated && (
           <span
             aria-hidden="true"

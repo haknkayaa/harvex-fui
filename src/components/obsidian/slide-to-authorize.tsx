@@ -22,31 +22,41 @@ export function SlideToAuthorize({
   className,
 }: SlideToAuthorizeProps) {
   const trackRef = React.useRef<HTMLDivElement>(null);
+  const thumbRef = React.useRef<HTMLDivElement>(null);
+  /** Pointer offset from the thumb's left edge when the grab started. */
+  const grabOffset = React.useRef(0);
   const [ratio, setRatio] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
   const [authorized, setAuthorized] = React.useState(false);
 
   const thumbWidth = 48;
 
-  const updateFromClientX = React.useCallback(
-    (clientX: number) => {
-      const track = trackRef.current;
-      if (!track) return 0;
-      const rect = track.getBoundingClientRect();
-      const maxTravel = Math.max(1, rect.width - thumbWidth - 8);
-      const raw = (clientX - rect.left - thumbWidth / 2 - 4) / maxTravel;
-      const clamped = Math.max(0, Math.min(1, raw));
-      setRatio(clamped);
-      return clamped;
-    },
-    []
-  );
+  const updateFromClientX = React.useCallback((clientX: number) => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const rect = track.getBoundingClientRect();
+    const maxTravel = Math.max(1, rect.width - thumbWidth - 8);
+    const raw = (clientX - rect.left - grabOffset.current - 4) / maxTravel;
+    const clamped = Math.max(0, Math.min(1, raw));
+    setRatio(clamped);
+    return clamped;
+  }, []);
 
+  const authorize = () => {
+    setRatio(1);
+    setAuthorized(true);
+    onAuthorize?.();
+  };
+
+  // A drag only starts on the thumb itself: tapping the far end of the
+  // track must never authorize.
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (authorized) return;
+    if (authorized || e.button > 0) return;
+    const thumb = thumbRef.current?.getBoundingClientRect();
+    if (!thumb || e.clientX < thumb.left - 6 || e.clientX > thumb.right + 6) return;
+    grabOffset.current = Math.max(0, Math.min(thumbWidth, e.clientX - thumb.left));
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
-    updateFromClientX(e.clientX);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -58,13 +68,29 @@ export function SlideToAuthorize({
     if (!dragging || authorized) return;
     const finalRatio = updateFromClientX(e.clientX);
     setDragging(false);
-    if (finalRatio >= 0.88) {
-      setRatio(1);
-      setAuthorized(true);
-      onAuthorize?.();
-    } else {
-      setRatio(0);
-    }
+    if (finalRatio >= 0.88) authorize();
+    else setRatio(0);
+  };
+
+  // An interrupted gesture (scroll takeover, lost capture) always springs back.
+  const handlePointerCancel = () => {
+    if (!dragging) return;
+    setDragging(false);
+    setRatio(0);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (authorized) return;
+    let next: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") next = ratio + 0.1;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = ratio - 0.1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 1;
+    if (next === null) return;
+    e.preventDefault();
+    const clamped = Math.max(0, Math.min(1, Math.round(next * 10) / 10));
+    if (clamped >= 1) authorize();
+    else setRatio(clamped);
   };
 
   const handleReset = () => {
@@ -88,7 +114,8 @@ export function SlideToAuthorize({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onLostPointerCapture={handlePointerCancel}
         className={cn(
           "relative flex h-12 w-full items-center overflow-hidden border select-none touch-none transition-colors duration-200",
           authorized
@@ -135,11 +162,21 @@ export function SlideToAuthorize({
           </span>
         </div>
 
-        {/* Mechanical drag thumb */}
+        {/* Mechanical drag thumb: also a keyboard slider (arrows, Home, End) */}
         <div
-          aria-hidden="true"
+          ref={thumbRef}
+          role="slider"
+          tabIndex={authorized ? -1 : 0}
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={authorized ? 100 : percent}
+          aria-valuetext={authorized ? authorizedLabel : `${percent}%`}
+          aria-disabled={authorized || undefined}
+          onKeyDown={handleKeyDown}
           className={cn(
             "absolute top-1 bottom-1 left-1 z-20 flex w-12 items-center justify-center border",
+            "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[#060709]",
             !dragging && "transition-all duration-300 ease-out",
             authorized
               ? "border-[#6D8C7D] bg-[#6D8C7D]/25 text-[#DCECE4] cursor-default"
@@ -150,15 +187,21 @@ export function SlideToAuthorize({
           }}
         >
           {authorized ? (
-            <Check className="h-4 w-4" />
+            <Check className="obs-anim-pop h-4 w-4" />
           ) : (
-            <ChevronsRight className="h-4 w-4 text-[var(--obs-accent)]" />
+            // Idle hint: the chevrons nudge toward the goal until grabbed.
+            <ChevronsRight
+              className={cn(
+                "h-4 w-4 text-[var(--obs-accent)]",
+                !dragging && ratio === 0 && "obs-anim-nudge"
+              )}
+            />
           )}
         </div>
       </div>
 
       {authorized && showReset && (
-        <div className="flex justify-end">
+        <div className="obs-anim-fade flex justify-end">
           <button
             type="button"
             onClick={handleReset}

@@ -4,6 +4,7 @@ import * as React from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CornerBrackets } from "./corner-brackets";
+import { useInView, useObsReducedMotion } from "./motion";
 
 export type SchematicMode = "polyhedron" | "waveform" | "grid-lock";
 
@@ -23,9 +24,12 @@ export function VectorSchematic({
   const [mode, setMode] = React.useState<SchematicMode>(defaultMode);
   const [playing, setPlaying] = React.useState(true);
   const [phase, setPhase] = React.useState(0);
+  const reduced = useObsReducedMotion();
+  const [rootRef, inView] = useInView<HTMLDivElement>({ rootMargin: "80px" });
 
+  // The waveform loop honours the motion setting and idles offscreen.
   React.useEffect(() => {
-    if (!playing || mode !== "waveform") return;
+    if (!playing || mode !== "waveform" || reduced || !inView) return;
     let raf = 0;
     const loop = () => {
       setPhase((p) => (p + 0.045) % (Math.PI * 2));
@@ -33,7 +37,7 @@ export function VectorSchematic({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [playing, mode]);
+  }, [playing, mode, reduced, inView]);
 
   const wavePath = React.useMemo(() => {
     const pts: string[] = [];
@@ -52,8 +56,9 @@ export function VectorSchematic({
 
   return (
     <div
+      ref={rootRef}
       className={cn(
-        "relative w-full border border-white/12 bg-[#0B0D11]",
+        "obs-anim-frame relative w-full border border-white/12 bg-[#0B0D11]",
         className
       )}
     >

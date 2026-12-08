@@ -45,7 +45,7 @@ export default function HomePage() {
           <div className="max-w-xl">
             <CodeBlock
               compact
-              code="npx shadcn@latest add https://harvex-fui.dev/r/harvex-fui.json"
+              code="npx shadcn@latest add https://harvex-fui.vercel.app/r/harvex-fui.json"
               copyLabel={dict.docs.copy}
               copiedLabel={dict.docs.copied}
             />

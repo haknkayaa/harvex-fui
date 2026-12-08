@@ -1,12 +1,15 @@
 "use client";
 
 import * as React from "react";
+import { cn } from "@/lib/utils";
 import {
   CHART_THRESHOLD,
   ChartDataTable,
   ChartFrame,
   ChartLegend,
   ChartTooltip,
+  finiteExtent,
+  finiteOr,
   formatValue,
   niceTicks,
   seriesColor,
@@ -53,11 +56,11 @@ export function TacticalBarChart({
   const colors = series.map((s, i) => seriesColor(i, series.length, s.color));
 
   const totals = labels.map((_, i) =>
-    series.reduce((acc, s) => acc + Math.max(0, s.values[i] ?? 0), 0)
+    series.reduce((acc, s) => acc + Math.max(0, finiteOr(s.values[i])), 0)
   );
   const peak = stacked
     ? Math.max(...totals)
-    : Math.max(...series.flatMap((s) => s.values));
+    : finiteExtent(series.flatMap((s) => s.values), [0, 0])[1];
   const ticks = niceTicks(0, Math.max(peak, threshold?.value ?? 0), 4);
   const vMax = ticks[ticks.length - 1];
 
@@ -88,7 +91,7 @@ export function TacticalBarChart({
     const bandStart = (horizontal ? PAD.top : PAD.left) + i * band + groupPad / 2;
     let stackOffset = 0;
     series.forEach((s, si) => {
-      const v = Math.max(0, s.values[i] ?? 0);
+      const v = Math.max(0, finiteOr(s.values[i]));
       const l = len(v);
       if (l <= 0) return;
       const cross = stacked ? bandStart : bandStart + si * (barSize + GAP);
@@ -106,7 +109,7 @@ export function TacticalBarChart({
 
   const tooltipAnchor = (i: number) => {
     const center = (horizontal ? PAD.top : PAD.left) + i * band + band / 2;
-    const top = stacked ? totals[i] : Math.max(...series.map((s) => s.values[i] ?? 0));
+    const top = stacked ? totals[i] : Math.max(0, ...series.map((s) => finiteOr(s.values[i])));
     return horizontal
       ? { x: Math.min(PAD.left + len(top), width - 8), y: center - 10 }
       : { x: center, y: PAD.top + plotH - len(top) };
@@ -180,7 +183,9 @@ export function TacticalBarChart({
               height={r.h}
               fill={r.color}
               opacity={hover === null || r.key.startsWith(`${hover}-`) ? 1 : 0.45}
-              className="transition-opacity duration-150"
+              // Bars rise from the baseline once, staggered by category.
+              className={cn("transition-opacity duration-150", horizontal ? "obs-anim-grow-x" : "obs-anim-grow-y")}
+              style={{ animationDelay: `${(parseInt(r.key, 10) || 0) * 35}ms` }}
             />
           ))}
 

@@ -42,7 +42,29 @@ export interface ChartSeries {
 /* -------------------------------------------------------------------------- */
 
 /** Round-number tick values covering [min, max]. */
+/** Coerces missing / NaN / ±Infinity to `fallback` (used for bar lengths). */
+export function finiteOr(v: number | undefined | null, fallback = 0) {
+  return typeof v === "number" && Number.isFinite(v) ? v : fallback;
+}
+
+/** [min, max] over finite values only; `fallback` when there are none. */
+export function finiteExtent(values: readonly number[], fallback: [number, number] = [0, 1]): [number, number] {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const v of values) {
+    if (!Number.isFinite(v)) continue;
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return lo <= hi ? [lo, hi] : fallback;
+}
+
 export function niceTicks(min: number, max: number, count = 4): number[] {
+  if (!Number.isFinite(min) || !Number.isFinite(max)) {
+    min = 0;
+    max = 1;
+  }
+  if (min > max) [min, max] = [max, min];
   if (min === max) {
     max = min + 1;
   }
@@ -61,6 +83,7 @@ export function niceTicks(min: number, max: number, count = 4): number[] {
 }
 
 export function formatValue(v: number, unit = "") {
+  if (!Number.isFinite(v)) return "—";
   const abs = Math.abs(v);
   const text =
     abs >= 1000
@@ -114,7 +137,7 @@ export function ChartFrame({
   return (
     <div
       className={cn(
-        "w-full min-w-0 border border-white/12 bg-[#0B0D11] p-4 space-y-3",
+        "obs-anim-frame w-full min-w-0 border border-white/12 bg-[#0B0D11] p-4 space-y-3",
         className
       )}
     >

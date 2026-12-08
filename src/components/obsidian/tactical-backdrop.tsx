@@ -15,7 +15,7 @@ export function TacticalBackdrop({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden select-none",
+        "obs-anim-fade pointer-events-none absolute inset-0 overflow-hidden select-none",
         className
       )}
     >

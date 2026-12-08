@@ -33,7 +33,7 @@ export function CornerBrackets({
   return (
     <span
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0", className)}
+      className={cn("obs-anim-fade pointer-events-none absolute inset-0", className)}
     >
       <span className={cn("absolute top-0 left-0 border-t border-l", s, c)} />
       <span className={cn("absolute top-0 right-0 border-t border-r", s, c)} />

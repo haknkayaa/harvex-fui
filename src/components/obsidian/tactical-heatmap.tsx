@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import {
+  finiteExtent,
   CHART_ACCENT_RGB,
   ChartDataTable,
   ChartFrame,
@@ -49,12 +50,14 @@ export function TacticalHeatmap({
   const [hover, setHover] = React.useState<[number, number] | null>(null);
 
   const flat = values.flat();
-  const lo = min ?? Math.min(...flat);
-  const hi = max ?? Math.max(...flat);
+  const [flo, fhi] = finiteExtent(flat);
+  const lo = min ?? flo;
+  const hi = max ?? fhi;
   const span = hi - lo || 1;
 
   // Sequential single-hue ramp: faint -> full accent (reads light on dark).
   const alphaFor = (v: number) => {
+    if (!Number.isFinite(v)) return 0.04; // missing cell: empty slot
     const k = Math.max(0, Math.min(1, (v - lo) / span));
     const step = Math.min(steps - 1, Math.floor(k * steps));
     return 0.1 + (step / (steps - 1)) * 0.85;
@@ -146,6 +149,9 @@ export function TacticalHeatmap({
                       stroke={active ? "#E6E9EE" : "none"}
                       strokeWidth={1}
                       onPointerEnter={() => setHover([ri, ci])}
+                      // Cells resolve along the diagonal, once on mount.
+                      className="obs-anim-fade"
+                      style={{ animationDelay: `${(ri + ci) * 14}ms` }}
                     />
                   );
                 })}

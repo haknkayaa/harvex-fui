@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useMountCountUp } from "./motion";
 
 export interface RadialReticleProps {
   /** Primary numeric metric (0-100) */
@@ -26,7 +27,9 @@ export function RadialReticle({
   const clamped = Math.max(0, Math.min(100, value));
   const r = 74;
   const circumference = 2 * Math.PI * r;
-  const dashOffset = circumference * (1 - clamped / 100);
+  // Arc and readout sweep up from zero on mount, then ease between values.
+  const shown = useMountCountUp(clamped, 700);
+  const dashOffset = circumference * (1 - shown / 100);
 
   return (
     <div
@@ -122,7 +125,6 @@ export function RadialReticle({
             strokeDashoffset={dashOffset}
             strokeLinecap="butt"
             transform="rotate(-90 110 110)"
-            className="transition-all duration-300 ease-out"
           />
 
           {/* Counter-rotating inner dashed reticle */}
@@ -157,7 +159,7 @@ export function RadialReticle({
             {heading}
           </span>
           <span className="obs-tabular mt-0.5 font-mono text-2xl font-medium tracking-tight text-[#E6E9EE]">
-            {clamped}
+            {Math.round(shown)}
             <span className="ml-0.5 text-xs text-[var(--obs-accent)]">{unit}</span>
           </span>
           <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8E98A6]">
