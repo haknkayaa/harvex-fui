@@ -8,9 +8,8 @@ import { cn } from "@/lib/utils";
 import { getDict, type Locale } from "@/lib/i18n";
 import {
   componentCatalog,
-  getComponentsByCategory,
-  type ComponentCategory,
 } from "@/lib/docs-catalog";
+import { discoveryEntries, discoveryGroups, discoveryHref } from "@/lib/discovery-groups";
 import { dashboardExamples } from "@/lib/dashboard-examples";
 import { SiteHeader, Wordmark } from "./site-header";
 
@@ -178,6 +177,8 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
     const base = [
       { title: dict.sidebar.introduction, href: `/${locale}/docs`, subtitle: dict.sidebar.gettingStarted },
       { title: dict.sidebar.installation, href: `/${locale}/docs/installation`, subtitle: dict.sidebar.gettingStarted },
+      { title: "Theme Configurator", href: `/${locale}/configurator`, subtitle: "JSON YAML theme color design tokens palette" },
+      { title: "Icon library", href: `/${locale}/icons`, subtitle: "Icons symbols animated" },
       { title: dict.sidebar.designTokens, href: `/${locale}/docs/design-tokens`, subtitle: dict.sidebar.gettingStarted },
       ...componentCatalog.map((c) => ({
         title: c.name,
@@ -202,13 +203,7 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
     );
   }, [dict, locale, query, graphics]);
 
-  const categories: { key: ComponentCategory; label: string }[] = [
-    { key: "core", label: dict.sidebar.core },
-    { key: "form", label: dict.sidebar.form },
-    { key: "overlay", label: dict.sidebar.overlay },
-    { key: "hud", label: dict.sidebar.hud },
-    { key: "charts", label: dict.sidebar.charts },
-  ];
+  const entries = discoveryEntries(componentCatalog, graphics);
 
   const close = () => setMobileOpen(false);
 
@@ -220,6 +215,7 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
           { href: `/${locale}/docs/components`, label: dict.docs.allComponents },
           { href: `/${locale}/docs/installation`, label: dict.sidebar.installation },
           { href: `/${locale}/docs/design-tokens`, label: dict.sidebar.designTokens },
+          { href: `/${locale}/configurator`, label: "Configurator" },
         ].map((item) => (
           <SidebarLink key={item.href} href={item.href} active={pathname === item.href} onClick={close}>
             {item.label}
@@ -227,31 +223,13 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
         ))}
       </SidebarGroup>
 
-      {categories.map((cat) => (
-        <SidebarGroup key={cat.key} title={cat.label}>
-          {getComponentsByCategory(cat.key).map((comp) => {
-            const href = `/${locale}/docs/components/${comp.slug}`;
-            return (
-              <SidebarLink
-                key={comp.slug}
-                href={href}
-                active={pathname === href}
-                onClick={close}
-                badge={NEW_SLUGS.has(comp.slug) ? (locale === "tr" ? "Yeni" : "New") : undefined}
-              >
-                {comp.name.replace("Tactical", "")}
-              </SidebarLink>
-            );
+      {discoveryGroups.map((group) => (
+        <SidebarGroup key={group.id} title={group.title[locale]}>
+          {entries.filter(entry => entry.group === group.id).map(entry => {
+            const href=discoveryHref(locale,entry);
+            return <SidebarLink key={href} href={href} active={pathname===href} onClick={close} badge={NEW_SLUGS.has(entry.slug) && entry.kind==="interface" ? (locale==="tr"?"Yeni":"New"):undefined}>{entry.name.replace("Tactical","")}</SidebarLink>;
           })}
-        </SidebarGroup>
-      ))}
-
-      {graphicCategories.map((cat) => (
-        <SidebarGroup key={cat.id} title={cat.title[locale]}>
-          {graphics.filter((g) => g.category === cat.id).map((g) => {
-            const href = `/${locale}/docs/components/graphics/${g.slug}`;
-            return <SidebarLink key={g.slug} href={href} active={pathname === href} onClick={close}>{g.name}</SidebarLink>;
-          })}
+          {group.id==="symbols"&&<SidebarLink href={`/${locale}/icons`} active={pathname.endsWith("/icons")} onClick={close}>{locale==="tr"?"İkon kütüphanesi":"Icon library"}</SidebarLink>}
         </SidebarGroup>
       ))}
 
@@ -304,7 +282,7 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
 
       <PageFrame>
         <div className="px-6 lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[232px_minmax(0,1fr)_200px]">
-          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] flex-col lg:flex">
+          <aside className="sticky top-[104px] hidden h-[calc(100vh-104px)] 2xl:top-16 2xl:h-[calc(100vh-4rem)] flex-col lg:flex">
             <div className="flex-1 overflow-y-auto">{sidebar}</div>
             <Link
               href={`/${locale}/docs/components/point-cloud`}
@@ -338,7 +316,7 @@ export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphi
 
           <main className="min-w-0 py-10 lg:py-12">{children}</main>
 
-          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] overflow-y-auto py-12 xl:block">
+          <aside className="sticky top-[104px] hidden h-[calc(100vh-104px)] 2xl:top-16 2xl:h-[calc(100vh-4rem)] overflow-y-auto py-12 xl:block">
             {toc.length > 0 && (
               <OnThisPage
                 toc={toc}

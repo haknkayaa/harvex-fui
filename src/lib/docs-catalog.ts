@@ -1,3 +1,4 @@
+import { cinematicComponents } from "./cinematic-components";
 import { referenceComponentCatalog } from "./reference-components";
 export type ComponentCategory = "core" | "form" | "overlay" | "hud" | "charts";
 
@@ -24,6 +25,7 @@ export interface ComponentDocItem {
 }
 
 export const componentCatalog: ComponentDocItem[] = [
+  ...cinematicComponents,
   ...referenceComponentCatalog,
   // CORE CONTROLS
   {

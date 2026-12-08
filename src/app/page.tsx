@@ -8,6 +8,7 @@ import { atlasEntries } from "@/lib/atlas";
 import { CodeBlock } from "@/components/docs/code-block";
 import { EverydayShowcase } from "@/components/docs/everyday-showcase";
 import { ExampleGallery } from "@/components/docs/example-gallery";
+import { CinematicBackground } from "@/components/obsidian/cinematic-background";
 import { GraphicsHero } from "@/components/docs/graphics-hero";
 import { GraphicCardPreview } from "@/components/docs/graphic-card-preview";
 import { SiteHeader } from "@/components/docs/site-header";
@@ -23,8 +24,9 @@ export default function HomePage() {
   const dict = getDict("tr");
   return <div className="min-h-screen bg-site-bg text-site-fg"><SiteHeader locale="tr" /><PageFrame>
     <main>
-      <section className="relative px-5 pb-12 pt-12 sm:px-10 lg:pt-16">
-        <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section className="relative isolate overflow-hidden px-5 pb-12 pt-12 sm:px-10 lg:pt-16">
+        <CinematicBackground variant="grid" intensity={0.19}/>
+        <div className="relative grid items-center gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="min-w-0">
             <div className="mb-6 font-site-mono text-[10px] tracking-[.2em] text-site-subtle">HARVEX / FUNCTIONAL FUTURISTIC INTERFACES</div>
             <h1 className="font-display text-[clamp(40px,5.5vw,76px)] leading-[1.04] tracking-[-0.045em]">Sinematik arayüzler.<br/><span className="text-site-subtle">Gerçek uygulamalar.</span></h1>
@@ -44,6 +46,11 @@ export default function HomePage() {
       <section className="px-5 py-14 sm:px-10"><div className="mb-8 flex flex-wrap items-end justify-between gap-5"><div className="max-w-xl"><span className="font-site-mono text-[10px] tracking-[0.2em] text-site-faint">02 / GRAPHICS ENGINE</span><h2 className="mt-3 font-display text-3xl tracking-tight">Kendi grafiklerini oluştur.</h2><p className="mt-3 text-sm leading-relaxed text-site-subtle">Dairesel grafikler, teknik çizimler ve mekânsal görselleştirmeler. İhtiyaç duyduğunda aynı sistemin içinde.</p></div><Link href="/tr/atlas" className="text-sm font-medium">{atlasEntries.length} grafik · Atlas'ı keşfet ↗</Link></div><div className="grid gap-4 md:grid-cols-3">{graphics.map((graphic) => <Link key={graphic.slug} href={`/tr/docs/components/graphics/${graphic.slug}`} className="group overflow-hidden rounded-2xl border border-site-border hover:border-site-border-strong"><div className="obs-stage flex h-60 items-center justify-center overflow-hidden p-5"><GraphicCardPreview slug={graphic.slug} /></div><div className="space-y-2 p-5"><div className="font-site-mono text-[10px] text-site-faint">{graphic.name}</div><h3 className="text-base font-semibold">{graphic.title}</h3><p className="text-sm leading-relaxed text-site-subtle">{graphic.text}</p></div></Link>)}</div></section>
 
       <section className="mx-5 mb-12 flex flex-wrap items-center justify-between gap-4 border-y border-site-border py-6 sm:mx-10"><div><h2 className="font-display text-2xl">HARVEX Icons</h2><p className="mt-2 text-sm text-site-subtle">Teknik SVG sembolleri ve sistem durumuna tepki veren animasyonlu ikonlar.</p></div><Link href="/tr/icons" className="inline-flex items-center gap-2 text-sm font-medium">İkonları keşfet <ArrowUpRight size={16}/></Link></section>
+      <section className="px-5 py-10 sm:px-10">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><span className="font-site-mono text-[10px] tracking-[.2em] text-site-faint">MOTION / DESIGN SYSTEM</span><h2 className="mt-3 font-display text-3xl">Arayüzün yaşayan katmanları.</h2><p className="mt-2 text-sm text-site-subtle">Teknik hareket, mat dolgu ve renk temaları. Neon olmadan.</p></div><Link href="/tr/configurator" className="inline-flex items-center gap-2 rounded-md border border-site-border px-4 py-2 text-sm hover:bg-site-muted">Tema configurator <ArrowUpRight size={15}/></Link></div>
+        <div className="grid gap-3 md:grid-cols-3">{(["grid","orbital","signal"] as const).map((variant,i)=><Link key={variant} href="/tr/docs/components/cinematic-background" className="obs-stage group relative isolate flex min-h-40 flex-col justify-between overflow-hidden rounded-xl border border-site-border p-5 hover:border-site-border-strong"><CinematicBackground variant={variant} intensity={.85}/><span className="relative font-mono text-[10px] tracking-widest text-[var(--obs-accent)]">FX / 0{i+1}</span><span className="relative flex items-center justify-between font-medium capitalize text-[var(--obs-text)]">{variant} <ArrowUpRight size={15}/></span></Link>)}</div>
+        <div className="mt-4 flex flex-wrap gap-5 text-sm"><Link href="/tr/docs/components/hero">Hero bileşeni ↗</Link><Link href="/tr/docs/components/navigation">Yatay / dikey navigasyon ↗</Link><Link href="/tr/docs/components">Tüm bileşen kategorileri ↗</Link></div>
+      </section>
       <section id="everyday" className="scroll-mt-20 px-5 py-14 sm:px-10">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5"><div className="max-w-xl"><span className="font-site-mono text-[10px] tracking-[0.2em] text-site-faint">03 / EVERYDAY COMPONENTS</span><h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Güzel görünür. İş de görür.</h2><p className="mt-3 text-sm leading-relaxed text-site-subtle">Üzerine gel, tıkla, değiştir. Yaygın bileşenleri farklı yüzeyler, durumlar ve kontrollü hareketlerle keşfet.</p></div><Link href="/tr/docs/components" className="inline-flex items-center gap-2 text-sm font-medium">{componentCatalog.length} bileşeni incele <ArrowUpRight size={15} /></Link></div>
         <EverydayShowcase />

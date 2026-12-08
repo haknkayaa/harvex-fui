@@ -69,6 +69,7 @@ export function SiteHeader({
     { href: `/${locale}/docs`, label: dict.nav.docs, active: pathname.includes("/docs") && !isComponents && !isTokens && !isAtlas },
     { href: `/${locale}/docs/components`, label: dict.nav.components, active: isComponents },
     { href: `/${locale}/atlas`, label: "Atlas", active: isAtlas },
+    { href: `/${locale}/configurator`, label: "Configurator", active: pathname.includes("/configurator") },
     { href: `/${locale}/icons`, label: locale === "tr" ? "İkonlar" : "Icons", active: pathname.includes("/icons") },
     { href: `/${locale}/examples`, label: locale === "tr" ? "Örnekler" : "Examples", active: isExamples },
     { href: `/${locale}/docs/design-tokens`, label: dict.nav.tokens, active: isTokens },
@@ -76,7 +77,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-site-border bg-site-bg/85 backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-[1320px] grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 xl:grid-cols-[1fr_auto_1fr] xl:gap-4">
+      <div className="mx-auto grid h-16 max-w-[1320px] grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 2xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-4">
         <div className="flex items-center gap-3">
           {leading}
           <Wordmark />
@@ -84,7 +85,7 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-0.5 rounded-full border border-site-border bg-site-surface/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)] xl:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-site-border bg-site-surface/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)] 2xl:flex 2xl:justify-self-center"
         >
           {links.map((l) => (
             <Link
@@ -92,7 +93,7 @@ export function SiteHeader({
               href={l.href}
               aria-current={l.active ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
+                "rounded-full px-2.5 py-1.5 text-[13px] transition-colors",
                 l.active ? "font-medium text-site-fg" : "text-site-subtle hover:text-site-fg"
               )}
             >
@@ -103,7 +104,7 @@ export function SiteHeader({
             href="/llms.txt"
             target="_blank"
             rel="noreferrer"
-            className="rounded-full px-3.5 py-1.5 text-[13px] text-site-subtle transition-colors hover:text-site-fg"
+            className="rounded-full px-2.5 py-1.5 text-[13px] text-site-subtle transition-colors hover:text-site-fg"
           >
             llms.txt
           </a>
@@ -125,7 +126,7 @@ export function SiteHeader({
           </Link>
         </div>
       </div>
-      <nav aria-label={locale === "tr" ? "Mobil gezinme" : "Mobile navigation"} className="flex gap-1 overflow-x-auto border-t border-site-border px-3 py-1.5 xl:hidden">
+      <nav aria-label={locale === "tr" ? "Mobil gezinme" : "Mobile navigation"} className="flex gap-1 overflow-x-auto border-t border-site-border px-3 py-1.5 2xl:hidden">
         {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined} className={cn("shrink-0 rounded-md px-3 py-1.5 text-xs", l.active ? "bg-site-muted font-medium text-site-fg" : "text-site-subtle hover:bg-site-muted")}>{l.label}</Link>)}
       </nav>
     </header>
