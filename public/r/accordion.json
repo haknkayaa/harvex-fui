@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "obsidian-accordion",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/obsidian/tactical-accordion.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Plus, Minus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TacticalAccordionItem {\n  id: string;\n  code?: string;\n  title: string;\n  content: React.ReactNode;\n}\n\nexport interface TacticalAccordionProps {\n  items: TacticalAccordionItem[];\n  defaultOpenId?: string;\n  allowMultiple?: boolean;\n  className?: string;\n}\n\nexport function TacticalAccordion({\n  items,\n  defaultOpenId,\n  allowMultiple = false,\n  className,\n}: TacticalAccordionProps) {\n  const [openIds, setOpenIds] = React.useState<string[]>(\n    defaultOpenId ? [defaultOpenId] : items[0] ? [items[0].id] : []\n  );\n\n  const toggle = (id: string) => {\n    setOpenIds((prev) => {\n      const exists = prev.includes(id);\n      if (allowMultiple) {\n        return exists ? prev.filter((x) => x !== id) : [...prev, id];\n      }\n      return exists ? [] : [id];\n    });\n  };\n\n  return (\n    <div\n      className={cn(\n        \"w-full border border-white/12 bg-[#0B0D11] divide-y divide-white/10\",\n        className\n      )}\n    >\n      {items.map((item, index) => {\n        const isOpen = openIds.includes(item.id);\n        return (\n          <div key={item.id} className=\"group\">\n            <button\n              type=\"button\"\n              aria-expanded={isOpen}\n              onClick={() => toggle(item.id)}\n              className={cn(\n                \"flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer\",\n                isOpen\n                  ? \"bg-[#10141B] text-[#E6E9EE]\"\n                  : \"text-[#B6C0CC] hover:bg-white/[0.025] hover:text-[#E6E9EE]\"\n              )}\n            >\n              <span className=\"flex items-center gap-3\">\n                <span className=\"obs-tabular font-mono text-[10px] tracking-[0.14em] text-[var(--obs-accent)]\">\n                  {item.code ?? String(index + 1).padStart(2, \"0\")}\n                </span>\n                <span className=\"font-mono text-xs uppercase tracking-[0.12em]\">\n                  {item.title}\n                </span>\n              </span>\n              <span className=\"flex h-5 w-5 items-center justify-center border border-white/12 text-[#8E98A6]\">\n                {isOpen ? (\n                  <Minus className=\"h-3 w-3 text-[var(--obs-accent)]\" />\n                ) : (\n                  <Plus className=\"h-3 w-3\" />\n                )}\n              </span>\n            </button>\n\n            {isOpen && (\n              <div className=\"border-t border-white/6 bg-[#080A0D] px-4 py-4 pl-11 text-sm leading-relaxed text-[#9AA4B2]\">\n                {item.content}\n              </div>\n            )}\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

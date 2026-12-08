@@ -1,0 +1,146 @@
+"use client";
+
+import * as React from "react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type ActionState = "idle" | "executing" | "confirmed";
+
+export interface TacticalActionButtonProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
+  label: string;
+  executingLabel?: string;
+  confirmedLabel?: string;
+  code?: string;
+  durationMs?: number;
+  onExecute?: () => Promise<void> | void;
+}
+
+export function TacticalActionButton({
+  label,
+  executingLabel = "EXECUTING...",
+  confirmedLabel = "CONFIRMED",
+  code = "EXE",
+  durationMs = 1400,
+  onExecute,
+  className,
+  disabled,
+  ...props
+}: TacticalActionButtonProps) {
+  const [state, setState] = React.useState<ActionState>("idle");
+  const [progress, setProgress] = React.useState(0);
+
+  const handleTrigger = async () => {
+    if (state !== "idle" || disabled) return;
+    setState("executing");
+    setProgress(0);
+
+    const start = performance.now();
+    const tick = (now: number) => {
+      const pct = Math.min(100, ((now - start) / durationMs) * 100);
+      setProgress(pct);
+      if (pct < 100) {
+        requestAnimationFrame(tick);
+      }
+    };
+    requestAnimationFrame(tick);
+
+    try {
+      await Promise.all([
+        onExecute?.(),
+        new Promise((resolve) => setTimeout(resolve, durationMs)),
+      ]);
+      setProgress(100);
+      setState("confirmed");
+      setTimeout(() => {
+        setState("idle");
+        setProgress(0);
+      }, 1800);
+    } catch {
+      setState("idle");
+      setProgress(0);
+    }
+  };
+
+  const currentLabel =
+    state === "executing"
+      ? executingLabel
+      : state === "confirmed"
+        ? confirmedLabel
+        : label;
+
+  return (
+    <button
+      type="button"
+      onClick={handleTrigger}
+      disabled={disabled || state === "executing"}
+      className={cn(
+        "group relative inline-flex items-stretch font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 cursor-pointer select-none",
+        "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
+        "disabled:cursor-wait",
+        className
+      )}
+      {...props}
+    >
+      {/* Primary Command Chassis */}
+      <span
+        className={cn(
+          "relative flex h-10 items-center gap-3 overflow-hidden border px-4 transition-colors duration-200",
+          state === "idle" &&
+            "border-white/18 bg-[#101319] text-[#E6E9EE] group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[#141921]",
+          state === "executing" &&
+            "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[#0D1117] text-[#E6E9EE]",
+          state === "confirmed" &&
+            "border-[#6D8C7D]/70 bg-[#6D8C7D]/14 text-[#D2E2DA]"
+        )}
+      >
+        {/* Mechanical bottom hairline progress sweep */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute bottom-0 left-0 h-[2px] transition-opacity duration-150",
+            state === "executing"
+              ? "bg-[var(--obs-accent)] opacity-100"
+              : state === "confirmed"
+                ? "bg-[#6D8C7D] opacity-100"
+                : "opacity-0"
+          )}
+          style={{ width: `${progress}%` }}
+        />
+
+        <span className="obs-tabular text-[9px] text-[#545E6C] border-r border-white/10 pr-2.5">
+          {code}
+        </span>
+
+        <span className="min-w-[116px] text-left">{currentLabel}</span>
+
+        {state === "executing" && (
+          <span className="obs-tabular text-[10px] text-[var(--obs-accent)]">
+            {String(Math.round(progress)).padStart(3, "0")}%
+          </span>
+        )}
+      </span>
+
+      {/* Detached Action Module that mechanically couples into chassis during execution */}
+      <span
+        className={cn(
+          "flex h-10 w-10 items-center justify-center border transition-all duration-200",
+          state === "idle" &&
+            "ml-1.5 border-white/18 bg-[#101319] text-[var(--obs-accent)] group-hover:ml-0 group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[rgb(var(--obs-accent-rgb)/0.14)] group-hover:text-[#E6E9EE]",
+          state === "executing" &&
+            "ml-0 border-l-0 border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[rgb(var(--obs-accent-rgb)/0.14)] text-[#E6E9EE]",
+          state === "confirmed" &&
+            "ml-0 border-l-0 border-[#6D8C7D]/70 bg-[#6D8C7D]/20 text-[#D2E2DA]"
+        )}
+      >
+        {state === "idle" && (
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        )}
+        {state === "executing" && (
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--obs-accent)]" />
+        )}
+        {state === "confirmed" && <Check className="h-3.5 w-3.5" />}
+      </span>
+    </button>
+  );
+}

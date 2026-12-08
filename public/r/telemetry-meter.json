@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "obsidian-telemetry-meter",
+  "type": "registry:ui",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "components/obsidian/telemetry-meter.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TelemetryChannel {\n  id: string;\n  label: string;\n  value: number; // 0 - 100\n  unit?: string;\n}\n\nexport interface TelemetryMeterProps {\n  channels: TelemetryChannel[];\n  segments?: number;\n  title?: string;\n  code?: string;\n  className?: string;\n}\n\nexport function TelemetryMeter({\n  channels,\n  segments = 20,\n  title = \"SIGNAL TELEMETRY\",\n  code = \"CH-04\",\n  className,\n}: TelemetryMeterProps) {\n  return (\n    <div\n      className={cn(\n        \"w-full border border-white/12 bg-[#0B0D11] p-4 space-y-4\",\n        className\n      )}\n    >\n      <div className=\"flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]\">\n        <span className=\"text-[#8E98A6]\">{title}</span>\n        <span className=\"obs-tabular text-[#545E6C]\">{code}</span>\n      </div>\n\n      <div className=\"space-y-3.5\">\n        {channels.map((ch) => {\n          const clamped = Math.max(0, Math.min(100, ch.value));\n          const activeCount = Math.round((clamped / 100) * segments);\n\n          return (\n            <div key={ch.id} className=\"space-y-1.5\">\n              <div className=\"flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]\">\n                <span className=\"text-[#CFD5DE]\">{ch.label}</span>\n                <span className=\"obs-tabular text-[var(--obs-accent)]\">\n                  {String(clamped).padStart(2, \"0\")}\n                  {ch.unit ?? \"%\"}\n                </span>\n              </div>\n\n              <div\n                className=\"grid gap-1\"\n                style={{\n                  gridTemplateColumns: `repeat(${segments}, minmax(0, 1fr))`,\n                }}\n              >\n                {Array.from({ length: segments }).map((_, idx) => {\n                  const isFilled = idx < activeCount;\n                  const isHigh = idx >= Math.floor(segments * 0.85);\n                  const isWarn =\n                    idx >= Math.floor(segments * 0.7) && !isHigh;\n\n                  return (\n                    <span\n                      key={idx}\n                      className={cn(\n                        \"h-3 transition-colors duration-200\",\n                        !isFilled && \"bg-white/[0.05]\",\n                        isFilled && !isWarn && !isHigh && \"bg-[var(--obs-accent)]\",\n                        isFilled && isWarn && \"bg-[#B89254]\",\n                        isFilled && isHigh && \"bg-[#A84A4A]\"\n                      )}\n                    />\n                  );\n                })}\n              </div>\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

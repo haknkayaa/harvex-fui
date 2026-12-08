@@ -1,0 +1,90 @@
+"use client";
+
+import * as React from "react";
+import { Plus, Minus } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface TacticalAccordionItem {
+  id: string;
+  code?: string;
+  title: string;
+  content: React.ReactNode;
+}
+
+export interface TacticalAccordionProps {
+  items: TacticalAccordionItem[];
+  defaultOpenId?: string;
+  allowMultiple?: boolean;
+  className?: string;
+}
+
+export function TacticalAccordion({
+  items,
+  defaultOpenId,
+  allowMultiple = false,
+  className,
+}: TacticalAccordionProps) {
+  const [openIds, setOpenIds] = React.useState<string[]>(
+    defaultOpenId ? [defaultOpenId] : items[0] ? [items[0].id] : []
+  );
+
+  const toggle = (id: string) => {
+    setOpenIds((prev) => {
+      const exists = prev.includes(id);
+      if (allowMultiple) {
+        return exists ? prev.filter((x) => x !== id) : [...prev, id];
+      }
+      return exists ? [] : [id];
+    });
+  };
+
+  return (
+    <div
+      className={cn(
+        "w-full border border-white/12 bg-[#0B0D11] divide-y divide-white/10",
+        className
+      )}
+    >
+      {items.map((item, index) => {
+        const isOpen = openIds.includes(item.id);
+        return (
+          <div key={item.id} className="group">
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => toggle(item.id)}
+              className={cn(
+                "flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer",
+                isOpen
+                  ? "bg-[#10141B] text-[#E6E9EE]"
+                  : "text-[#B6C0CC] hover:bg-white/[0.025] hover:text-[#E6E9EE]"
+              )}
+            >
+              <span className="flex items-center gap-3">
+                <span className="obs-tabular font-mono text-[10px] tracking-[0.14em] text-[var(--obs-accent)]">
+                  {item.code ?? String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.12em]">
+                  {item.title}
+                </span>
+              </span>
+              <span className="flex h-5 w-5 items-center justify-center border border-white/12 text-[#8E98A6]">
+                {isOpen ? (
+                  <Minus className="h-3 w-3 text-[var(--obs-accent)]" />
+                ) : (
+                  <Plus className="h-3 w-3" />
+                )}
+              </span>
+            </button>
+
+            {isOpen && (
+              <div className="border-t border-white/6 bg-[#080A0D] px-4 py-4 pl-11 text-sm leading-relaxed text-[#9AA4B2]">
+                {item.content}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

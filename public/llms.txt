@@ -1,0 +1,62 @@
+# OBSIDIAN FUI
+
+> Cinematic Batman / Tactical Steel Sci-Fi UI Kit for React 19 and Tailwind CSS v4.
+> Matte obsidian surfaces, hairline 1px technical framing, 45° chamfer geometry, and cold steel telemetry instrumentation. Zero neon glow, zero arcade game UI clichés.
+
+## Documentation Routes
+- `/` — Interactive Batcomputer live telemetry showcase & component directory
+- `/tr/docs` — Turkish documentation overview
+- `/en/docs` — English documentation overview
+- `/tr/docs/installation` — Installation & shadcn CLI setup
+- `/tr/examples` — Dashboard examples (Operations Center, Threat Intelligence, Fleet Telemetry)
+- `/tr/docs/design-tokens` — Batcomputer / Tactical Steel color tokens, typography, and chamfer geometry
+
+## Shadcn Registry Install
+```bash
+npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json
+```
+
+## Components (25)
+
+### Core Controls
+- `TacticalButton` (`/r/button.json`) — Press: Matte command button with corner reticle lock-on, code channel, and chamfer option
+- `TacticalActionButton` (`/r/action-button.json`) — Execute: Async split action button that couples mechanically during execution
+- `TacticalTabs` (`/r/tabs.json`) — Switch: Segmented & rail tab switcher with steel hairline indicator
+- `TacticalBadge` (`/r/badge.json`) — Signal: Telemetry classification tags (`default`, `steel`, `nominal`, `amber`, `crimson`, `outline`)
+- `SlideToAuthorize` (`/r/slide-to-confirm.json`) — Authorize: Calibrated tick-ruler drag track for deliberate critical overrides
+- `TacticalCard` (`/r/card.json`) — Contain: Dossier frame with classification strip, corner brackets, chamfer, and drafting grid
+- `TacticalButtonGroup` (`/r/button-group.json`) — Group: Unified command toolbar separated by 1px hairline dividers
+
+### Form & Input
+- `TacticalInput` (`/r/input.json`) — Input: Monospace command input with prefix tag and focus corner lock-on
+- `TacticalSwitch` (`/r/switch.json`) — Toggle: Mechanical detent switch (`ENGAGED` / `STANDBY`)
+- `TacticalSlider` (`/r/slider.json`) — Calibrate: Range slider with bottom tick ruler and tabular numeric readout
+- `TacticalSelect` (`/r/select.json`) — Select: Sharp-framed dropdown selector with index codes
+
+### Overlay & Disclosure
+- `TacticalDialog` (`/r/dialog.json`) — Intercept: Modal briefing dialog with steel corner registration marks
+- `TacticalAccordion` (`/r/accordion.json`) — Expand: Indexed collapsible dossier panels
+- `TacticalToast` (`/r/toast.json`) — Alert: Telemetry notifications with vertical severity bar
+
+### Tactical HUD & Telemetry
+- `RadialReticle` (`/r/radial-reticle.json`) — Track: Pure SVG 36-tick azimuth HUD dial with counter-rotating rings
+- `TelemetryMeter` (`/r/telemetry-meter.json`) — Monitor: Multi-channel segmented signal bar readout
+- `TacticalGlobe` (`/r/tactical-globe.json`) — Locate: Minimalist vector wireframe Earth globe with interactive coordinate nodes
+- `SystemLog` (`/r/system-log.json`) — Stream: Filterable Batcomputer diagnostic event log
+- `VectorSchematic` (`/r/vector-schematic.json`) — Synthesize: Animated polyhedron wireframe, live acoustic waveform, and grid-lock vector instrument
+- `SchematicDivider` (`/r/schematic-divider.json`) — Trace: 1px hairline divider with animated accent trace and registration notches
+- `TacticalBackdrop` (`/r/tactical-backdrop.json`) — Architectural SVG backdrop with rotating calibration polygons, guide vectors, and hairline sweeps
+- `ObsidianThemeProvider` & `AccentSwitcher` (`/r/obsidian-theme.json`) — User-configurable matte accent color system (Steel, Crimson, Cobalt, Emerald, Amber, Custom Hex) and motion toggle
+
+### Charts
+Single-series charts follow the kit accent (`--obs-accent`); multi-series charts use a fixed-order 4-hue palette (`CHART_SERIES_COLORS`: cobalt, ochre, teal, violet) validated for colorblind separation on the #0B0D11 surface. Every chart ships a hover tooltip and a screen-reader data table.
+- `TacticalLineChart` (`/r/line-chart.json`) — Trace: Multi-series line / area chart with crosshair, threshold rule, and tooltip
+- `TacticalBarChart` (`/r/bar-chart.json`) — Compare: Vertical / horizontal, grouped or stacked bar chart
+- `TacticalRadarChart` (`/r/radar-chart.json`) — Profile: Polygonal-ring radar / spider chart with per-axis hover
+- `TacticalSparkline` (`/r/sparkline.json`) — Summarize: KPI stat tile with headline value, delta arrow, and mini trend
+- `TacticalHeatmap` (`/r/heatmap.json`) — Density: Single-hue stepped density matrix
+
+## Dashboard Examples
+- `/tr/examples/ops-center` — Operations Center: KPI tiles, live throughput, sector load, diagnostic stream
+- `/tr/examples/threat-intel` — Threat Intelligence: intrusion heatmap, attack-vector radar, exposure bars
+- `/tr/examples/fleet-telemetry` — Fleet Telemetry: unit selector, capability radar, orbital globe, power distribution

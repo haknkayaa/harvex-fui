@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-bg: #060709;
+  --color-obsidian-surface: #0b0d11;
+  --color-obsidian-elevated: #101319;
+  --color-obsidian-hover: #151921;
+  --color-obsidian-text: #e6e9ee;
+  --color-obsidian-muted: #8e98a6;
+  --color-obsidian-dim: #545e6c;
+  --color-obsidian-steel: #8a9db0;
+  --color-obsidian-amber: #b89254;
+  --color-obsidian-crimson: #a84a4a;
+  --color-obsidian-nominal: #6d8c7d;
+}
+
+:root {
+  --obs-bg: #060709;
+  --obs-surface: #0b0d11;
+  --obs-surface-elevated: #101319;
+  --obs-surface-hover: #151921;
+  --obs-border: rgba(218, 226, 236, 0.10);
+  --obs-border-strong: rgba(218, 226, 236, 0.22);
+
+  /* User-configurable matte tactical accent (default: Steel #8A9DB0) */
+  --obs-accent: #8a9db0;
+  --obs-accent-rgb: 138 157 176;
+  --obs-border-active: rgb(var(--obs-accent-rgb) / 0.58);
+  --obs-steel: var(--obs-accent);
+  --obs-steel-soft: rgb(var(--obs-accent-rgb) / 0.12);
+
+  --obs-text: #e6e9ee;
+  --obs-text-muted: #8e98a6;
+  --obs-text-dim: #545e6c;
+  --obs-amber: #b89254;
+  --obs-amber-soft: rgba(184, 146, 84, 0.12);
+  --obs-crimson: #a84a4a;
+  --obs-crimson-soft: rgba(168, 74, 74, 0.14);
+  --obs-nominal: #6d8c7d;
+  --obs-nominal-soft: rgba(109, 140, 125, 0.14);
+}
+
+/* Theme default border color applies only inside themed islands. */
+.obs-stage,
+.obs-stage * {
+  border-color: var(--obs-border);
+}
+
+/* ------------------------------------------------------------------------ */
+/*  DOCUMENTATION SITE CHROME                                               */
+/*  The site itself is deliberately neutral (light, Inter, rounded) so the  */
+/*  Obsidian components are the only themed thing on the page. The theme    */
+/*  lives inside `.obs-stage` islands only.                                 */
+/* ------------------------------------------------------------------------ */
+
+html {
+  background-color: #ffffff;
+  color: #18181b;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.site {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Themed island: everything inside renders with the Obsidian look. */
+.obs-stage {
+  background-color: var(--obs-bg);
+  color: var(--obs-text);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
+
+.obs-stage ::selection {
+  background-color: rgb(var(--obs-accent-rgb) / 0.28);
+  color: #f3f6fa;
+}
+
+.obs-stage ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.obs-stage ::-webkit-scrollbar-track {
+  background: #060709;
+}
+.obs-stage ::-webkit-scrollbar-thumb {
+  background: rgb(var(--obs-accent-rgb) / 0.25);
+}
+
+/* Chamfered Corner Geometry (45-degree precision cuts) */
+.obs-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% 100%,
+    6px 100%,
+    0 calc(100% - 6px)
+  );
+}
+
+.obs-chamfer-md {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.obs-chamfer-all {
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+/* Technical Drafting Grid Canvas */
+.obs-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(218, 226, 236, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(218, 226, 236, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.obs-dot-grid {
+  background-image: radial-gradient(rgba(218, 226, 236, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.obs-micro-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.obs-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Mechanical Animations (Zero Neon / Zero Bloom) */
+@keyframes obs-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes obs-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes obs-pulse-matte {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+
+@keyframes obs-trace-x {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes obs-trace-y {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.5;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(500%);
+    opacity: 0;
+  }
+}
+
+@keyframes obs-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes obs-draw-path {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+@keyframes obs-crosshair-drift {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate(6px, -4px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes obs-reticle-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.2;
+  }
+}
+
+.animate-obs-spin {
+  animation: obs-spin-slow 28s linear infinite;
+}
+
+.animate-obs-spin-slower {
+  animation: obs-spin-slow 56s linear infinite;
+}
+
+.animate-obs-spin-reverse {
+  animation: obs-spin-reverse 20s linear infinite;
+}
+
+.animate-obs-pulse {
+  animation: obs-pulse-matte 2.4s ease-in-out infinite;
+}
+
+.animate-obs-trace-x {
+  animation: obs-trace-x 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-obs-trace-y {
+  animation: obs-trace-y 9s linear infinite;
+}
+
+.animate-obs-dash-flow {
+  animation: obs-dash-flow 10s linear infinite;
+}
+
+.animate-obs-draw {
+  stroke-dasharray: 320;
+  animation: obs-draw-path 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-obs-drift {
+  animation: obs-crosshair-drift 7.5s ease-in-out infinite;
+}
+
+.animate-obs-reticle-ring {
+  animation: obs-reticle-ring 3.2s ease-in-out infinite;
+}
+
+[data-obs-motion="off"] .animate-obs-spin,
+[data-obs-motion="off"] .animate-obs-spin-slower,
+[data-obs-motion="off"] .animate-obs-spin-reverse,
+[data-obs-motion="off"] .animate-obs-pulse,
+[data-obs-motion="off"] .animate-obs-trace-x,
+[data-obs-motion="off"] .animate-obs-trace-y,
+[data-obs-motion="off"] .animate-obs-dash-flow,
+[data-obs-motion="off"] .animate-obs-draw,
+[data-obs-motion="off"] .animate-obs-drift,
+[data-obs-motion="off"] .animate-obs-reticle-ring {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-obs-spin,
+  .animate-obs-spin-slower,
+  .animate-obs-spin-reverse,
+  .animate-obs-pulse,
+  .animate-obs-trace-x,
+  .animate-obs-trace-y,
+  .animate-obs-dash-flow,
+  .animate-obs-draw,
+  .animate-obs-drift,
+  .animate-obs-reticle-ring {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  CHART POINT MARKERS — staggered snap-in (delay set inline per point)    */
+/* ------------------------------------------------------------------------ */
+@keyframes obs-point-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.obs-chart-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: obs-point-in 240ms ease-out both;
+}
+
+[data-obs-motion="off"] .obs-chart-point {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obs-chart-point {
+    animation: none;
+  }
+}
+
+/* ======================================================================== */
+/*  OBSIDIAN MOTION SYSTEM                                                  */
+/*  Cinematic, mechanical, no glow. Everything here is disabled by the      */
+/*  kit's motion toggle ([data-obs-motion="off"]) and by                    */
+/*  prefers-reduced-motion. Durations are short; easing is a hard           */
+/*  "servo" ease-out that settles without bounce.                           */
+/* ======================================================================== */
+
+:root {
+  --obs-ease-servo: cubic-bezier(0.22, 1, 0.36, 1);
+  --obs-ease-snap: cubic-bezier(0.5, 0, 0.1, 1);
+  --obs-dur-fast: 160ms;
+  --obs-dur-base: 280ms;
+  --obs-dur-slow: 520ms;
+  --obs-dur-boot: 600ms;
+}
+
+/* --- Keyframes ----------------------------------------------------------- */
+
+/* Panel opens like a shutter: clip from the top edge downward. */
+@keyframes obs-frame-open {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to   { clip-path: inset(0 0 0 0);    opacity: 1; }
+}
+
+/* Small mechanical rise. */
+@keyframes obs-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Power-on flicker: stepped, not glowing. */
+@keyframes obs-flicker-in {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.8; }
+  28%  { opacity: 0.2; }
+  44%  { opacity: 1; }
+  52%  { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+/* One-shot hairline scan passing over an element (used via ::after). */
+@keyframes obs-scan-once {
+  from { transform: translateY(-2px); opacity: 0.9; }
+  to   { transform: translateY(var(--obs-scan-h, 240px)); opacity: 0; }
+}
+
+/* Stroke draw for SVG paths using pathLength="1". */
+@keyframes obs-stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes obs-grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes obs-grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes obs-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes obs-slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes obs-nudge-x {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(3px); }
+}
+
+/* Indeterminate scan block travelling across a track. */
+@keyframes obs-indeterminate {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+/* Hatch stripes marching (progress "working" state). */
+@keyframes obs-hatch-march {
+  from { background-position: 0 0; }
+  to   { background-position: 16px 0; }
+}
+
+@keyframes obs-blink-step {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* --- Utilities ----------------------------------------------------------- */
+
+.obs-anim-frame   { animation: obs-frame-open var(--obs-dur-slow) var(--obs-ease-servo) both; }
+.obs-anim-rise    { animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) both; }
+.obs-anim-flicker { animation: obs-flicker-in 600ms steps(1, end) both; animation-timing-function: linear; }
+.obs-anim-fade    { animation: obs-fade-in var(--obs-dur-base) ease-out both; }
+.obs-anim-slide-r { animation: obs-slide-in-right var(--obs-dur-base) var(--obs-ease-servo) both; }
+.obs-anim-nudge   { animation: obs-nudge-x 1.6s ease-in-out infinite; }
+.obs-anim-blink   { animation: obs-blink-step 1s steps(1, end) infinite; }
+
+.obs-anim-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: obs-stroke-draw var(--obs-dur-boot) var(--obs-ease-servo) both;
+}
+
+.obs-anim-grow-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: obs-grow-y var(--obs-dur-slow) var(--obs-ease-servo) both;
+}
+
+.obs-anim-grow-x {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: obs-grow-x var(--obs-dur-slow) var(--obs-ease-servo) both;
+}
+
+/* Boot scan: a single hairline sweeps over the element once on mount. */
+.obs-anim-scan {
+  position: relative;
+}
+.obs-anim-scan::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--obs-accent-rgb) / 0.7), transparent);
+  animation: obs-scan-once var(--obs-dur-boot) var(--obs-ease-snap) both;
+}
+
+/* Children reveal in sequence: set --i on each child. */
+.obs-stagger > * {
+  animation: obs-rise var(--obs-dur-base) var(--obs-ease-servo) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* --- Kill switches ------------------------------------------------------- */
+
+[data-obs-motion="off"] :is(.obs-anim-frame, .obs-anim-rise, .obs-anim-flicker, .obs-anim-fade,
+  .obs-anim-slide-r, .obs-anim-nudge, .obs-anim-blink, .obs-anim-draw, .obs-anim-grow-y,
+  .obs-anim-grow-x, .obs-stagger > *),
+[data-obs-motion="off"] .obs-anim-scan::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.obs-anim-frame, .obs-anim-rise, .obs-anim-flicker, .obs-anim-fade, .obs-anim-slide-r,
+    .obs-anim-nudge, .obs-anim-blink, .obs-anim-draw, .obs-anim-grow-y, .obs-anim-grow-x,
+    .obs-stagger > *),
+  .obs-anim-scan::after {
+    animation: none !important;
+  }
+}
