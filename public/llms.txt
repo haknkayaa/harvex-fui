@@ -77,6 +77,6 @@ Search accepts static layers or abortable async search callbacks. Date Reel supp
 ## Cinematic graphics additions
 
 - `/tr/atlas/particle-morph`, `/en/atlas/particle-morph`: ParticleMorph, blending two particle geometries with optional controlled progress.
-- `/tr/icons`, `/en/icons`: state-driven motion icon explorer and original technical glyph catalog.
+- `/tr/icons`, `/en/icons`: dedicated motion icon and technical glyph catalog with bilingual keyword search, category and collection filters, preview controls and React code copying.
 - `/tr/examples/orbital-observatory`, `/tr/examples/sensor-fusion`: interactive simulated technical showcases.
 - Registry: `/r/graphics-spatial-particle-morph.json`, `/r/graphics-icons-motion-icons.json`.

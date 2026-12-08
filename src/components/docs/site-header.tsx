@@ -76,7 +76,7 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-40 border-b border-site-border bg-site-bg/85 backdrop-blur-md">
-      <div className="mx-auto grid h-16 max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 lg:px-6">
+      <div className="mx-auto grid h-16 max-w-[1320px] grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 xl:grid-cols-[1fr_auto_1fr] xl:gap-4">
         <div className="flex items-center gap-3">
           {leading}
           <Wordmark />
@@ -84,7 +84,7 @@ export function SiteHeader({
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-0.5 rounded-full border border-site-border bg-site-surface/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)] md:flex"
+          className="hidden items-center gap-0.5 rounded-full border border-site-border bg-site-surface/70 p-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)] xl:flex"
         >
           {links.map((l) => (
             <Link
@@ -125,6 +125,9 @@ export function SiteHeader({
           </Link>
         </div>
       </div>
+      <nav aria-label={locale === "tr" ? "Mobil gezinme" : "Mobile navigation"} className="flex gap-1 overflow-x-auto border-t border-site-border px-3 py-1.5 xl:hidden">
+        {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined} className={cn("shrink-0 rounded-md px-3 py-1.5 text-xs", l.active ? "bg-site-muted font-medium text-site-fg" : "text-site-subtle hover:bg-site-muted")}>{l.label}</Link>)}
+      </nav>
     </header>
   );
 }

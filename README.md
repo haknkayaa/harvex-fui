@@ -108,7 +108,7 @@ The home page now features a live composition of SVG and Canvas graphics, with p
 - `/tr/examples/orbital-observatory`: simulated communication links, selectable ground stations and reactive spectrum.
 - `/tr/examples/sensor-fusion`: particle reconstruction, manual blending, receiver gain and live waveform.
 - `/tr/atlas/particle-morph`: a standalone, configurable morphology component.
-- `/tr/icons` and `/en/icons`: 12 state-driven motion icons and 67 existing technical glyphs, with search, controls and code copying.
+- `/tr/icons` and `/en/icons`: 12 state-driven motion icons and 67 existing technical glyphs, with bilingual keyword search, category counts, animated/static collection filters, preview controls and code copying.
 
 ```tsx
 import { ParticleMorph } from "@/components/harvex/spatial/particle-morph";

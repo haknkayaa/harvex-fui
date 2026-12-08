@@ -46,3 +46,34 @@ test("icon explorer filters and reduced motion suppresses animation", async ({ p
   await page.getByRole("combobox", { name: "State" }).selectOption("offline");
   await expect(page.getByRole("button", { name: /RadarIcon/ })).toBeVisible();
 });
+
+test("icon type, category and search combine and reset", async ({ page }) => {
+  await page.goto("/en/icons");
+  const catalog = page.locator("[data-icon-catalog]");
+  const cards = catalog.locator("[data-icon-key]");
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(70);
+  await catalog.getByRole("button", { name: /^Sensors/ }).click();
+  await expect(catalog.locator('[data-icon-category="sensor"]')).toHaveCount(11);
+  await expect(cards).toHaveCount(11);
+  await catalog.getByRole("button", { name: /^Animated/ }).click();
+  await expect(cards).toHaveCount(3);
+  await catalog.getByRole("textbox", { name: "Search" }).fill("radar");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute("data-icon-key", "RadarIcon");
+  await catalog.getByRole("textbox", { name: "Search" }).fill("nonexistent-icon");
+  await expect(catalog.getByText("No matching icons")).toBeVisible();
+  await catalog.getByRole("button", { name: "Show all icons" }).click();
+  await expect(cards).toHaveCount(total);
+});
+
+test("mobile icon catalog supports category filters and Turkish queries", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tr/icons");
+  const catalog = page.locator("[data-icon-catalog]");
+  await catalog.getByRole("combobox", { name: "Kategori" }).selectOption("sensor");
+  await catalog.getByRole("textbox", { name: "Ara" }).fill("sensorler");
+  await expect(catalog.locator("[data-icon-key]")).toHaveCount(11);
+  await expect(page.getByRole("navigation", { name: "Mobil gezinme" }).getByRole("link", { name: "İkonlar" })).toHaveAttribute("aria-current", "page");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
