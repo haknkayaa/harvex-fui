@@ -77,14 +77,6 @@ Search accepts static layers or abortable async search callbacks. Date Reel supp
 ## Cinematic graphics additions
 
 - `/tr/atlas/particle-morph`, `/en/atlas/particle-morph`: ParticleMorph, blending two particle geometries with optional controlled progress.
-- `/tr/icons`, `/en/icons`: dedicated motion icon and technical glyph catalog with bilingual keyword search, category and collection filters, preview controls, outline/duotone/filled variants, category/theme/monochrome palettes and React code copying.
+- `/tr/icons`, `/en/icons`: dedicated motion icon and technical glyph catalog with bilingual keyword search, category and collection filters, preview controls and React code copying.
 - `/tr/examples/orbital-observatory`, `/tr/examples/sensor-fusion`: interactive simulated technical showcases.
 - Registry: `/r/graphics-spatial-particle-morph.json`, `/r/graphics-icons-motion-icons.json`.
-
-## Design system and discovery
-- `/[locale]/docs/components`: combined search and functional UI/graphics categories.
-- `/[locale]/configurator`: five theme presets, editable token colors, radius and motion, validated JSON and flat YAML import, JSON/YAML/CSS export, real component previews.
-- `TacticalNavigation`: `/r/navigation.json`, horizontal/vertical navigation, line/filled/rail variants.
-- `CinematicBackground`: `/r/cinematic-background.json`, grid/orbital/signal motion.
-- `TacticalHero`: `/r/hero.json`, responsive hero with content and action slots.
-- `HarvexThemeScope` + `parseThemeConfig`: `/r/theme-config.json`, scoped CSS variables; pass motion to animated SVG/canvas components.

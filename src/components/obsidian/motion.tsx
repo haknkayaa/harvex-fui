@@ -29,16 +29,8 @@ function subscribeMotion(listener: () => void) {
     if (!motionListeners.size) { stopMotionWatch?.(); stopMotionWatch = undefined; }
   };
 }
-/** A local override; a nested scope cannot re-enable an ancestor's disabled motion. */
-const ScopedMotionOff = React.createContext(false);
-export function ScopedMotion({enabled,children}:{enabled:boolean;children:React.ReactNode}) {
-  const parent = React.useContext(ScopedMotionOff);
-  return <ScopedMotionOff.Provider value={parent || !enabled}>{children}</ScopedMotionOff.Provider>;
-}
 export function useObsReducedMotion() {
-  const localOff = React.useContext(ScopedMotionOff);
-  const globalOff = React.useSyncExternalStore(subscribeMotion, motionSnapshot, () => false);
-  return localOff || globalOff;
+  return React.useSyncExternalStore(subscribeMotion, motionSnapshot, () => false);
 }
 
 /** Tracks whether an element is on screen (used to pause ambient work offscreen). */

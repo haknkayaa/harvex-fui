@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { CinematicDemo } from "./cinematic-demos";
 import { ReferenceDemo, ReferenceVariations } from "./reference-demos";
 import { referenceVariants } from "@/lib/reference-variants";
 import { ButtonVariations, CardVariations, DisclosureVariations, FeedbackVariations, FormVariations, NavigationVariations } from "./everyday-demos";
@@ -40,7 +39,6 @@ import {
 } from "@/components/obsidian";
 
 export function ComponentDemo({ slug }: { slug: string }) {
-  if (["navigation","hero","cinematic-background"].includes(slug)) return <CinematicDemo slug={slug}/>;
   if (["checkbox", "dropdown-menu", "popover", "menu", "search", "date-reel", "sweep"].includes(slug)) return <ReferenceDemo slug={slug} />;
   switch (slug) {
     case "button":

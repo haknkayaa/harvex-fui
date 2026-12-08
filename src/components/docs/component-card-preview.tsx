@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { CinematicDemo } from "./cinematic-demos";
 import { ReferenceDemo } from "./reference-demos";
 import { Crosshair, Radar, Radio } from "lucide-react";
 import {
@@ -37,7 +36,6 @@ import {
 const MINI_HOURS = ["00", "04", "08", "12", "16", "20"];
 
 export function ComponentCardPreview({ slug }: { slug: string }) {
-  if (["navigation","hero","cinematic-background"].includes(slug)) return <CinematicDemo slug={slug} compact/>;
   if (["checkbox", "dropdown-menu", "popover", "menu", "search", "date-reel", "sweep"].includes(slug)) return <ReferenceDemo slug={slug} compact />;
   switch (slug) {
     case "button":

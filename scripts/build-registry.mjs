@@ -8,10 +8,6 @@ const outDir = path.join(root, "public/r");
 fs.mkdirSync(outDir, { recursive: true });
 
 const mapping = [
-  { slug: "theme-config", file: "theme-scope.tsx", deps: [] },
-  { slug: "navigation", file: "tactical-navigation.tsx", deps: [] },
-  { slug: "cinematic-background", file: "cinematic-background.tsx", deps: [] },
-  { slug: "hero", file: "tactical-hero.tsx", deps: [] },
   { slug: "checkbox", file: "tactical-checkbox.tsx", deps: [] },
   { slug: "dropdown-menu", file: "tactical-dropdown-menu.tsx", deps: [] },
   { slug: "popover", file: "tactical-popover.tsx", deps: [] },

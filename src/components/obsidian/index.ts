@@ -38,7 +38,3 @@ export * from "./tactical-popover";
 export * from "./tactical-search";
 export * from "./tactical-date-reel";
 export * from "./tactical-sweep";
-export * from "./tactical-navigation";
-export * from "./cinematic-background";
-export * from "./tactical-hero";
-export * from "./theme-scope";

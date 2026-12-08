@@ -108,7 +108,7 @@ The home page now features a live composition of SVG and Canvas graphics, with p
 - `/tr/examples/orbital-observatory`: simulated communication links, selectable ground stations and reactive spectrum.
 - `/tr/examples/sensor-fusion`: particle reconstruction, manual blending, receiver gain and live waveform.
 - `/tr/atlas/particle-morph`: a standalone, configurable morphology component.
-- `/tr/icons` and `/en/icons`: 12 state-driven motion icons and 67 existing technical glyphs, with bilingual keyword search, category counts, animated/static collection filters, preview controls, outline/duotone/filled variants, category/theme/monochrome palettes and code copying.
+- `/tr/icons` and `/en/icons`: 12 state-driven motion icons and 67 existing technical glyphs, with bilingual keyword search, category counts, animated/static collection filters, preview controls and code copying.
 
 ```tsx
 import { ParticleMorph } from "@/components/harvex/spatial/particle-morph";
@@ -121,26 +121,3 @@ import { RadarIcon } from "@/components/harvex/icons/motion-icons";
 Motion icons and particle effects follow reduced-motion and the global FX setting. The spatial renderer redraws on demand when idle, rather than keeping a permanent animation loop.
 
 The registry includes `graphics-spatial-particle-morph.json` and `graphics-icons-motion-icons.json`. On Linux or CI, set `CHROME_PATH` to a compatible Chromium executable for browser tests and preview capture.
-
-## Design system configurator
-
-- `/tr/configurator` and `/en/configurator`: five presets, editable accent, background, surface, text, muted and border colors, corner radius and motion controls.
-- Import a validated JSON or flat YAML mapping; export JSON, YAML or CSS tokens. Changes stay inside the preview.
-- `/tr/docs/components`: searchable UI and graphics in twelve functional categories; Atlas and Icons remain specialized views.
-- `TacticalNavigation`: horizontal or vertical, with line, filled and indexed rail variants.
-- `CinematicBackground`: grid flow, orbital geometry and signal bars; pauses outside the viewport and respects reduced motion.
-- `TacticalHero`: responsive content and action slots with an optional foreground visual.
-
-Install the individual registry items `navigation.json`, `cinematic-background.json`, `hero.json` or `theme-config.json` under `/r/`.
-
-```tsx
-import { HarvexThemeScope } from "@/components/obsidian/theme-scope";
-import { parseThemeConfig } from "@/lib/theme-config";
-
-const config = parseThemeConfig(themeSource, "yaml");
-<HarvexThemeScope config={config}>
-  <YourInterface />
-</HarvexThemeScope>;
-```
-
-Pass `config.motion` to the `animate` / `animated` props of SVG or canvas graphics as appropriate. The scope also suppresses CSS animations and transitions when disabled.
