@@ -47,9 +47,9 @@ export interface TacticalProgressProps {
 
 const statusColor: Record<ProgressStatus, string> = {
   running: "var(--obs-accent, #8A9DB0)",
-  paused: "#8E98A6",
-  success: "#6D8C7D",
-  error: "#A84A4A",
+  paused: "var(--obs-text-muted)",
+  success: "var(--obs-nominal)",
+  error: "var(--obs-crimson)",
 };
 
 const statusText: Record<ProgressStatus, string> = {
@@ -103,7 +103,7 @@ export function TacticalProgress({
   const header =
     label || code || etaSeconds !== undefined ? (
       <div className="flex items-baseline justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="flex items-center gap-2 text-[#CFD5DE]">
+        <span className="flex items-center gap-2 text-[var(--obs-text)]">
           <span
             className={cn("h-1.5 w-1.5", status === "running" && "animate-obs-pulse")}
             style={{ backgroundColor: color }}
@@ -112,10 +112,10 @@ export function TacticalProgress({
         </span>
         <span className="flex items-center gap-3 obs-tabular">
           {etaSeconds !== undefined && status === "running" && (
-            <span className="text-[#545E6C]">{formatEta(etaSeconds)}</span>
+            <span className="text-[var(--obs-text-dim)]">{formatEta(etaSeconds)}</span>
           )}
-          {code && <span className="text-[#545E6C]">{code}</span>}
-          <span className={status === "error" ? "text-[#DF9494]" : "text-[#E6E9EE]"}>
+          {code && <span className="text-[var(--obs-text-dim)]">{code}</span>}
+          <span className={status === "error" ? "text-[var(--obs-crimson)]" : "text-[var(--obs-text)]"}>
             {status === "running" ? (isIndeterminate ? "···" : valueText) : statusText[status]}
           </span>
         </span>
@@ -139,12 +139,12 @@ export function TacticalProgress({
                 y1={55 + Math.sin(a) * (major ? 49 : 51)}
                 x2={55 + Math.cos(a) * 54}
                 y2={55 + Math.sin(a) * 54}
-                stroke={major ? "rgba(218,226,236,0.32)" : "rgba(218,226,236,0.12)"}
+                stroke={major ? "rgb(var(--obs-ink-rgb) / 0.32)" : "rgb(var(--obs-ink-rgb) / 0.12)"}
                 strokeWidth={1}
               />
             );
           })}
-          <circle cx={55} cy={55} r={r} fill="none" stroke="rgba(218,226,236,0.08)" strokeWidth={4} />
+          <circle cx={55} cy={55} r={r} fill="none" stroke="rgb(var(--obs-ink-rgb) / 0.08)" strokeWidth={4} />
           {isIndeterminate ? (
             <circle
               cx={55}
@@ -170,13 +170,13 @@ export function TacticalProgress({
               transform="rotate(-90 55 55)"
             />
           )}
-          <text x={55} y={55} dy="0.35em" textAnchor="middle" className="fill-[#E6E9EE] font-mono text-[18px] obs-tabular">
+          <text x={55} y={55} dy="0.35em" textAnchor="middle" className="fill-[var(--obs-text)] font-mono text-[18px] obs-tabular">
             {isIndeterminate ? "--" : Math.round(pct)}
-            {!isIndeterminate && <tspan className="fill-[#8E98A6] text-[9px]">%</tspan>}
+            {!isIndeterminate && <tspan className="fill-[var(--obs-text-muted)] text-[9px]">%</tspan>}
           </text>
         </svg>
         {label && (
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E98A6]">{label}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-muted)]">{label}</span>
         )}
       </div>
     );
@@ -198,7 +198,7 @@ export function TacticalProgress({
                 key={i}
                 className={cn("h-3 transition-colors duration-150", isIndeterminate && "obs-anim-blink")}
                 style={{
-                  backgroundColor: on ? color : "rgba(255,255,255,0.05)",
+                  backgroundColor: on ? color : "rgb(var(--obs-ink-rgb) / 0.05)",
                   opacity: head ? 0.7 : 1,
                   ...(isIndeterminate
                     ? {
@@ -224,7 +224,7 @@ export function TacticalProgress({
       <div className={cn("w-full space-y-1.5", className)} {...aria}>
         {header}
         <div className="relative h-7">
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-white/[0.06]" />
+          <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--obs-ink)]/[0.06]" />
           <div
             className="absolute left-0 top-0 h-[3px] transition-[width] duration-200"
             style={{ width: isIndeterminate ? "0%" : `${pct}%`, backgroundColor: color }}
@@ -237,7 +237,7 @@ export function TacticalProgress({
           {!isIndeterminate && (
             <div
               className="absolute top-0 h-5 w-px transition-[left] duration-200"
-              style={{ left: `${pct}%`, backgroundColor: "#E6E9EE" }}
+              style={{ left: `${pct}%`, backgroundColor: "var(--obs-text)" }}
             />
           )}
           <div className="absolute inset-x-0 top-[6px] flex justify-between">
@@ -248,12 +248,12 @@ export function TacticalProgress({
                 style={{
                   height: i % 10 === 0 ? 10 : i % 5 === 0 ? 7 : 4,
                   backgroundColor:
-                    !isIndeterminate && (i / ticks) * 100 <= pct ? "rgba(218,226,236,0.5)" : "rgba(218,226,236,0.16)",
+                    !isIndeterminate && (i / ticks) * 100 <= pct ? "rgb(var(--obs-ink-rgb) / 0.5)" : "rgb(var(--obs-ink-rgb) / 0.16)",
                 }}
               />
             ))}
           </div>
-          <div className="absolute inset-x-0 bottom-0 flex justify-between font-mono text-[8px] text-[#545E6C] obs-tabular">
+          <div className="absolute inset-x-0 bottom-0 flex justify-between font-mono text-[8px] text-[var(--obs-text-dim)] obs-tabular">
             <span>0</span>
             <span>50</span>
             <span>100</span>
@@ -274,9 +274,9 @@ export function TacticalProgress({
       return pct >= end ? "done" : pct >= start ? "active" : "pending";
     });
     return (
-      <div className={cn("w-full space-y-3 border border-white/12 bg-[#080A0D] p-4 font-mono", className)} {...aria}>
+      <div className={cn("w-full space-y-3 border border-[var(--obs-ink)]/12 bg-[var(--obs-bg)] p-4 font-mono", className)} {...aria}>
         {header}
-        <div className="relative h-[3px] overflow-hidden bg-white/[0.06]">
+        <div className="relative h-[3px] overflow-hidden bg-[var(--obs-ink)]/[0.06]">
           {isIndeterminate ? (
             <div className="h-full w-1/5" style={{ backgroundColor: color, animation: "obs-indeterminate 1.3s linear infinite" }} />
           ) : (
@@ -294,17 +294,17 @@ export function TacticalProgress({
                   st !== "pending" && "obs-anim-rise"
                 )}
               >
-                <span className="obs-tabular text-[#545E6C]">[{String(i + 1).padStart(2, "0")}]</span>
-                <span className={st === "pending" ? "text-[#545E6C]" : "text-[#CFD5DE]"}>
+                <span className="obs-tabular text-[var(--obs-text-dim)]">[{String(i + 1).padStart(2, "0")}]</span>
+                <span className={st === "pending" ? "text-[var(--obs-text-dim)]" : "text-[var(--obs-text)]"}>
                   {s.label}
                   {st === "active" && <span className="obs-anim-blink ml-1 inline-block">_</span>}
                 </span>
                 <span
                   className={cn(
-                    st === "done" && "text-[#A9C4B7]",
+                    st === "done" && "text-[var(--obs-nominal)]",
                     st === "active" && "text-[var(--obs-accent)]",
-                    st === "error" && "text-[#DF9494]",
-                    st === "pending" && "text-[#545E6C]"
+                    st === "error" && "text-[var(--obs-crimson)]",
+                    st === "pending" && "text-[var(--obs-text-dim)]"
                   )}
                 >
                   {st === "done" ? "OK" : st === "active" ? "··" : st === "error" ? "ERR" : "--"}
@@ -323,20 +323,20 @@ export function TacticalProgress({
     <div className={cn("w-full space-y-2", className)} {...aria}>
       {header}
       <div
-        className={cn("relative h-2.5 overflow-hidden bg-white/[0.06]", !isScan && "obs-chamfer-sm h-3")}
+        className={cn("relative h-2.5 overflow-hidden bg-[var(--obs-ink)]/[0.06]", !isScan && "obs-chamfer-sm h-3")}
       >
         {isIndeterminate || isScan ? (
           isIndeterminate ? (
             <div className="absolute inset-y-0 left-0 w-1/4" style={{ animation: "obs-indeterminate 1.3s linear infinite" }}>
               <div
                 className="h-full w-full"
-                style={{ background: `linear-gradient(90deg, transparent, ${color} 70%, #E6E9EE)` }}
+                style={{ background: `linear-gradient(90deg, transparent, ${color} 70%, var(--obs-text))` }}
               />
             </div>
           ) : (
             <div className="absolute inset-y-0 left-0 transition-[width] duration-200" style={{ width: `${pct}%` }}>
               <div className="h-full w-full" style={{ background: `linear-gradient(90deg, rgb(var(--obs-accent-rgb, 138 157 176) / 0.15), ${color})` }} />
-              <div className="absolute inset-y-0 right-0 w-px bg-[#E6E9EE]" />
+              <div className="absolute inset-y-0 right-0 w-px bg-[var(--obs-text)]" />
             </div>
           )
         ) : (
@@ -347,7 +347,7 @@ export function TacticalProgress({
               backgroundColor: color,
               backgroundImage:
                 status === "running"
-                  ? "repeating-linear-gradient(135deg, rgba(6,7,9,0.28) 0 4px, transparent 4px 8px)"
+                  ? "repeating-linear-gradient(135deg, color-mix(in srgb, var(--obs-bg) 28%, transparent) 0 4px, transparent 4px 8px)"
                   : undefined,
               backgroundSize: "16px 100%",
               animation: status === "running" ? "obs-hatch-march 0.8s linear infinite" : undefined,

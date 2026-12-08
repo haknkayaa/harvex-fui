@@ -50,9 +50,9 @@ export function TacticalTabs({
         className={cn(
           "inline-flex items-center",
           variant === "segmented" &&
-            "border border-white/12 bg-[#090B0E] p-1 gap-1",
+            "border border-[var(--obs-ink)]/12 bg-[var(--obs-bg)] p-1 gap-1",
           variant === "rail" &&
-            "w-full border-b border-white/10 gap-0"
+            "w-full border-b border-[var(--obs-ink)]/10 gap-0"
         )}
       >
         {items.map((item, idx) => {
@@ -70,13 +70,13 @@ export function TacticalTabs({
                 variant === "segmented" && "h-8 px-3.5",
                 variant === "segmented" &&
                   (isActive
-                    ? "bg-[#151A22] text-[#E6E9EE] border border-white/18"
-                    : "border border-transparent text-[#8E98A6] hover:text-[#E6E9EE] hover:bg-white/[0.03]"),
+                    ? "bg-[var(--obs-surface-hover)] text-[var(--obs-text)] border border-[var(--obs-ink)]/18"
+                    : "border border-transparent text-[var(--obs-text-muted)] hover:text-[var(--obs-text)] hover:bg-[var(--obs-ink)]/[0.03]"),
                 variant === "rail" && "h-10 px-4 border-b-2 border-transparent -mb-px",
                 variant === "rail" &&
                   (isActive
-                    ? "text-[#E6E9EE] bg-white/[0.02]"
-                    : "border-transparent text-[#8E98A6] hover:text-[#E6E9EE]")
+                    ? "text-[var(--obs-text)] bg-[var(--obs-ink)]/[0.02]"
+                    : "border-transparent text-[var(--obs-text-muted)] hover:text-[var(--obs-text)]")
               )}
             >
               {/* Top precision steel bar for active segmented tab */}
@@ -93,7 +93,7 @@ export function TacticalTabs({
                   className="obs-anim-grow-c absolute inset-x-0 -bottom-0.5 h-0.5 bg-[var(--obs-accent)]"
                 />
               )}
-              <span className="obs-tabular text-[9px] text-[#545E6C]">
+              <span className="obs-tabular text-[9px] text-[var(--obs-text-dim)]">
                 {item.code ?? String(idx + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>
@@ -106,7 +106,7 @@ export function TacticalTabs({
         <div
           role="tabpanel"
           className={cn(
-            "mt-3 border border-white/10 bg-[#0B0D11] p-4 text-sm text-[#CFD5DE]",
+            "mt-3 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4 text-sm text-[var(--obs-text)]",
             contentClassName
           )}
         >

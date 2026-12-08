@@ -47,7 +47,7 @@ export function TacticalBackdrop({
         className="h-full w-full"
       >
         {/* 45-degree technical guide vectors */}
-        <g stroke="rgba(218, 226, 236, 0.06)" strokeWidth="1" fill="none">
+        <g stroke="rgb(var(--obs-ink-rgb) / 0.06)" strokeWidth="1" fill="none">
           <line x1="0" y1="120" x2="1200" y2="120" />
           <line x1="0" y1="400" x2="1200" y2="400" />
           <line x1="760" y1="0" x2="760" y2="520" />
@@ -73,7 +73,7 @@ export function TacticalBackdrop({
               <polygon
                 points="0,-168 119,-119 168,0 119,119 0,168 -119,119 -168,0 -119,-119"
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.08)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.08)"
                 strokeWidth="1"
               />
               <circle
@@ -101,14 +101,14 @@ export function TacticalBackdrop({
                 cy="0"
                 r="72"
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.10)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.10)"
                 strokeWidth="0.9"
                 strokeDasharray="3 8"
               />
             </g>
 
             {/* Central static registration crosshair */}
-            <g stroke="rgba(218, 226, 236, 0.22)" strokeWidth="1">
+            <g stroke="rgb(var(--obs-ink-rgb) / 0.22)" strokeWidth="1">
               <line x1="-22" y1="0" x2="-6" y2="0" />
               <line x1="6" y1="0" x2="22" y2="0" />
               <line x1="0" y1="-22" x2="0" y2="-6" />

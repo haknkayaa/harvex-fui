@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { getDict, type Locale } from "@/lib/i18n";
-import { ACCENT_PRESETS, useObsidianTheme } from "@/components/obsidian";
+import { ACCENT_PRESETS, useObsidianTheme, type ColorTheme } from "@/components/obsidian";
 
 /** Changes only the Obsidian accent inside themed previews. */
 function AccentPicker({ locale }: { locale: Locale }) {
@@ -53,6 +53,7 @@ export function SiteHeader({
   leading?: React.ReactNode;
   search?: React.ReactNode;
 }) {
+  const { colorTheme, setColorTheme } = useObsidianTheme();
   const pathname = usePathname() ?? "/";
   const dict = getDict(locale);
   const other: Locale = locale === "tr" ? "en" : "tr";
@@ -110,6 +111,11 @@ export function SiteHeader({
         <div className="flex items-center justify-end gap-3">
           {search}
           <AccentPicker locale={locale} />
+          <select aria-label={locale === "tr" ? "Görünüm teması" : "Color theme"} value={colorTheme} onChange={(e) => setColorTheme(e.target.value as ColorTheme)} className="max-w-24 rounded-md border border-site-border bg-site-surface px-2 py-1 text-xs text-site-fg">
+            <option value="system">{locale === "tr" ? "Sistem" : "System"}</option>
+            <option value="light">{locale === "tr" ? "Açık" : "Light"}</option>
+            <option value="dark">{locale === "tr" ? "Koyu" : "Dark"}</option>
+          </select>
           <Link
             href={switched}
             className="rounded-md px-1.5 py-1 font-site-mono text-[12px] text-site-subtle transition-colors hover:text-site-fg"

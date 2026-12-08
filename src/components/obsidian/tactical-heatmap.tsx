@@ -75,7 +75,7 @@ export function TacticalHeatmap({
       code={code}
       className={className}
       legend={
-        <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#8E98A6]">
+        <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--obs-text-muted)]">
           <span className="obs-tabular">{formatValue(lo, unit)}</span>
           <span className="flex gap-[2px]">
             {Array.from({ length: steps }).map((_, i) => (
@@ -109,8 +109,8 @@ export function TacticalHeatmap({
                 textAnchor="middle"
                 className={
                   hover?.[1] === ci
-                    ? "fill-[#E6E9EE] font-mono text-[9px] uppercase"
-                    : "fill-[#545E6C] font-mono text-[9px] uppercase"
+                    ? "fill-[var(--obs-text)] font-mono text-[9px] uppercase"
+                    : "fill-[var(--obs-text-dim)] font-mono text-[9px] uppercase"
                 }
               >
                 {c}
@@ -129,8 +129,8 @@ export function TacticalHeatmap({
                   textAnchor="end"
                   className={
                     hover?.[0] === ri
-                      ? "fill-[#E6E9EE] font-mono text-[9px] uppercase tracking-[0.1em]"
-                      : "fill-[#8E98A6] font-mono text-[9px] uppercase tracking-[0.1em]"
+                      ? "fill-[var(--obs-text)] font-mono text-[9px] uppercase tracking-[0.1em]"
+                      : "fill-[var(--obs-text-muted)] font-mono text-[9px] uppercase tracking-[0.1em]"
                   }
                 >
                   {r}
@@ -146,7 +146,7 @@ export function TacticalHeatmap({
                       width={cellW}
                       height={cellHeight}
                       fill={`rgb(${CHART_ACCENT_RGB} / ${alphaFor(v)})`}
-                      stroke={active ? "#E6E9EE" : "none"}
+                      stroke={active ? "var(--obs-text)" : "none"}
                       strokeWidth={1}
                       onPointerEnter={() => setHover([ri, ci])}
                       // Cells resolve along the diagonal, once on mount.

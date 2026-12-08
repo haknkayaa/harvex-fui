@@ -41,8 +41,8 @@ export function TacticalSlider({
   return (
     <div className={cn("w-full space-y-2.5", className)}>
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em]">
-        <span className="text-[#8E98A6]">{label ?? "CALIBRATION"}</span>
-        <span className="obs-tabular border border-white/12 bg-[#0E1117] px-2 py-0.5 text-[#E6E9EE]">
+        <span className="text-[var(--obs-text-muted)]">{label ?? "CALIBRATION"}</span>
+        <span className="obs-tabular border border-[var(--obs-ink)]/12 bg-[var(--obs-surface-elevated)] px-2 py-0.5 text-[var(--obs-text)]">
           {current}
           {unit}
         </span>
@@ -50,7 +50,7 @@ export function TacticalSlider({
 
       <div className="relative flex h-7 items-center">
         {/* Track Base */}
-        <div className="relative h-1.5 w-full border border-white/14 bg-[#090B0E]">
+        <div className="relative h-1.5 w-full border border-[var(--obs-ink)]/14 bg-[var(--obs-bg)]">
           <div
             className="obs-anim-grow-x h-full bg-[var(--obs-accent)] transition-[width] duration-75"
             style={{ width: `${pct}%` }}
@@ -73,9 +73,9 @@ export function TacticalSlider({
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute top-1/2 flex h-5 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[#E6E9EE] bg-[#101319]",
+            "pointer-events-none absolute top-1/2 flex h-5 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[var(--obs-text)] bg-[var(--obs-surface-elevated)]",
             "transition-[scale] duration-150 peer-active:scale-y-110 motion-reduce:transition-none",
-            "peer-focus-visible:ring-1 peer-focus-visible:ring-[var(--obs-accent)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#060709]"
+            "peer-focus-visible:ring-1 peer-focus-visible:ring-[var(--obs-accent)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[var(--obs-bg)]"
           )}
           style={{ left: `${pct}%` }}
         >
@@ -93,7 +93,7 @@ export function TacticalSlider({
             key={i}
             className={cn(
               "w-px",
-              i % 5 === 0 ? "h-2 bg-white/30" : "h-1 bg-white/12"
+              i % 5 === 0 ? "h-2 bg-[var(--obs-ink)]/30" : "h-1 bg-[var(--obs-ink)]/12"
             )}
           />
         ))}

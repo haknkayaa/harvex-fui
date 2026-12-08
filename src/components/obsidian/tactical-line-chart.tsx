@@ -135,7 +135,7 @@ export function TacticalLineChart({
                 x2={PAD.left + innerW}
                 y1={y(t)}
                 y2={y(t)}
-                stroke={t === 0 ? "rgba(218,226,236,0.22)" : "rgba(218,226,236,0.06)"}
+                stroke={t === 0 ? "rgb(var(--obs-ink-rgb) / 0.22)" : "rgb(var(--obs-ink-rgb) / 0.06)"}
                 strokeWidth={1}
               />
               <text
@@ -143,7 +143,7 @@ export function TacticalLineChart({
                 y={y(t)}
                 dy="0.32em"
                 textAnchor="end"
-                className="fill-[#545E6C] font-mono text-[9px] obs-tabular"
+                className="fill-[var(--obs-text-dim)] font-mono text-[9px] obs-tabular"
               >
                 {formatValue(t, unit)}
               </text>
@@ -158,7 +158,7 @@ export function TacticalLineChart({
                 x={x(i)}
                 y={height - 8}
                 textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}
-                className="fill-[#545E6C] font-mono text-[9px] uppercase tracking-[0.1em]"
+                className="fill-[var(--obs-text-dim)] font-mono text-[9px] uppercase tracking-[0.1em]"
               >
                 {l}
               </text>
@@ -222,7 +222,7 @@ export function TacticalLineChart({
               x2={x(hover)}
               y1={PAD.top}
               y2={PAD.top + innerH}
-              stroke="rgba(218,226,236,0.32)"
+              stroke="rgb(var(--obs-ink-rgb) / 0.32)"
               strokeWidth={1}
               pointerEvents="none"
             />

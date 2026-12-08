@@ -355,42 +355,42 @@ function LayerRail({ layers, onToggle }: { layers: Record<LayerKey, boolean>; on
   return (
     <div className="space-y-6 font-mono text-[10px]">
       <div className="space-y-1">
-        <div className="tracking-[0.2em] text-[#545E6C]">LAYERS</div>
+        <div className="tracking-[0.2em] text-[var(--obs-text-dim)]">LAYERS</div>
         {LAYERS.map((l) => (
           <button
             key={l.key}
             type="button"
             aria-pressed={layers[l.key]}
             onClick={() => onToggle(l.key)}
-            className="group flex w-full items-center gap-2 border-b border-white/[0.06] py-1.5 text-left"
+            className="group flex w-full items-center gap-2 border-b border-[var(--obs-ink)]/[0.06] py-1.5 text-left"
           >
-            <span className={`h-2 w-2 border ${layers[l.key] ? "border-[var(--obs-accent)] bg-[var(--obs-accent)]" : "border-white/30"}`} />
-            <span className={layers[l.key] ? "text-[#E6E9EE]" : "text-[#545E6C] group-hover:text-[#8E98A6]"}>{l.label}</span>
-            <span className="ml-auto text-[#545E6C]">{l.detail}</span>
+            <span className={`h-2 w-2 border ${layers[l.key] ? "border-[var(--obs-accent)] bg-[var(--obs-accent)]" : "border-[var(--obs-ink)]/30"}`} />
+            <span className={layers[l.key] ? "text-[var(--obs-text)]" : "text-[var(--obs-text-dim)] group-hover:text-[var(--obs-text-muted)]"}>{l.label}</span>
+            <span className="ml-auto text-[var(--obs-text-dim)]">{l.detail}</span>
           </button>
         ))}
       </div>
       <div className="space-y-1.5">
-        <div className="tracking-[0.2em] text-[#545E6C]">RETURN CLASS</div>
+        <div className="tracking-[0.2em] text-[var(--obs-text-dim)]">RETURN CLASS</div>
         {[
-          ["Ridge / exposed", "#E6E9EE", 1],
-          ["Slope", "#E6E9EE", 0.64],
-          ["Valley floor", "#E6E9EE", 0.38],
-          ["Canopy", "#E6E9EE", 0.24],
+          ["Ridge / exposed", "var(--obs-text)", 1],
+          ["Slope", "var(--obs-text)", 0.64],
+          ["Valley floor", "var(--obs-text)", 0.38],
+          ["Canopy", "var(--obs-text)", 0.24],
         ].map(([label, c, a]) => (
-          <div key={label as string} className="flex items-center gap-2 text-[#8E98A6]">
+          <div key={label as string} className="flex items-center gap-2 text-[var(--obs-text-muted)]">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: c as string, opacity: a as number }} />
             {label}
           </div>
         ))}
-        <div className="flex items-center gap-2 text-[#8E98A6]">
+        <div className="flex items-center gap-2 text-[var(--obs-text-muted)]">
           <span className="h-px w-3 bg-[var(--obs-accent)]" /> Section / sweep
         </div>
-        <div className="flex items-center gap-2 text-[#8E98A6]">
-          <span className="h-1.5 w-3 rounded-full border border-[#C2954E]" /> GPR anomaly
+        <div className="flex items-center gap-2 text-[var(--obs-text-muted)]">
+          <span className="h-1.5 w-3 rounded-full border border-[var(--obs-amber)]" /> GPR anomaly
         </div>
       </div>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[#8E98A6]">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[var(--obs-text-muted)]">
         {[
           ["AREA", "1.08 km²"],
           ["CRS", "UTM 35N"],
@@ -399,8 +399,8 @@ function LayerRail({ layers, onToggle }: { layers: Record<LayerKey, boolean>; on
           ["RMSE z", "0.06 m"],
         ].map(([k, v]) => (
           <React.Fragment key={k}>
-            <dt className="tracking-[0.16em] text-[#545E6C]">{k}</dt>
-            <dd className="text-right text-[#C9CFD8]">{v}</dd>
+            <dt className="tracking-[0.16em] text-[var(--obs-text-dim)]">{k}</dt>
+            <dd className="text-right text-[var(--obs-text)]">{v}</dd>
           </React.Fragment>
         ))}
       </dl>
@@ -422,20 +422,20 @@ export function SpatialExploration({ animate = true }: { animate?: boolean }) {
   return (
     <div className="relative">
       {/* Title line: frameless, no card */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 px-1 pb-3 font-mono">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--obs-ink)]/10 px-1 pb-3 font-mono">
         <div>
-          <div className="text-[10px] tracking-[0.22em] text-[#545E6C]">SURVEY BLOCK 07 · LIDAR + GPR FUSION</div>
-          <div className="mt-1 text-[15px] tracking-[0.06em] text-[#E6E9EE]">Kestane Ridge · Spatial exploration</div>
+          <div className="text-[10px] tracking-[0.22em] text-[var(--obs-text-dim)]">SURVEY BLOCK 07 · LIDAR + GPR FUSION</div>
+          <div className="mt-1 text-[15px] tracking-[0.06em] text-[var(--obs-text)]">Kestane Ridge · Spatial exploration</div>
         </div>
-        <div className="flex gap-6 text-[10px] tracking-[0.14em] text-[#8E98A6]">
+        <div className="flex gap-6 text-[10px] tracking-[0.14em] text-[var(--obs-text-muted)]">
           <span>
-            <span className="text-[#545E6C]">EPOCH</span> 2026-11-24
+            <span className="text-[var(--obs-text-dim)]">EPOCH</span> 2026-11-24
           </span>
           <span>
-            <span className="text-[#545E6C]">STATION</span> <span className="text-[#E6E9EE]">E {Math.round(station * EXTENT_M)} m</span>
+            <span className="text-[var(--obs-text-dim)]">STATION</span> <span className="text-[var(--obs-text)]">E {Math.round(station * EXTENT_M)} m</span>
           </span>
           <span>
-            <span className="text-[#545E6C]">VIEW</span> PERSPECTIVE
+            <span className="text-[var(--obs-text-dim)]">VIEW</span> PERSPECTIVE
           </span>
         </div>
       </div>
@@ -482,7 +482,7 @@ export function SpatialExploration({ animate = true }: { animate?: boolean }) {
             <Graphic width={240} height={30} fluid animate={false}>
               <ScaleRuler x={6} y={8} length={200} units={4} subdivisions={5} unitLabel="× 100 m" />
             </Graphic>
-            <div className="mt-1 font-mono text-[9px] tracking-[0.14em] text-[#545E6C]">APPROX. AT VIEW CENTRE · V. EXAG ×2.5</div>
+            <div className="mt-1 font-mono text-[9px] tracking-[0.14em] text-[var(--obs-text-dim)]">APPROX. AT VIEW CENTRE · V. EXAG ×2.5</div>
           </div>
         </div>
       </div>

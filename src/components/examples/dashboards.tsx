@@ -42,9 +42,9 @@ function wave(n: number, base: number, amp: number, seed: number, phase = 0) {
 
 function SectionLabel({ children, code }: { children: React.ReactNode; code?: string }) {
   return (
-    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#545E6C]">
+    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--obs-text-dim)]">
       <span className="flex items-center gap-2">
-        <span className="h-px w-4 bg-[#545E6C]" />
+        <span className="h-px w-4 bg-[var(--obs-text-dim)]" />
         {children}
       </span>
       {code && <span className="obs-tabular">{code}</span>}
@@ -103,7 +103,7 @@ export function OpsCenterDashboard() {
           <TacticalBadge variant="nominal" pulse>
             LIVE
           </TacticalBadge>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#545E6C] obs-tabular">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-dim)] obs-tabular">
             HEARTBEAT #{String(tick).padStart(4, "0")}
           </span>
         </div>
@@ -194,17 +194,17 @@ export function ThreatIntelDashboard() {
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="flex items-center gap-4 border border-white/12 bg-[#0B0D11] p-4">
+        <div className="flex items-center gap-4 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4">
           <RadialReticle value={96} label="BLOCK RATE" heading="SHIELD" size={150} animated={false} />
           <div className="space-y-1 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <div className="text-[#8E98A6]">ATTEMPTS / 7D</div>
-            <div className="obs-tabular text-2xl text-[#E6E9EE]">{total.toLocaleString("en-US")}</div>
-            <div className="obs-tabular text-[#545E6C]">BLOCKED {blocked.toLocaleString("en-US")}</div>
+            <div className="text-[var(--obs-text-muted)]">ATTEMPTS / 7D</div>
+            <div className="obs-tabular text-2xl text-[var(--obs-text)]">{total.toLocaleString("en-US")}</div>
+            <div className="obs-tabular text-[var(--obs-text-dim)]">BLOCKED {blocked.toLocaleString("en-US")}</div>
           </div>
         </div>
         <TacticalSparkline label="MEAN TIME TO CONTAIN" code="MTTC" unit="min" data={[38, 34, 36, 31, 29, 27, 24, 22]} delta={-8.3} deltaPositiveIs="bad" />
-        <div className="space-y-3 border border-white/12 bg-[#0B0D11] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E98A6]">OPEN INCIDENTS</div>
+        <div className="space-y-3 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-muted)]">OPEN INCIDENTS</div>
           <div className="flex flex-wrap gap-2">
             <TacticalBadge variant="crimson" pulse>
               2 CRITICAL
@@ -213,7 +213,7 @@ export function ThreatIntelDashboard() {
             <TacticalBadge variant="steel">11 TRIAGE</TacticalBadge>
             <TacticalBadge variant="nominal">38 CLOSED</TacticalBadge>
           </div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#545E6C]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obs-text-dim)]">
             LAST ESCALATION 00:14:52 AGO
           </div>
         </div>
@@ -247,8 +247,8 @@ export function ThreatIntelDashboard() {
             stacked
             labels={["PERIMETER", "IDENTITY", "ENDPOINT", "DATA VAULT", "SAT LINK"]}
             series={[
-              { id: "crit", label: "CRITICAL", values: [2, 1, 0, 1, 0], color: "#C25A5A" },
-              { id: "high", label: "HIGH", values: [6, 4, 3, 2, 1], color: "#C29A55" },
+              { id: "crit", label: "CRITICAL", values: [2, 1, 0, 1, 0], color: "var(--obs-crimson)" },
+              { id: "high", label: "HIGH", values: [6, 4, 3, 2, 1], color: "var(--obs-amber)" },
               { id: "med", label: "MEDIUM", values: [11, 9, 14, 5, 4], color: "#6E7F92" },
             ]}
           />

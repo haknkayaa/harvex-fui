@@ -54,22 +54,22 @@ export function TacticalSparkline({
   const good = delta !== undefined && (delta >= 0) === (deltaPositiveIs === "good");
 
   return (
-    <div className={cn("w-full min-w-0 border border-white/12 bg-[#0B0D11] p-4", className)}>
+    <div className={cn("w-full min-w-0 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4", className)}>
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="text-[#8E98A6]">{label}</span>
-        {code && <span className="obs-tabular text-[#545E6C]">{code}</span>}
+        <span className="text-[var(--obs-text-muted)]">{label}</span>
+        {code && <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>}
       </div>
 
       <div className="mt-2 flex items-baseline justify-between gap-3">
-        <span className="obs-tabular font-mono text-2xl font-medium tracking-tight text-[#E6E9EE]">
+        <span className="obs-tabular font-mono text-2xl font-medium tracking-tight text-[var(--obs-text)]">
           {display}
-          <span className="ml-1 text-xs text-[#8E98A6]">{unit}</span>
+          <span className="ml-1 text-xs text-[var(--obs-text-muted)]">{unit}</span>
         </span>
         {delta !== undefined && hover === null && (
           <span
             className={cn(
               "obs-tabular font-mono text-[10px] tracking-[0.1em]",
-              good ? "text-[#8FB5A2]" : "text-[#DF9494]"
+              good ? "text-[var(--obs-nominal)]" : "text-[var(--obs-crimson)]"
             )}
           >
             {delta >= 0 ? "▲ +" : "▼ −"}
@@ -78,7 +78,7 @@ export function TacticalSparkline({
           </span>
         )}
         {hover !== null && (
-          <span className="obs-tabular font-mono text-[10px] tracking-[0.1em] text-[#545E6C]">
+          <span className="obs-tabular font-mono text-[10px] tracking-[0.1em] text-[var(--obs-text-dim)]">
             T-{String(n - 1 - hover).padStart(2, "0")}
           </span>
         )}
@@ -105,9 +105,9 @@ export function TacticalSparkline({
             return (
               <>
                 {hover !== null && (
-                  <line x1={x(i)} x2={x(i)} y1={0} y2={height} stroke="rgba(218,226,236,0.25)" />
+                  <line x1={x(i)} x2={x(i)} y1={0} y2={height} stroke="rgb(var(--obs-ink-rgb) / 0.25)" />
                 )}
-                {Number.isFinite(data[i]) && <rect x={x(i) - 3} y={y(data[i]) - 3} width={6} height={6} fill={CHART_ACCENT} stroke="#0B0D11" strokeWidth={1.5} />}
+                {Number.isFinite(data[i]) && <rect x={x(i) - 3} y={y(data[i]) - 3} width={6} height={6} fill={CHART_ACCENT} stroke="var(--obs-surface)" strokeWidth={1.5} />}
               </>
             );
           })()}

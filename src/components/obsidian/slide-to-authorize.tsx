@@ -102,7 +102,7 @@ export function SlideToAuthorize({
 
   return (
     <div className={cn("w-full max-w-md space-y-2", className)}>
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-[#8E98A6]">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--obs-text-muted)]">
         <span>{code}</span>
         <span className="obs-tabular text-[var(--obs-accent)]">
           {authorized ? "LOCKED // 100%" : `VECTOR // ${String(percent).padStart(3, "0")}%`}
@@ -119,8 +119,8 @@ export function SlideToAuthorize({
         className={cn(
           "relative flex h-12 w-full items-center overflow-hidden border select-none touch-none transition-colors duration-200",
           authorized
-            ? "border-[#6D8C7D]/60 bg-[#6D8C7D]/10"
-            : "border-white/16 bg-[#090B0E] hover:border-white/26"
+            ? "border-[var(--obs-nominal)]/60 bg-[var(--obs-nominal)]/10"
+            : "border-[var(--obs-ink)]/16 bg-[var(--obs-bg)] hover:border-[var(--obs-ink)]/26"
         )}
       >
         {/* Calibrated ruler ticks along the bottom edge */}
@@ -132,7 +132,7 @@ export function SlideToAuthorize({
             <span
               key={i}
               className={cn(
-                "w-px bg-white/60",
+                "w-px bg-[var(--obs-ink)]/60",
                 i % 4 === 0 ? "h-2" : "h-1"
               )}
             />
@@ -145,7 +145,7 @@ export function SlideToAuthorize({
           className={cn(
             "pointer-events-none absolute inset-y-0 left-0",
             !dragging && "transition-all duration-300 ease-out",
-            authorized ? "bg-[#6D8C7D]/20" : "bg-[rgb(var(--obs-accent-rgb)/0.16)]"
+            authorized ? "bg-[var(--obs-nominal)]/20" : "bg-[rgb(var(--obs-accent-rgb)/0.16)]"
           )}
           style={{ width: `calc(${ratio * 100}% + ${ratio > 0 ? 0 : 0}px)` }}
         />
@@ -155,7 +155,7 @@ export function SlideToAuthorize({
           <span
             className={cn(
               "truncate transition-colors duration-200",
-              authorized ? "text-[#C9DDD3]" : "text-[#8E98A6]"
+              authorized ? "text-[var(--obs-nominal)]" : "text-[var(--obs-text-muted)]"
             )}
           >
             {authorized ? authorizedLabel : label}
@@ -176,11 +176,11 @@ export function SlideToAuthorize({
           onKeyDown={handleKeyDown}
           className={cn(
             "absolute top-1 bottom-1 left-1 z-20 flex w-12 items-center justify-center border",
-            "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[#060709]",
+            "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--obs-bg)]",
             !dragging && "transition-all duration-300 ease-out",
             authorized
-              ? "border-[#6D8C7D] bg-[#6D8C7D]/25 text-[#DCECE4] cursor-default"
-              : "border-[rgb(var(--obs-accent-rgb)/0.75)] bg-[#151A22] text-[#E6E9EE] cursor-grab active:cursor-grabbing"
+              ? "border-[var(--obs-nominal)] bg-[var(--obs-nominal)]/25 text-[var(--obs-nominal)] cursor-default"
+              : "border-[rgb(var(--obs-accent-rgb)/0.75)] bg-[var(--obs-surface-hover)] text-[var(--obs-text)] cursor-grab active:cursor-grabbing"
           )}
           style={{
             left: `calc(4px + ${ratio} * (100% - ${thumbWidth + 8}px))`,
@@ -205,7 +205,7 @@ export function SlideToAuthorize({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E98A6] hover:text-[#E6E9EE] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obs-text-muted)] hover:text-[var(--obs-text)] transition-colors cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Reset Lock</span>

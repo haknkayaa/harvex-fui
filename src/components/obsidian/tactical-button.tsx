@@ -15,15 +15,15 @@ export interface TacticalButtonProps
 
 const variantStyles: Record<NonNullable<TacticalButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#E6E9EE] text-[#060709] border border-[#E6E9EE] hover:bg-[#CFD6E0] active:bg-[#BCC5D1]",
+    "bg-[var(--obs-text)] text-[var(--obs-bg)] border border-[var(--obs-text)] hover:bg-[var(--obs-text-muted)] active:bg-[var(--obs-text-dim)]",
   tactical:
-    "bg-[#101319] text-[#E6E9EE] border border-white/18 hover:border-[rgb(var(--obs-accent-rgb)/0.75)] hover:bg-[#151A22] active:bg-[#0D1015]",
+    "bg-[var(--obs-surface-elevated)] text-[var(--obs-text)] border border-[var(--obs-ink)]/18 hover:border-[rgb(var(--obs-accent-rgb)/0.75)] hover:bg-[var(--obs-surface-hover)] active:bg-[var(--obs-surface)]",
   outline:
-    "bg-transparent text-[#E6E9EE] border border-white/14 hover:border-white/40 hover:bg-white/[0.03] active:bg-white/[0.06]",
+    "bg-transparent text-[var(--obs-text)] border border-[var(--obs-ink)]/14 hover:border-[var(--obs-ink)]/40 hover:bg-[var(--obs-ink)]/[0.03] active:bg-[var(--obs-ink)]/[0.06]",
   ghost:
-    "bg-transparent text-[#8E98A6] border border-transparent hover:text-[#E6E9EE] hover:bg-white/[0.04] hover:border-white/10",
+    "bg-transparent text-[var(--obs-text-muted)] border border-transparent hover:text-[var(--obs-text)] hover:bg-[var(--obs-ink)]/[0.04] hover:border-[var(--obs-ink)]/10",
   danger:
-    "bg-[#A84A4A]/14 text-[#DF8B8B] border border-[#A84A4A]/45 hover:bg-[#A84A4A]/24 hover:border-[#A84A4A]/80",
+    "bg-[var(--obs-crimson)]/14 text-[var(--obs-crimson)] border border-[var(--obs-crimson)]/45 hover:bg-[var(--obs-crimson)]/24 hover:border-[var(--obs-crimson)]/80",
 };
 
 const sizeStyles: Record<NonNullable<TacticalButtonProps["size"]>, string> = {
@@ -58,7 +58,7 @@ export const TacticalButton = React.forwardRef<
         disabled={disabled}
         className={cn(
           "group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] obs-press select-none cursor-pointer",
-          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[#060709]",
+          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--obs-bg)]",
           "disabled:pointer-events-none disabled:opacity-40",
           variantStyles[variant],
           sizeStyles[size],
@@ -85,8 +85,8 @@ export const TacticalButton = React.forwardRef<
             className={cn(
               "obs-tabular text-[9px] tracking-[0.12em] pr-2 border-r",
               variant === "primary"
-                ? "border-[#060709]/25 text-[#060709]/65"
-                : "border-white/12 text-[var(--obs-accent)]"
+                ? "border-[var(--obs-bg)]/25 text-[var(--obs-bg)]/65"
+                : "border-[var(--obs-ink)]/12 text-[var(--obs-accent)]"
             )}
           >
             {code}

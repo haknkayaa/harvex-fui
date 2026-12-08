@@ -109,11 +109,11 @@ export function TacticalActionButton({
         className={cn(
           "relative flex h-10 items-center gap-3 overflow-hidden border px-4 transition-colors duration-200",
           state === "idle" &&
-            "border-white/18 bg-[#101319] text-[#E6E9EE] group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[#141921]",
+            "border-[var(--obs-ink)]/18 bg-[var(--obs-surface-elevated)] text-[var(--obs-text)] group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[var(--obs-surface-hover)]",
           state === "executing" &&
-            "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[#0D1117] text-[#E6E9EE]",
+            "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[var(--obs-surface-elevated)] text-[var(--obs-text)]",
           state === "confirmed" &&
-            "border-[#6D8C7D]/70 bg-[#6D8C7D]/14 text-[#D2E2DA]"
+            "border-[var(--obs-nominal)]/70 bg-[var(--obs-nominal)]/14 text-[var(--obs-nominal)]"
         )}
       >
         {/* Mechanical bottom hairline progress sweep */}
@@ -124,13 +124,13 @@ export function TacticalActionButton({
             state === "executing"
               ? "bg-[var(--obs-accent)] opacity-100"
               : state === "confirmed"
-                ? "bg-[#6D8C7D] opacity-100"
+                ? "bg-[var(--obs-nominal)] opacity-100"
                 : "opacity-0"
           )}
           style={{ width: `${progress}%` }}
         />
 
-        <span className="obs-tabular text-[9px] text-[#545E6C] border-r border-white/10 pr-2.5">
+        <span className="obs-tabular text-[9px] text-[var(--obs-text-dim)] border-r border-[var(--obs-ink)]/10 pr-2.5">
           {code}
         </span>
 
@@ -148,11 +148,11 @@ export function TacticalActionButton({
         className={cn(
           "flex h-10 w-10 items-center justify-center border transition-all duration-200",
           state === "idle" &&
-            "ml-1.5 border-white/18 bg-[#101319] text-[var(--obs-accent)] group-hover:ml-0 group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[rgb(var(--obs-accent-rgb)/0.14)] group-hover:text-[#E6E9EE]",
+            "ml-1.5 border-[var(--obs-ink)]/18 bg-[var(--obs-surface-elevated)] text-[var(--obs-accent)] group-hover:ml-0 group-hover:border-[rgb(var(--obs-accent-rgb)/0.72)] group-hover:bg-[rgb(var(--obs-accent-rgb)/0.14)] group-hover:text-[var(--obs-text)]",
           state === "executing" &&
-            "ml-0 border-l-0 border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[rgb(var(--obs-accent-rgb)/0.14)] text-[#E6E9EE]",
+            "ml-0 border-l-0 border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[rgb(var(--obs-accent-rgb)/0.14)] text-[var(--obs-text)]",
           state === "confirmed" &&
-            "ml-0 border-l-0 border-[#6D8C7D]/70 bg-[#6D8C7D]/20 text-[#D2E2DA]"
+            "ml-0 border-l-0 border-[var(--obs-nominal)]/70 bg-[var(--obs-nominal)]/20 text-[var(--obs-nominal)]"
         )}
       >
         {state === "idle" && (

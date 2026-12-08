@@ -314,7 +314,7 @@ export function TacticalPointCloud({
       s.accent = readAccent(canvas);
       s.dirty = true;
     });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
     return () => {
       ro.disconnect();
       mo.disconnect();
@@ -499,11 +499,11 @@ export function TacticalPointCloud({
   };
 
   return (
-    <div className={cn("w-full min-w-0 border border-white/12 bg-[#0B0D11]", className)}>
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="text-[#8E98A6]">{title}</span>
+    <div className={cn("w-full min-w-0 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)]", className)}>
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--obs-ink)]/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-[var(--obs-text-muted)]">{title}</span>
         <div className="flex items-center gap-2">
-          <span className="obs-tabular text-[#545E6C]">
+          <span className="obs-tabular text-[var(--obs-text-dim)]">
             {animation === "scan" && !loop ? `ACQ ${String(scanPct).padStart(3, "0")}%` : code}
           </span>
           {continuous && !reduced && (
@@ -512,7 +512,7 @@ export function TacticalPointCloud({
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Resume animation" : "Pause animation"}
               aria-pressed={paused}
-              className="flex h-6 w-6 items-center justify-center border border-white/12 text-[#8E98A6] transition-colors hover:border-white/30 hover:text-[#E6E9EE]"
+              className="flex h-6 w-6 items-center justify-center border border-[var(--obs-ink)]/12 text-[var(--obs-text-muted)] transition-colors hover:border-[var(--obs-ink)]/30 hover:text-[var(--obs-text)]"
             >
               {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
             </button>
@@ -522,7 +522,7 @@ export function TacticalPointCloud({
               type="button"
               onClick={reset}
               aria-label="Reset view"
-              className="flex h-6 w-6 items-center justify-center border border-white/12 text-[#8E98A6] transition-colors hover:border-white/30 hover:text-[#E6E9EE]"
+              className="flex h-6 w-6 items-center justify-center border border-[var(--obs-ink)]/12 text-[var(--obs-text-muted)] transition-colors hover:border-[var(--obs-ink)]/30 hover:text-[var(--obs-text)]"
             >
               <RotateCcw className="h-3 w-3" />
             </button>
@@ -546,7 +546,7 @@ export function TacticalPointCloud({
         {/* Static drafting grid as the deterministic placeholder (no layout shift). */}
         <div className="obs-grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block" />
-        <span className="pointer-events-none absolute bottom-2 left-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#545E6C]">
+        <span className="pointer-events-none absolute bottom-2 left-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--obs-text-dim)]">
           {external ? "external" : shape} · {count.toLocaleString("en-US")} PTS{projection === "orthographic" ? " · ORTHO" : ""}
         </span>
       </div>

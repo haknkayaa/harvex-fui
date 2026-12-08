@@ -54,25 +54,25 @@ export function TacticalDialog({
 
       <div
         className={cn(
-          "obs-anim-pop relative z-10 w-full max-w-lg border border-white/18 bg-[#0B0D11] shadow-2xl",
+          "obs-anim-pop relative z-10 w-full max-w-lg border border-[var(--obs-ink)]/18 bg-[var(--obs-surface)] shadow-2xl",
           className
         )}
       >
         <CornerBrackets size="md" color="steel" />
 
         {/* Classification strip */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#0E1117] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
           <span className="flex items-center gap-2 text-[var(--obs-accent)]">
             <span className="h-1.5 w-1.5 bg-[var(--obs-accent)] animate-obs-pulse" />
             {classification}
           </span>
           <div className="flex items-center gap-3">
-            <span className="obs-tabular text-[#545E6C]">{code}</span>
+            <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>
             <button
               type="button"
               onClick={() => onOpenChange(false)}
               aria-label="Close dialog"
-              className="flex h-6 w-6 items-center justify-center border border-white/12 text-[#8E98A6] hover:border-white/30 hover:text-[#E6E9EE] transition-colors cursor-pointer"
+              className="flex h-6 w-6 items-center justify-center border border-[var(--obs-ink)]/12 text-[var(--obs-text-muted)] hover:border-[var(--obs-ink)]/30 hover:text-[var(--obs-text)] transition-colors cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -82,11 +82,11 @@ export function TacticalDialog({
         {/* Body */}
         <div className="space-y-4 p-5">
           <div className="space-y-1.5">
-            <h3 className="font-sans text-lg font-medium tracking-tight text-[#E6E9EE]">
+            <h3 className="font-sans text-lg font-medium tracking-tight text-[var(--obs-text)]">
               {title}
             </h3>
             {description && (
-              <p className="text-sm leading-relaxed text-[#8E98A6]">
+              <p className="text-sm leading-relaxed text-[var(--obs-text-muted)]">
                 {description}
               </p>
             )}
@@ -97,7 +97,7 @@ export function TacticalDialog({
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-2.5 border-t border-white/10 bg-[#090B0E] px-5 py-3">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[var(--obs-ink)]/10 bg-[var(--obs-bg)] px-5 py-3">
             {footer}
           </div>
         )}

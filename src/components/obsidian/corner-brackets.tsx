@@ -14,12 +14,12 @@ const sizeMap = {
 };
 
 const colorMap = {
-  default: "border-white/30",
+  default: "border-[var(--obs-ink)]/30",
   steel: "border-[rgb(var(--obs-accent-rgb)/0.75)]",
   accent: "border-[rgb(var(--obs-accent-rgb)/0.75)]",
-  strong: "border-white/60",
-  amber: "border-[#B89254]/75",
-  crimson: "border-[#A84A4A]/75",
+  strong: "border-[var(--obs-ink)]/60",
+  amber: "border-[var(--obs-amber)]/75",
+  crimson: "border-[var(--obs-crimson)]/75",
 };
 
 export function CornerBrackets({

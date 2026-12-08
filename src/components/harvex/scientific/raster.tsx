@@ -61,50 +61,57 @@ function ramp(bg: RGB, ink: RGB, acc: RGB) {
   };
 }
 
-/** Renders a matrix to a data URL once on the client (canvas is the right tool for dense rasters). */
+/** Renders a matrix to a data URL on the client, refreshing when its palette changes (canvas is the right tool for dense rasters). */
 function useRaster(data: ArrayLike<number>, rows: number, cols: number, domain: [number, number], probe: React.RefObject<SVGGElement | null>) {
   const [url, setUrl] = React.useState<string | null>(null);
   const [scale, setScale] = React.useState<string | null>(null);
   React.useEffect(() => {
     const el = probe.current;
     if (!el) return;
-    const kids = el.children;
-    const read = (i: number) => parseColor(getComputedStyle(kids[i] as Element).color);
-    const fn = ramp(read(0), read(1), read(2));
-    const cv = document.createElement("canvas");
-    cv.width = cols;
-    cv.height = rows;
-    const ctx = cv.getContext("2d");
-    if (!ctx) return;
-    const img = ctx.createImageData(cols, rows);
-    const [lo, hi] = domain;
-    for (let r = 0; r < rows; r++) {
-      // Newest row drawn at the top.
-      const src = rows - 1 - r;
-      for (let c = 0; c < cols; c++) {
-        const [R, G, B] = fn((data[src * cols + c] - lo) / (hi - lo || 1));
-        const o = (r * cols + c) * 4;
-        img.data[o] = R;
-        img.data[o + 1] = G;
-        img.data[o + 2] = B;
-        img.data[o + 3] = 255;
+    const render = () => {
+      const kids = el.children;
+      const read = (i: number) => parseColor(getComputedStyle(kids[i] as Element).color);
+      const fn = ramp(read(0), read(1), read(2));
+      const cv = document.createElement("canvas");
+      cv.width = cols;
+      cv.height = rows;
+      const ctx = cv.getContext("2d");
+      if (!ctx) return;
+      const img = ctx.createImageData(cols, rows);
+      const [lo, hi] = domain;
+      for (let r = 0; r < rows; r++) {
+        // Newest row drawn at the top.
+        const src = rows - 1 - r;
+        for (let c = 0; c < cols; c++) {
+          const [R, G, B] = fn((data[src * cols + c] - lo) / (hi - lo || 1));
+          const o = (r * cols + c) * 4;
+          img.data[o] = R;
+          img.data[o + 1] = G;
+          img.data[o + 2] = B;
+          img.data[o + 3] = 255;
+        }
       }
-    }
-    ctx.putImageData(img, 0, 0);
-    setUrl(cv.toDataURL());
-    const sc = document.createElement("canvas");
-    sc.width = 1;
-    sc.height = 64;
-    const sctx = sc.getContext("2d");
-    if (sctx) {
-      const s = sctx.createImageData(1, 64);
-      for (let i = 0; i < 64; i++) {
-        const [R, G, B] = fn(1 - i / 63);
-        s.data.set([R, G, B, 255], i * 4);
+      ctx.putImageData(img, 0, 0);
+      setUrl(cv.toDataURL());
+      const sc = document.createElement("canvas");
+      sc.width = 1;
+      sc.height = 64;
+      const sctx = sc.getContext("2d");
+      if (sctx) {
+        const s = sctx.createImageData(1, 64);
+        for (let i = 0; i < 64; i++) {
+          const [R, G, B] = fn(1 - i / 63);
+          s.data.set([R, G, B, 255], i * 4);
+        }
+        sctx.putImageData(s, 0, 0);
+        setScale(sc.toDataURL());
       }
-      sctx.putImageData(s, 0, 0);
-      setScale(sc.toDataURL());
-    }
+    };
+    render();
+    const observer = new MutationObserver(render);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
+    observer.observe(el.closest("svg") ?? el, { attributes: true, attributeFilter: ["style"] });
+    return () => observer.disconnect();
   }, [data, rows, cols, domain, probe]);
   return { url, scale };
 }

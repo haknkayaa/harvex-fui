@@ -15,17 +15,17 @@ export interface TacticalToastItem {
 }
 
 const barColors: Record<ToastSeverity, string> = {
-  nominal: "bg-[#6D8C7D]",
+  nominal: "bg-[var(--obs-nominal)]",
   steel: "bg-[var(--obs-accent)]",
-  amber: "bg-[#B89254]",
-  crimson: "bg-[#A84A4A]",
+  amber: "bg-[var(--obs-amber)]",
+  crimson: "bg-[var(--obs-crimson)]",
 };
 
 const tagColors: Record<ToastSeverity, string> = {
-  nominal: "text-[#9AB9AA]",
+  nominal: "text-[var(--obs-nominal)]",
   steel: "text-[var(--obs-accent)]",
-  amber: "text-[#D5B57E]",
-  crimson: "text-[#DF9494]",
+  amber: "text-[var(--obs-amber)]",
+  crimson: "text-[var(--obs-crimson)]",
 };
 
 export interface TacticalToastProps {
@@ -45,7 +45,7 @@ export function TacticalToast({
     <div
       role="status"
       className={cn(
-        "obs-anim-slide-r relative flex w-full max-w-sm overflow-hidden border border-white/16 bg-[#0B0D11] shadow-2xl",
+        "obs-anim-slide-r relative flex w-full max-w-sm overflow-hidden border border-[var(--obs-ink)]/16 bg-[var(--obs-surface)] shadow-2xl",
         className
       )}
     >
@@ -62,16 +62,16 @@ export function TacticalToast({
               type="button"
               onClick={() => onDismiss(item.id)}
               aria-label="Dismiss notification"
-              className="text-[#545E6C] hover:text-[#E6E9EE] transition-colors cursor-pointer"
+              className="text-[var(--obs-text-dim)] hover:text-[var(--obs-text)] transition-colors cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
-        <div className="font-mono text-xs uppercase tracking-[0.08em] text-[#E6E9EE]">
+        <div className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--obs-text)]">
           {item.title}
         </div>
-        <p className="text-xs leading-relaxed text-[#8E98A6]">{item.message}</p>
+        <p className="text-xs leading-relaxed text-[var(--obs-text-muted)]">{item.message}</p>
       </div>
     </div>
   );

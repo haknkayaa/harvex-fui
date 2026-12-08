@@ -1,44 +1,44 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Documentation site chrome (neutral; never used inside .obs-stage) */
+  /* Semantic site and component colours resolve from the active theme. */
   --font-site: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-site-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-display: "Cal Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --color-site-bg: #fbfbfc;
-  --color-site-fg: #0b0b0c;
-  --color-site-muted: #f3f3f5;
-  --color-site-subtle: #66666e;
-  --color-site-faint: #6e6e75;
-  --color-site-border: #00000014;
-  --color-site-border-strong: #00000024;
-  --color-site-code: #f6f6f7;
-  --color-site-surface: #ffffff;
-  --color-site-rail: #0a142813;
-  --color-site-node: #0a142833;
-  --color-site-new: #007044;
-  --color-site-improved: #1b5bcc;
-  --color-site-ring: #2788f5;
-  --color-tok-keyword: #b4237e;
-  --color-tok-string: #0a7d55;
-  --color-tok-tag: #2463d6;
-  --color-tok-attr: #8a4f00;
-  --color-tok-comment: #707078;
+  --color-site-bg: var(--site-bg);
+  --color-site-fg: var(--site-fg);
+  --color-site-muted: var(--site-muted);
+  --color-site-subtle: var(--site-subtle);
+  --color-site-faint: var(--site-faint);
+  --color-site-border: var(--site-border);
+  --color-site-border-strong: var(--site-border-strong);
+  --color-site-code: var(--site-code);
+  --color-site-surface: var(--site-surface);
+  --color-site-rail: var(--site-rail);
+  --color-site-node: var(--site-node);
+  --color-site-new: var(--site-new);
+  --color-site-improved: var(--site-improved);
+  --color-site-ring: var(--site-ring);
+  --color-tok-keyword: var(--tok-keyword);
+  --color-tok-string: var(--tok-string);
+  --color-tok-tag: var(--tok-tag);
+  --color-tok-attr: var(--tok-attr);
+  --color-tok-comment: var(--tok-comment);
 
   --font-sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian-bg: #060709;
-  --color-obsidian-surface: #0b0d11;
-  --color-obsidian-elevated: #101319;
-  --color-obsidian-hover: #151921;
-  --color-obsidian-text: #e6e9ee;
-  --color-obsidian-muted: #8e98a6;
-  --color-obsidian-dim: #545e6c;
+  --color-obsidian-bg: var(--obs-bg);
+  --color-obsidian-surface: var(--obs-surface);
+  --color-obsidian-elevated: var(--obs-surface-elevated);
+  --color-obsidian-hover: var(--obs-surface-hover);
+  --color-obsidian-text: var(--obs-text);
+  --color-obsidian-muted: var(--obs-text-muted);
+  --color-obsidian-dim: var(--obs-text-dim);
   --color-obsidian-steel: #8a9db0;
-  --color-obsidian-amber: #b89254;
-  --color-obsidian-crimson: #a84a4a;
-  --color-obsidian-nominal: #6d8c7d;
+  --color-obsidian-amber: var(--obs-amber);
+  --color-obsidian-crimson: var(--obs-crimson);
+  --color-obsidian-nominal: var(--obs-nominal);
 }
 
 :root {
@@ -67,6 +67,82 @@
   --obs-nominal-soft: rgba(109, 140, 125, 0.14);
 }
 
+
+:root {
+  --site-bg: #fbfbfc;
+  --site-fg: #0b0b0c;
+  --site-muted: #f3f3f5;
+  --site-subtle: #66666e;
+  --site-faint: #6e6e75;
+  --site-border: #00000014;
+  --site-border-strong: #00000024;
+  --site-code: #f6f6f7;
+  --site-surface: #ffffff;
+  --site-rail: #0a142813;
+  --site-node: #0a142833;
+  --site-new: #007044;
+  --site-improved: #1b5bcc;
+  --site-ring: #2788f5;
+  --tok-keyword: #b4237e;
+  --tok-string: #0a7d55;
+  --tok-tag: #2463d6;
+  --tok-attr: #8a4f00;
+  --tok-comment: #707078;
+  --obs-ink-rgb: 230 233 238;
+  --obs-ink: rgb(var(--obs-ink-rgb));
+  --hx-ink: var(--obs-text);
+  --hx-bg: var(--obs-bg);
+  --hx-warn: var(--obs-amber);
+  --hx-alert: var(--obs-crimson);
+  --hx-ok: var(--obs-nominal);
+  --obs-warn: var(--obs-amber);
+  --obs-alert: var(--obs-crimson);
+  --obs-theme-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-bg: #090b10;
+  --site-fg: #e6e9ee;
+  --site-muted: #191e27;
+  --site-subtle: #a5afbd;
+  --site-faint: #919dab;
+  --site-border: #ffffff20;
+  --site-border-strong: #ffffff38;
+  --site-code: #10141c;
+  --site-surface: #11151d;
+  --site-rail: #d6e2f01c;
+  --site-node: #d6e2f050;
+  --site-new: #72c79c;
+  --site-improved: #8cb3ff;
+  --site-ring: #71adfa;
+  --tok-keyword: #f098ca;
+  --tok-string: #83cfac;
+  --tok-tag: #94b8ff;
+  --tok-attr: #e7bc7b;
+  --tok-comment: #98a3b3;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --obs-theme-scheme: light;
+  --obs-accent: #526f8a;
+  --obs-accent-rgb: 82 111 138;
+  --obs-bg: #f4f6f8;
+  --obs-surface: #ffffff;
+  --obs-surface-elevated: #e9eef3;
+  --obs-surface-hover: #e0e7ef;
+  --obs-ink-rgb: 24 36 52;
+  --obs-text: #182434;
+  --obs-text-muted: #43546a;
+  --obs-text-dim: #5c6c7e;
+  --obs-border: rgb(24 36 52 / 0.16);
+  --obs-border-strong: rgb(24 36 52 / 0.3);
+  --obs-amber: #895b16;
+  --obs-crimson: #a3343b;
+  --obs-nominal: #276a4b;
+}
+
 /* Theme default border color applies only inside themed islands. */
 .obs-stage,
 .obs-stage * {
@@ -75,14 +151,12 @@
 
 /* ------------------------------------------------------------------------ */
 /*  DOCUMENTATION SITE CHROME                                               */
-/*  The site itself is deliberately neutral (light, Inter, rounded) so the  */
-/*  Obsidian components are the only themed thing on the page. The theme    */
-/*  lives inside `.obs-stage` islands only.                                 */
+/*  Site chrome and technical preview islands share the selected palette.  */
 /* ------------------------------------------------------------------------ */
 
 html {
-  background-color: #fbfbfc;
-  color: #0b0b0c;
+  background-color: var(--site-bg);
+  color: var(--site-fg);
   color-scheme: light;
   scroll-behavior: smooth;
 }
@@ -105,12 +179,12 @@ body {
   background-color: var(--obs-bg);
   color: var(--obs-text);
   font-family: var(--font-sans);
-  color-scheme: dark;
+  color-scheme: var(--obs-theme-scheme);
 }
 
 .obs-stage ::selection {
   background-color: rgb(var(--obs-accent-rgb) / 0.28);
-  color: #f3f6fa;
+  color: var(--obs-text);
 }
 
 .obs-stage ::-webkit-scrollbar {
@@ -118,7 +192,7 @@ body {
   height: 6px;
 }
 .obs-stage ::-webkit-scrollbar-track {
-  background: #060709;
+  background: var(--obs-bg);
 }
 .obs-stage ::-webkit-scrollbar-thumb {
   background: rgb(var(--obs-accent-rgb) / 0.25);
@@ -163,13 +237,13 @@ body {
 /* Technical Drafting Grid Canvas */
 .obs-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(218, 226, 236, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(218, 226, 236, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--obs-ink-rgb) / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--obs-ink-rgb) / 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .obs-dot-grid {
-  background-image: radial-gradient(rgba(218, 226, 236, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--obs-ink-rgb) / 0.12) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 

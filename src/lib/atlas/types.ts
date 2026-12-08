@@ -2,6 +2,7 @@ import type * as React from "react";
 
 /** Atlas sections, in display order. */
 export type AtlasCategory =
+  | "composition"
   | "radial"
   | "symbols"
   | "frames"
@@ -21,6 +22,7 @@ export const ATLAS_CATEGORIES: { id: AtlasCategory; title: { tr: string; en: str
   { id: "spatial", title: { tr: "Uzamsal grafikler", en: "Spatial graphics" }, blurb: { tr: "Kamera kontrollü 3B nokta, ağ ve yüzeyler.", en: "Camera-controlled 3D points, meshes and surfaces." } },
   { id: "particles", title: { tr: "Partikül sistemleri", en: "Particle systems" }, blurb: { tr: "Akış, yayılım ve veri akışı partikülleri.", en: "Flow, propagation and data-flow particles." } },
   { id: "geo", title: { tr: "Coğrafi görselleştirmeler", en: "Geospatial visualizations" }, blurb: { tr: "Gerçek veri ve doğru projeksiyonlarla küre ve haritalar.", en: "Globes and maps with real data and correct projections." } },
+  { id: "composition", title: { tr: "Grafik kompozisyonu", en: "Graphic composition" }, blurb: { tr: "Yüzey, katman ve açıklama bileşenleri.", en: "Surface, layering and annotation components." } },
   { id: "composites", title: { tr: "Birleşik enstrümanlar", en: "Composite instruments" }, blurb: { tr: "İlkellerden kurulmuş, tipli veri alan enstrümanlar.", en: "Instruments assembled from primitives with typed data." } },
 ];
 

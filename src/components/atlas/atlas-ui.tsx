@@ -20,12 +20,12 @@ function SheetTile({ entry, locale, common }: { entry: AtlasEntry; locale: Local
   return (
     <Link
       href={`/${locale}/atlas/${entry.slug}`}
-      className={cn("group relative flex flex-col justify-between border-b border-r border-white/[0.07] p-3 transition-colors hover:bg-white/[0.025]", entry.wide && "sm:col-span-2")}
+      className={cn("group relative flex flex-col justify-between border-b border-r border-[var(--obs-ink)]/[0.07] p-3 transition-colors hover:bg-[var(--obs-ink)]/[0.025]", entry.wide && "sm:col-span-2")}
     >
       <div className="pointer-events-none flex min-h-[220px] items-center justify-center overflow-hidden">{entry.render(defaults(entry), { ...common, size })}</div>
       <div className="flex items-baseline justify-between gap-3 pt-2 font-mono text-[10.5px] tracking-[0.04em]">
-        <span className="truncate text-[#C9CFD8] group-hover:text-white">{entry.name}</span>
-        <span className="shrink-0 text-[#545E6C]">{entry.slug}</span>
+        <span className="truncate text-[var(--obs-text)] group-hover:text-[var(--obs-ink)]">{entry.name}</span>
+        <span className="shrink-0 text-[var(--obs-text-dim)]">{entry.slug}</span>
       </div>
     </Link>
   );
@@ -39,12 +39,12 @@ export function AtlasContactSheet({ locale }: { locale: Locale }) {
   const common = { monochrome: mono, strokeScale: 1, animate };
   return (
     <div className="obs-stage">
-      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/10 bg-[#060709]/90 px-5 py-3 font-mono text-[11px] backdrop-blur">
+      <div className="sticky top-16 z-20 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--obs-ink)]/10 bg-[var(--obs-bg)]/90 px-5 py-3 font-mono text-[11px] backdrop-blur">
         {groups.map((g) => {
           const cat = ATLAS_CATEGORIES.find((c) => c.id === g.id)!;
           return (
-            <a key={g.id} href={`#${g.id}`} className="text-[#8E98A6] hover:text-white">
-              {cat.title[locale]} <span className="text-[#545E6C]">{g.entries.length}</span>
+            <a key={g.id} href={`#${g.id}`} className="text-[var(--obs-text-muted)] hover:text-[var(--obs-ink)]">
+              {cat.title[locale]} <span className="text-[var(--obs-text-dim)]">{g.entries.length}</span>
             </a>
           );
         })}
@@ -57,11 +57,11 @@ export function AtlasContactSheet({ locale }: { locale: Locale }) {
         const cat = ATLAS_CATEGORIES.find((c) => c.id === g.id)!;
         return (
           <section key={g.id} id={g.id} className="scroll-mt-32">
-            <div className="flex items-baseline gap-4 border-b border-white/10 px-5 pb-3 pt-8">
-              <h2 className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#E6E9EE]">{cat.title[locale]}</h2>
-              <p className="text-[12px] text-[#8E98A6]">{cat.blurb[locale]}</p>
+            <div className="flex items-baseline gap-4 border-b border-[var(--obs-ink)]/10 px-5 pb-3 pt-8">
+              <h2 className="font-mono text-[12px] uppercase tracking-[0.2em] text-[var(--obs-text)]">{cat.title[locale]}</h2>
+              <p className="text-[12px] text-[var(--obs-text-muted)]">{cat.blurb[locale]}</p>
             </div>
-            <div className="grid border-l border-white/[0.07] sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid border-l border-[var(--obs-ink)]/[0.07] sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
               {g.entries.map((e) => (
                 <SheetTile key={e.slug} entry={e} locale={locale} common={common} />
               ))}
@@ -79,7 +79,7 @@ function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
       type="button"
       aria-pressed={on}
       onClick={() => onChange(!on)}
-      className={cn("border px-2 py-1 text-[10.5px] tracking-[0.06em] transition-colors", on ? "border-[var(--obs-accent)] text-white" : "border-white/15 text-[#8E98A6] hover:text-white")}
+      className={cn("border px-2 py-1 text-[10.5px] tracking-[0.06em] transition-colors", on ? "border-[var(--obs-accent)] text-[var(--obs-ink)]" : "border-[var(--obs-ink)]/15 text-[var(--obs-text-muted)] hover:text-[var(--obs-ink)]")}
     >
       {label} {on ? "ON" : "OFF"}
     </button>
@@ -144,7 +144,7 @@ export function AtlasPlayground({ slug, locale, labels }: { slug: string; locale
           <button
             type="button"
             onClick={() => setReplay((r) => r + 1)}
-            className="absolute right-3 top-3 flex items-center gap-1.5 border border-white/15 px-2 py-1 font-mono text-[10px] text-[#8E98A6] hover:text-white"
+            className="absolute right-3 top-3 flex items-center gap-1.5 border border-[var(--obs-ink)]/15 px-2 py-1 font-mono text-[10px] text-[var(--obs-text-muted)] hover:text-[var(--obs-ink)]"
           >
             <RotateCcw className="h-3 w-3" /> {tr ? "Tekrar oynat" : "Replay"}
           </button>

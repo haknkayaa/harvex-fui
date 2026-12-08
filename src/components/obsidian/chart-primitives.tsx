@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
 /*  SERIES PALETTE                                                            */
-/*  Fixed-order categorical hues, validated against the #0B0D11 chart surface */
+/*  Fixed-order categorical hues, validated against the var(--obs-surface) chart surface */
 /*  (OKLCH lightness band, chroma floor, CVD + normal-vision separation,      */
 /*  3:1 contrast). Assign in order, never cycle: a 5th series should fold     */
 /*  into "Other" or be split into small multiples.                            */
@@ -21,7 +21,7 @@ export const CHART_SERIES_COLORS = [
 /** Single-series marks follow the kit accent (steel by default). */
 export const CHART_ACCENT = "var(--obs-accent, #8A9DB0)";
 export const CHART_ACCENT_RGB = "var(--obs-accent-rgb, 138 157 176)";
-export const CHART_THRESHOLD = "#B89254";
+export const CHART_THRESHOLD = "var(--obs-amber)";
 
 export function seriesColor(index: number, total: number, override?: string) {
   if (override) return override;
@@ -137,14 +137,14 @@ export function ChartFrame({
   return (
     <div
       className={cn(
-        "obs-anim-frame w-full min-w-0 border border-white/12 bg-[#0B0D11] p-4 space-y-3",
+        "obs-anim-frame w-full min-w-0 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4 space-y-3",
         className
       )}
     >
       {(title || code) && (
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-          <span className="text-[#8E98A6]">{title}</span>
-          {code && <span className="obs-tabular text-[#545E6C]">{code}</span>}
+        <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+          <span className="text-[var(--obs-text-muted)]">{title}</span>
+          {code && <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>}
         </div>
       )}
       {legend}
@@ -173,7 +173,7 @@ export function ChartMarker({
   shape = "square",
   size = 7,
   color,
-  ring = "#0B0D11",
+  ring = "var(--obs-surface)",
   className,
   style,
 }: {
@@ -224,7 +224,7 @@ export function ChartLegend({
   items: { id: string; label: string; color: string; dashed?: boolean; shape?: ChartMarkerShape }[];
 }) {
   return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#CFD5DE]">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obs-text)]">
       {items.map((item) => (
         <li key={item.id} className="flex items-center gap-1.5">
           {item.dashed ? (
@@ -265,26 +265,26 @@ export function ChartTooltip({
   return (
     <div
       role="presentation"
-      className="pointer-events-none absolute z-10 min-w-[148px] border border-white/18 bg-[#0E1117]/96 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+      className="pointer-events-none absolute z-10 min-w-[148px] border border-[var(--obs-ink)]/18 bg-[var(--obs-surface-elevated)]/96 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
       style={{
         left: flip ? undefined : x + 14,
         right: flip ? containerWidth - x + 14 : undefined,
         top: Math.max(0, y - 12),
       }}
     >
-      <div className="mb-1.5 border-b border-white/10 pb-1 text-[#8E98A6]">
+      <div className="mb-1.5 border-b border-[var(--obs-ink)]/10 pb-1 text-[var(--obs-text-muted)]">
         {heading}
       </div>
       <div className="space-y-1">
         {rows.map((row) => (
           <div key={row.id} className="flex items-center justify-between gap-4">
-            <span className="flex items-center gap-1.5 text-[#CFD5DE]">
+            <span className="flex items-center gap-1.5 text-[var(--obs-text)]">
               {row.color && (
                 <span className="h-1.5 w-1.5" style={{ backgroundColor: row.color }} />
               )}
               {row.label}
             </span>
-            <span className="obs-tabular text-[#E6E9EE]">{row.value}</span>
+            <span className="obs-tabular text-[var(--obs-text)]">{row.value}</span>
           </div>
         ))}
       </div>

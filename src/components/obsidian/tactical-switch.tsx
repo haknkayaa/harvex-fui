@@ -47,12 +47,12 @@ export function TacticalSwitch({
       {(label || description) && (
         <div className="space-y-0.5">
           {label && (
-            <div className="font-mono text-xs uppercase tracking-[0.12em] text-[#E6E9EE]">
+            <div className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--obs-text)]">
               {label}
             </div>
           )}
           {description && (
-            <div className="text-xs text-[#8E98A6]">{description}</div>
+            <div className="text-xs text-[var(--obs-text-muted)]">{description}</div>
           )}
         </div>
       )}
@@ -69,7 +69,7 @@ export function TacticalSwitch({
           key={isChecked ? "on" : "off"}
           className={cn(
             "obs-anim-fade font-mono text-[10px] uppercase tracking-[0.14em] w-16 text-right",
-            isChecked ? "text-[var(--obs-accent)]" : "text-[#545E6C]"
+            isChecked ? "text-[var(--obs-accent)]" : "text-[var(--obs-text-dim)]"
           )}
         >
           {isChecked ? onLabel : offLabel}
@@ -81,20 +81,20 @@ export function TacticalSwitch({
             "group-focus-visible:ring-1 group-focus-visible:ring-[var(--obs-accent)]",
             isChecked
               ? "border-[rgb(var(--obs-accent-rgb)/0.75)] bg-[rgb(var(--obs-accent-rgb)/0.16)]"
-              : "border-white/16 bg-[#090B0E]"
+              : "border-[var(--obs-ink)]/16 bg-[var(--obs-bg)]"
           )}
         >
           {/* Center detent line */}
           <span
             aria-hidden="true"
-            className="absolute top-1.5 bottom-1.5 left-1/2 w-px -translate-x-1/2 bg-white/10"
+            className="absolute top-1.5 bottom-1.5 left-1/2 w-px -translate-x-1/2 bg-[var(--obs-ink)]/10"
           />
           <span
             className={cn(
               "relative z-10 h-4 w-5 border transition-[translate,background-color,border-color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none",
               isChecked
-                ? "translate-x-[22px] border-[#E6E9EE] bg-[#E6E9EE]"
-                : "translate-x-0 border-white/25 bg-[#1B2029]"
+                ? "translate-x-[22px] border-[var(--obs-text)] bg-[var(--obs-text)]"
+                : "translate-x-0 border-[var(--obs-ink)]/25 bg-[var(--obs-surface-hover)]"
             )}
           />
         </span>

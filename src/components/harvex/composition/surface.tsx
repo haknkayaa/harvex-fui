@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils";
  */
 export type SurfaceMode = "transparent" | "frameless" | "instrument" | "panel" | "overlay" | "dense";
 
-const INK = "#E6E9EE";
+const INK = "var(--obs-text)";
 /** Locale-independent uppercase (CSS `uppercase` under lang="tr" turns i → İ). */
 const up = (s: string) => s.toUpperCase();
-const ink = (a: number) => `rgb(230 233 238 / ${a})`;
+const ink = (a: number) => `rgb(var(--obs-ink-rgb) / ${a})`;
 
 /** Element size via ResizeObserver (0×0 during SSR). */
 function useSize<T extends HTMLElement>() {
@@ -239,7 +239,7 @@ function PanelFrame({ w, h, headerH }: { w: number; h: number; headerH: number }
   const strip = headerH ? `M${x0} ${headerH}H${tabX}L${tabX + 6} ${headerH - 6}H${x1 - 40}` : "";
   return (
     <svg className="pointer-events-none absolute inset-0" width={w} height={h} aria-hidden="true">
-      <path d={outline} fill="rgb(11 13 17 / 0.92)" stroke={ink(0.16)} strokeWidth={1} />
+      <path d={outline} fill="color-mix(in srgb, var(--obs-surface) 92%, transparent)" stroke={ink(0.16)} strokeWidth={1} />
       {strip && <path d={strip} fill="none" stroke={ink(0.12)} strokeWidth={1} />}
       <path d={`M${x1 - k + 3} ${y0 + 1.5}L${x1 - 1.5} ${y0 + k - 3}`} stroke={ink(0.45)} strokeWidth={1} />
       <path d={`M${x0 + 1.5} ${y1 - k + 3}L${x0 + k - 3} ${y1 - 1.5}`} stroke={ink(0.45)} strokeWidth={1} />
@@ -336,7 +336,7 @@ export function Surface({ mode = "frameless", title, code, meta, annotations, pa
       return (
         <div
           className={cn("relative overflow-hidden backdrop-blur-sm", className)}
-          style={{ background: "rgb(7 9 12 / 0.55)", boxShadow: `inset 0 1px 0 ${ink(0.12)}` }}
+          style={{ background: "color-mix(in srgb, var(--obs-surface) 55%, transparent)", boxShadow: `inset 0 1px 0 ${ink(0.12)}` }}
           data-surface={mode}
         >
           <div className="obs-grid-bg pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />

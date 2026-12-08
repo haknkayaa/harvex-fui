@@ -1,3 +1,6 @@
+import { SpatialView } from "@/components/harvex/spatial/spatial-view";
+import { buildShape } from "@/components/harvex/spatial/builders";
+import type { SpatialScene } from "@/components/harvex/spatial/engine";
 import * as React from "react";
 import { PointCloud } from "@/components/harvex/spatial/point-cloud";
 import { ContourSurface, SpatialGrid, TerrainMesh, VectorField, WireframeMesh } from "@/components/harvex/spatial/meshes";
@@ -62,7 +65,21 @@ const trefoil: [number, number, number][] = Array.from({ length: 2400 }, (_, i) 
 
 const SIZE = 460;
 
+const sampleScene: SpatialScene = { layers: [{ kind: "points", positions: buildShape("torus", 1800), tone: 4 }] };
+
 export const spatialEntries: AtlasEntry[] = [
+  {
+    slug: "spatial-view", name: "SpatialView", category: "spatial", registry: "graphics-spatial-spatial-view", size: SIZE,
+    summary: { tr: "Nokta, çizgi ve etiket katmanları için ortak etkileşimli 3B görünüm.", en: "Shared interactive 3D viewport for point, line and label layers." },
+    render: (_p, c) => <Box c={c}>{(v) => <SpatialView {...v} scene={sampleScene} />}</Box>,
+    code: () => `import { SpatialView } from "@/components/harvex/spatial/spatial-view";
+
+const scene = { layers: [{ kind: "points" as const, positions: new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]) }] };
+
+export function Example() {
+  return <SpatialView scene={scene} height={360} />;
+}`,
+  },
   /* ------------------------------ spatial ------------------------------ */
   {
     slug: "point-cloud", name: "PointCloud", category: "spatial", registry: "graphics-spatial-point-cloud", size: SIZE,

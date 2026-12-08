@@ -309,10 +309,10 @@ function CardDemo() {
     <div className="grid w-full max-w-xl gap-4 sm:grid-cols-2">
       <TacticalCard classification="SECTOR 04 // TELEMETRY" code="01/02" grid>
         <div className="space-y-2">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#E6E9EE]">
+          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--obs-text)]">
             ACOUSTIC ARRAY
           </div>
-          <p className="text-xs leading-relaxed text-[#8E98A6]">
+          <p className="text-xs leading-relaxed text-[var(--obs-text-muted)]">
             Continuous spatial mapping active with zero thermal signature leak.
           </p>
           <div className="pt-2">
@@ -329,10 +329,10 @@ function CardDemo() {
         chamfer
       >
         <div className="space-y-2">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#E6E9EE]">
+          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--obs-text)]">
             ARMOR INTEGRITY
           </div>
-          <p className="text-xs leading-relaxed text-[#8E98A6]">
+          <p className="text-xs leading-relaxed text-[var(--obs-text-muted)]">
             45° chamfered chassis variant for high-density instrument clusters.
           </p>
           <div className="pt-2">
@@ -380,7 +380,7 @@ function ButtonGroupDemo() {
           },
         ]}
       />
-      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#545E6C]">
+      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--obs-text-dim)]">
         ACTIVE CHANNEL // {mode.toUpperCase()}
       </span>
     </div>
@@ -410,13 +410,13 @@ function InputDemo() {
 
 function SwitchDemo() {
   return (
-    <div className="w-full max-w-md space-y-4 border border-white/10 bg-[#0B0D11] p-4">
+    <div className="w-full max-w-md space-y-4 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4">
       <TacticalSwitch
         defaultChecked
         label="STEALTH TRANSPONDER"
         description="Suppress all outbound telemetry beacons"
       />
-      <div className="h-px bg-white/8" />
+      <div className="h-px bg-[var(--obs-ink)]/8" />
       <TacticalSwitch
         defaultChecked={false}
         label="OPTICAL CLOAKING"
@@ -482,7 +482,7 @@ function DialogDemo() {
           </>
         }
       >
-        <div className="border border-white/10 bg-[#080A0D] p-3 font-mono text-[11px] text-[#8E98A6]">
+        <div className="border border-[var(--obs-ink)]/10 bg-[var(--obs-bg)] p-3 font-mono text-[11px] text-[var(--obs-text-muted)]">
           SECTOR COVERAGE: 14 NODES · LATENCY: 0.42 MS · ENCRYPTION: LOCKED
         </div>
       </TacticalDialog>

@@ -413,9 +413,9 @@ export function EmbeddedDiagnostics() {
       {/* Device strip */}
       <div className="mb-5 grid items-end gap-x-10 gap-y-3 font-mono md:grid-cols-[1fr_auto]">
         <div>
-          <div className="text-[10px] tracking-[0.22em] text-[#545E6C]">TARGET · HX-ECU-7 · SN 07-2291-C · SWD @ 4 MHz</div>
+          <div className="text-[10px] tracking-[0.22em] text-[var(--obs-text-dim)]">TARGET · HX-ECU-7 · SN 07-2291-C · SWD @ 4 MHz</div>
           <div className="mt-1 flex items-baseline gap-4">
-            <span className="text-[22px] font-light text-[#E6E9EE]">Embedded diagnostics</span>
+            <span className="text-[22px] font-light text-[var(--obs-text)]">Embedded diagnostics</span>
             <span className="border border-[color:var(--obs-warn,#D9A441)]/60 px-1.5 py-px text-[10px] tracking-[0.16em] text-[color:var(--obs-warn,#D9A441)]">1 DEGRADED</span>
           </div>
         </div>
@@ -428,8 +428,8 @@ export function EmbeddedDiagnostics() {
             ["LINK", "J-LINK OK"],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[#545E6C]">{k}</dt>
-              <dd className="obs-tabular text-[#C9CFD8]">{v}</dd>
+              <dt className="text-[var(--obs-text-dim)]">{k}</dt>
+              <dd className="obs-tabular text-[var(--obs-text)]">{v}</dd>
             </div>
           ))}
         </dl>
@@ -481,11 +481,11 @@ export function EmbeddedDiagnostics() {
           <Surface mode="dense" code="E" title="Fault log" meta="DTC · LAST 4">
             <ul className="font-mono text-[10.5px]">
               {FAULTS.map((f, i) => (
-                <li key={i} className="grid grid-cols-[34px_1fr] gap-x-2 border-t border-white/[0.07] py-1.5 first:border-t-0">
-                  <span className={f.sev === "alert" ? "text-[color:var(--obs-alert,#E5484D)]" : f.sev === "warn" ? "text-[color:var(--obs-warn,#D9A441)]" : "text-[#8E98A6]"}>{f.code}</span>
-                  <span className="text-[#C9CFD8]">{f.msg}</span>
+                <li key={i} className="grid grid-cols-[34px_1fr] gap-x-2 border-t border-[var(--obs-ink)]/[0.07] py-1.5 first:border-t-0">
+                  <span className={f.sev === "alert" ? "text-[color:var(--obs-alert,#E5484D)]" : f.sev === "warn" ? "text-[color:var(--obs-warn,#D9A441)]" : "text-[var(--obs-text-muted)]"}>{f.code}</span>
+                  <span className="text-[var(--obs-text)]">{f.msg}</span>
                   <span />
-                  <span className="obs-tabular text-[9.5px] text-[#545E6C]">{f.t}</span>
+                  <span className="obs-tabular text-[9.5px] text-[var(--obs-text-dim)]">{f.t}</span>
                 </li>
               ))}
             </ul>

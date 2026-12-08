@@ -21,10 +21,10 @@ export interface SystemLogProps {
 }
 
 const levelStyle: Record<LogLevel, string> = {
-  INFO: "text-[#8E98A6]",
+  INFO: "text-[var(--obs-text-muted)]",
   SYNC: "text-[var(--obs-accent)]",
-  WARN: "text-[#D5B57E]",
-  ALERT: "text-[#DF9494]",
+  WARN: "text-[var(--obs-amber)]",
+  ALERT: "text-[var(--obs-crimson)]",
 };
 
 export function SystemLog({
@@ -42,13 +42,13 @@ export function SystemLog({
     <div
       className={cn(
         // The panel opens once; streamed rows never animate in.
-        "obs-anim-frame w-full border border-white/12 bg-[#080A0D] font-mono",
+        "obs-anim-frame w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-bg)] font-mono",
         className
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0D1016] px-4 py-2">
-        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[#8E98A6]">
-          <span className="h-1.5 w-1.5 bg-[#6D8C7D] animate-obs-pulse" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-4 py-2">
+        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-muted)]">
+          <span className="h-1.5 w-1.5 bg-[var(--obs-nominal)] animate-obs-pulse" />
           {title}
         </span>
 
@@ -62,8 +62,8 @@ export function SystemLog({
                 className={cn(
                   "obs-press px-2 py-0.5 text-[9px] uppercase tracking-[0.14em] border cursor-pointer",
                   filter === lvl
-                    ? "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[#151A22] text-[#E6E9EE]"
-                    : "border-transparent text-[#545E6C] hover:text-[#8E98A6]"
+                    ? "border-[rgb(var(--obs-accent-rgb)/0.65)] bg-[var(--obs-surface-hover)] text-[var(--obs-text)]"
+                    : "border-transparent text-[var(--obs-text-dim)] hover:text-[var(--obs-text-muted)]"
                 )}
               >
                 {lvl}
@@ -73,13 +73,13 @@ export function SystemLog({
         )}
       </div>
 
-      <div className="max-h-64 overflow-y-auto divide-y divide-white/[0.05] text-[11px]">
+      <div className="max-h-64 overflow-y-auto divide-y divide-[var(--obs-ink)]/[0.05] text-[11px]">
         {visible.map((entry) => (
           <div
             key={entry.id}
-            className="grid grid-cols-[78px_68px_52px_1fr] items-baseline gap-3 px-4 py-2 hover:bg-white/[0.02]"
+            className="grid grid-cols-[78px_68px_52px_1fr] items-baseline gap-3 px-4 py-2 hover:bg-[var(--obs-ink)]/[0.02]"
           >
-            <span className="obs-tabular text-[10px] text-[#545E6C]">
+            <span className="obs-tabular text-[10px] text-[var(--obs-text-dim)]">
               {entry.timestamp}
             </span>
             <span className="truncate text-[10px] uppercase tracking-[0.1em] text-[var(--obs-accent)]">
@@ -88,11 +88,11 @@ export function SystemLog({
             <span className={cn("text-[10px] tracking-[0.12em]", levelStyle[entry.level])}>
               {entry.level}
             </span>
-            <span className="text-[#CFD5DE]">{entry.message}</span>
+            <span className="text-[var(--obs-text)]">{entry.message}</span>
           </div>
         ))}
         {visible.length === 0 && (
-          <div className="px-4 py-6 text-center text-[10px] uppercase tracking-[0.16em] text-[#545E6C]">
+          <div className="px-4 py-6 text-center text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-dim)]">
             NO TELEMETRY EVENTS MATCH FILTER
           </div>
         )}

@@ -29,13 +29,13 @@ export function TelemetryMeter({
   return (
     <div
       className={cn(
-        "obs-anim-frame w-full border border-white/12 bg-[#0B0D11] p-4 space-y-4",
+        "obs-anim-frame w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4 space-y-4",
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="text-[#8E98A6]">{title}</span>
-        <span className="obs-tabular text-[#545E6C]">{code}</span>
+      <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-[var(--obs-text-muted)]">{title}</span>
+        <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>
       </div>
 
       <div className="space-y-3.5">
@@ -46,7 +46,7 @@ export function TelemetryMeter({
           return (
             <div key={ch.id} className="space-y-1.5">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
-                <span className="text-[#CFD5DE]">{ch.label}</span>
+                <span className="text-[var(--obs-text)]">{ch.label}</span>
                 <span className="obs-tabular text-[var(--obs-accent)]">
                   <CountUp value={clamped} format={(v) => String(Math.round(v)).padStart(2, "0")} />
                   {ch.unit ?? "%"}
@@ -72,10 +72,10 @@ export function TelemetryMeter({
                       style={{ animationDelay: `${idx * 18}ms` }}
                       className={cn(
                         "obs-anim-fade h-3 transition-colors duration-200",
-                        !isFilled && "bg-white/[0.05]",
+                        !isFilled && "bg-[var(--obs-ink)]/[0.05]",
                         isFilled && !isWarn && !isHigh && "bg-[var(--obs-accent)]",
-                        isFilled && isWarn && "bg-[#B89254]",
-                        isFilled && isHigh && "bg-[#A84A4A]"
+                        isFilled && isWarn && "bg-[var(--obs-amber)]",
+                        isFilled && isHigh && "bg-[var(--obs-crimson)]"
                       )}
                     />
                   );

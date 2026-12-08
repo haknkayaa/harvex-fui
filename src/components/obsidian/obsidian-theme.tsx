@@ -51,6 +51,8 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 ];
 
 const STORAGE_KEY = "obsidian-fui-accent-v1";
+export type ColorTheme = "system" | "light" | "dark";
+const THEME_KEY = "harvex-color-theme-v1";
 const MOTION_KEY = "obsidian-fui-motion-v1";
 
 export function hexToRgbString(hex: string): string {
@@ -74,6 +76,10 @@ export function hexToRgbString(hex: string): string {
 export function applyAccentToDocument(hex: string) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+  if (root.dataset.theme === "light") {
+    const channels = hexToRgbString(hex).split(" ").map(Number);
+    hex = "#" + channels.map((v, i) => Math.round(v * 0.65 + [24, 36, 52][i] * 0.35).toString(16).padStart(2, "0")).join("");
+  }
   const rgb = hexToRgbString(hex);
   root.style.setProperty("--obs-accent", hex);
   root.style.setProperty("--obs-accent-rgb", rgb);
@@ -83,6 +89,8 @@ export function applyAccentToDocument(hex: string) {
 }
 
 interface ObsidianThemeContextValue {
+  colorTheme: ColorTheme;
+  setColorTheme: (theme: ColorTheme) => void;
   preset: AccentPresetId;
   accentHex: string;
   motionEnabled: boolean;
@@ -99,8 +107,37 @@ export function ObsidianThemeProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [preset, setPresetState] = React.useState<AccentPresetId>("steel");
+  const [themeReady, setThemeReady] = React.useState(false);
   const [accentHex, setAccentHex] = React.useState<string>("#8A9DB0");
+  const [colorTheme, setColorThemeState] = React.useState<ColorTheme>("system");
+  React.useEffect(() => {
+    let preference: ColorTheme = "system";
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") preference = saved;
+    } catch { /* Storage can be unavailable. */ }
+    setColorThemeState(preference);
+    setThemeReady(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!themeReady) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      document.documentElement.dataset.theme = colorTheme === "system" ? (media.matches ? "dark" : "light") : colorTheme;
+      applyAccentToDocument(accentHex);
+    };
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [colorTheme, themeReady, accentHex]);
+
+  const setColorTheme = React.useCallback((theme: ColorTheme) => {
+    setColorThemeState(theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch { /* Keep in-memory preference. */ }
+  }, []);
+
+  const [preset, setPresetState] = React.useState<AccentPresetId>("steel");
   const [motionEnabled, setMotionState] = React.useState<boolean>(true);
 
   React.useEffect(() => {
@@ -177,6 +214,8 @@ export function ObsidianThemeProvider({
 
   const value = React.useMemo(
     () => ({
+      colorTheme,
+      setColorTheme,
       preset,
       accentHex,
       motionEnabled,
@@ -184,7 +223,7 @@ export function ObsidianThemeProvider({
       setCustomHex,
       setMotionEnabled,
     }),
-    [preset, accentHex, motionEnabled, setPreset, setCustomHex, setMotionEnabled]
+    [colorTheme, setColorTheme, preset, accentHex, motionEnabled, setPreset, setCustomHex, setMotionEnabled]
   );
 
   return (
@@ -198,6 +237,8 @@ export function useObsidianTheme() {
   const ctx = React.useContext(ObsidianThemeContext);
   if (!ctx) {
     return {
+      colorTheme: "system" as ColorTheme,
+      setColorTheme: (_theme: ColorTheme) => {},
       preset: "steel" as AccentPresetId,
       accentHex: "#8A9DB0",
       motionEnabled: true,

@@ -39,7 +39,7 @@ export function TacticalButtonGroup({
     <div
       role="group"
       className={cn(
-        "inline-flex items-stretch border border-white/14 bg-[#0B0D11] divide-x divide-white/12",
+        "inline-flex items-stretch border border-[var(--obs-ink)]/14 bg-[var(--obs-surface)] divide-x divide-[var(--obs-ink)]/12",
         className
       )}
     >
@@ -55,8 +55,8 @@ export function TacticalButtonGroup({
               "obs-press relative inline-flex h-9 items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
               "focus-visible:outline-none focus-visible:z-10 focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
               isActive
-                ? "bg-[#161B23] text-[#E6E9EE]"
-                : "text-[#8E98A6] hover:bg-white/[0.03] hover:text-[#E6E9EE]"
+                ? "bg-[var(--obs-surface-elevated)] text-[var(--obs-text)]"
+                : "text-[var(--obs-text-muted)] hover:bg-[var(--obs-ink)]/[0.03] hover:text-[var(--obs-text)]"
             )}
           >
             {isActive && (
@@ -70,7 +70,7 @@ export function TacticalButtonGroup({
             )}
             <span>{item.label}</span>
             {item.code && (
-              <span className="obs-tabular text-[9px] text-[#545E6C]">
+              <span className="obs-tabular text-[9px] text-[var(--obs-text-dim)]">
                 {item.code}
               </span>
             )}

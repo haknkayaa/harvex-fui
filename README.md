@@ -51,3 +51,9 @@ npm run geo:data             # regenerate geo datasets
 - Land, coastlines and borders: [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain), via the `world-atlas` TopoJSON package (ISC).
 - Elevation grid (1°): derived from [Mapzen Terrarium terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS Open Data (sources include ETOPO1 and SRTM; see the tiles' attribution notes).
 - All other sample data is synthetic and deterministic.
+
+## Colour themes
+
+Use the header's System / Light / Dark selector. The selection persists across navigation and reloads; System follows the device preference. Interface controls, SVG graphics and canvas visualizations share the same semantic palette.
+
+When using the kit in another app, set `data-theme="light"` or `data-theme="dark"` on the root element and include the theme tokens from `src/app/globals.css`. `useObsidianTheme()` exposes `colorTheme` and `setColorTheme("system" | "light" | "dark")` inside `ObsidianThemeProvider`.

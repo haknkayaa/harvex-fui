@@ -72,7 +72,7 @@ export function ComponentCardPreview({ slug }: { slug: string }) {
                 code: "01",
                 label: "SONAR",
                 content: (
-                  <span className="font-mono text-[11px] text-[#8E98A6]">
+                  <span className="font-mono text-[11px] text-[var(--obs-text-muted)]">
                     Acoustic mesh active · 0.4ms drift
                   </span>
                 ),
@@ -82,7 +82,7 @@ export function ComponentCardPreview({ slug }: { slug: string }) {
                 code: "02",
                 label: "OPTIC",
                 content: (
-                  <span className="font-mono text-[11px] text-[#8E98A6]">
+                  <span className="font-mono text-[11px] text-[var(--obs-text-muted)]">
                     Thermal overlay nominal · 120Hz
                   </span>
                 ),
@@ -133,10 +133,10 @@ export function ComponentCardPreview({ slug }: { slug: string }) {
         >
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E6E9EE]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--obs-text)]">
                 PERIMETER ARRAY
               </div>
-              <div className="mt-1 text-[11px] text-[#8E98A6]">
+              <div className="mt-1 text-[11px] text-[var(--obs-text-muted)]">
                 14 nodes reporting nominal.
               </div>
             </div>
@@ -172,14 +172,14 @@ export function ComponentCardPreview({ slug }: { slug: string }) {
 
     case "switch":
       return (
-        <div className="w-full max-w-[290px] border border-white/10 bg-[#0B0D11] p-3.5 space-y-3">
+        <div className="w-full max-w-[290px] border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-3.5 space-y-3">
           <TacticalSwitch
             defaultChecked
             label="STEALTH MODE"
             onLabel="ENGAGED"
             offLabel="STANDBY"
           />
-          <div className="h-px bg-white/8" />
+          <div className="h-px bg-[var(--obs-ink)]/8" />
           <TacticalSwitch
             defaultChecked={false}
             label="BEACON SYNC"
@@ -217,24 +217,24 @@ export function ComponentCardPreview({ slug }: { slug: string }) {
 
     case "dialog":
       return (
-        <div className="relative w-full max-w-[290px] border border-white/18 bg-[#0B0D11] shadow-xl">
+        <div className="relative w-full max-w-[290px] border border-[var(--obs-ink)]/18 bg-[var(--obs-surface)] shadow-xl">
           <CornerBrackets size="xs" color="accent" />
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#0E1117] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.15em]">
+          <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.15em]">
             <span className="flex items-center gap-1.5 text-[var(--obs-accent)]">
               <span className="h-1.5 w-1.5 bg-[var(--obs-accent)]" />
               DIRECTIVE // LVL 05
             </span>
-            <span className="text-[#545E6C]">BLK-09</span>
+            <span className="text-[var(--obs-text-dim)]">BLK-09</span>
           </div>
           <div className="p-3 space-y-1.5">
-            <div className="font-sans text-xs font-medium text-[#E6E9EE]">
+            <div className="font-sans text-xs font-medium text-[var(--obs-text)]">
               Initiate Silent Blackout
             </div>
-            <p className="text-[11px] leading-snug text-[#8E98A6]">
+            <p className="text-[11px] leading-snug text-[var(--obs-text-muted)]">
               External telemetry uplinks enter passive standby.
             </p>
           </div>
-          <div className="flex justify-end gap-1.5 border-t border-white/10 bg-[#090B0E] px-3 py-2">
+          <div className="flex justify-end gap-1.5 border-t border-[var(--obs-ink)]/10 bg-[var(--obs-bg)] px-3 py-2">
             <TacticalButton size="sm" variant="ghost" className="h-6 px-2 text-[9px]">
               CANCEL
             </TacticalButton>

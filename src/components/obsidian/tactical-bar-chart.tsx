@@ -147,15 +147,15 @@ export function TacticalBarChart({
             const p = valuePos(t);
             return horizontal ? (
               <g key={t}>
-                <line x1={p} x2={p} y1={PAD.top} y2={PAD.top + plotH} stroke={t === 0 ? "rgba(218,226,236,0.22)" : "rgba(218,226,236,0.06)"} />
-                <text x={p} y={totalH - 6} textAnchor="middle" className="fill-[#545E6C] font-mono text-[9px] obs-tabular">
+                <line x1={p} x2={p} y1={PAD.top} y2={PAD.top + plotH} stroke={t === 0 ? "rgb(var(--obs-ink-rgb) / 0.22)" : "rgb(var(--obs-ink-rgb) / 0.06)"} />
+                <text x={p} y={totalH - 6} textAnchor="middle" className="fill-[var(--obs-text-dim)] font-mono text-[9px] obs-tabular">
                   {formatValue(t, unit)}
                 </text>
               </g>
             ) : (
               <g key={t}>
-                <line x1={PAD.left} x2={PAD.left + innerW} y1={p} y2={p} stroke={t === 0 ? "rgba(218,226,236,0.22)" : "rgba(218,226,236,0.06)"} />
-                <text x={PAD.left - 8} y={p} dy="0.32em" textAnchor="end" className="fill-[#545E6C] font-mono text-[9px] obs-tabular">
+                <line x1={PAD.left} x2={PAD.left + innerW} y1={p} y2={p} stroke={t === 0 ? "rgb(var(--obs-ink-rgb) / 0.22)" : "rgb(var(--obs-ink-rgb) / 0.06)"} />
+                <text x={PAD.left - 8} y={p} dy="0.32em" textAnchor="end" className="fill-[var(--obs-text-dim)] font-mono text-[9px] obs-tabular">
                   {formatValue(t, unit)}
                 </text>
               </g>
@@ -169,7 +169,7 @@ export function TacticalBarChart({
               y={horizontal ? PAD.top + hover * band : PAD.top}
               width={horizontal ? innerW : band}
               height={horizontal ? band : plotH}
-              fill="rgba(218,226,236,0.035)"
+              fill="rgb(var(--obs-ink-rgb) / 0.035)"
             />
           )}
 
@@ -193,11 +193,11 @@ export function TacticalBarChart({
           {labels.map((l, i) => {
             const center = (horizontal ? PAD.top : PAD.left) + i * band + band / 2;
             return horizontal ? (
-              <text key={l + i} x={PAD.left - 10} y={center} dy="0.32em" textAnchor="end" className="fill-[#8E98A6] font-mono text-[9px] uppercase tracking-[0.1em]">
+              <text key={l + i} x={PAD.left - 10} y={center} dy="0.32em" textAnchor="end" className="fill-[var(--obs-text-muted)] font-mono text-[9px] uppercase tracking-[0.1em]">
                 {l}
               </text>
             ) : (
-              <text key={l + i} x={center} y={totalH - 8} textAnchor="middle" className="fill-[#545E6C] font-mono text-[9px] uppercase tracking-[0.1em]">
+              <text key={l + i} x={center} y={totalH - 8} textAnchor="middle" className="fill-[var(--obs-text-dim)] font-mono text-[9px] uppercase tracking-[0.1em]">
                 {band < 34 && i % 2 === 1 ? "" : l}
               </text>
             );

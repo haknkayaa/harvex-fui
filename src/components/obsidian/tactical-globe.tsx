@@ -57,12 +57,12 @@ export function TacticalGlobe({
   return (
     <div
       className={cn(
-        "obs-anim-frame relative w-full border border-white/12 bg-[#0B0D11] p-4",
+        "obs-anim-frame relative w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4",
         className
       )}
     >
-      <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
-        <span className="text-[#8E98A6]">{title}</span>
+      <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <span className="text-[var(--obs-text-muted)]">{title}</span>
         <span className="obs-tabular text-[var(--obs-accent)]">
           {active?.coords ?? "00.00°N 00.00°E"}
         </span>
@@ -82,7 +82,7 @@ export function TacticalGlobe({
                 cy="130"
                 r="116"
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.12)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.12)"
                 strokeWidth="1"
                 strokeDasharray="4 6"
               />
@@ -92,8 +92,8 @@ export function TacticalGlobe({
               cx="130"
               cy="130"
               r="96"
-              fill="#07090C"
-              stroke="rgba(218, 226, 236, 0.28)"
+              fill="var(--obs-bg)"
+              stroke="rgb(var(--obs-ink-rgb) / 0.28)"
               strokeWidth="1"
             />
 
@@ -106,7 +106,7 @@ export function TacticalGlobe({
                 rx={rx}
                 ry="96"
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.12)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.12)"
                 strokeWidth="0.8"
               />
             ))}
@@ -115,7 +115,7 @@ export function TacticalGlobe({
               y1="34"
               x2="130"
               y2="226"
-              stroke="rgba(218, 226, 236, 0.16)"
+              stroke="rgb(var(--obs-ink-rgb) / 0.16)"
               strokeWidth="0.8"
             />
 
@@ -136,7 +136,7 @@ export function TacticalGlobe({
                 stroke={
                   lat.cy === 130
                     ? "var(--obs-accent)"
-                    : "rgba(218, 226, 236, 0.11)"
+                    : "rgb(var(--obs-ink-rgb) / 0.11)"
                 }
                 strokeOpacity={lat.cy === 130 ? "0.42" : "1"}
                 strokeWidth="0.8"
@@ -176,9 +176,9 @@ export function TacticalGlobe({
               const isSelected = marker.id === active?.id;
               const color =
                 marker.status === "amber"
-                  ? "#B89254"
+                  ? "var(--obs-amber)"
                   : marker.status === "nominal"
-                    ? "#6D8C7D"
+                    ? "var(--obs-nominal)"
                     : "var(--obs-accent)";
 
               return (
@@ -231,10 +231,10 @@ export function TacticalGlobe({
 
         {/* Node Coordinate List */}
         <div className="space-y-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#545E6C]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-dim)]">
             ACTIVE NODES ({markers.length})
           </div>
-          <div className="divide-y divide-white/8 border border-white/10 bg-[#080A0D]">
+          <div className="divide-y divide-[var(--obs-ink)]/8 border border-[var(--obs-ink)]/10 bg-[var(--obs-bg)]">
             {markers.map((marker) => {
               const isSelected = marker.id === active?.id;
               return (
@@ -245,8 +245,8 @@ export function TacticalGlobe({
                   className={cn(
                     "flex w-full items-center justify-between px-3 py-2.5 text-left font-mono transition-colors cursor-pointer",
                     isSelected
-                      ? "bg-[#141922] text-[#E6E9EE]"
-                      : "text-[#8E98A6] hover:bg-white/[0.025] hover:text-[#E6E9EE]"
+                      ? "bg-[var(--obs-surface-hover)] text-[var(--obs-text)]"
+                      : "text-[var(--obs-text-muted)] hover:bg-[var(--obs-ink)]/[0.025] hover:text-[var(--obs-text)]"
                   )}
                 >
                   <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.13em]">
@@ -254,15 +254,15 @@ export function TacticalGlobe({
                       className={cn(
                         "h-1.5 w-1.5",
                         marker.status === "amber"
-                          ? "bg-[#B89254]"
+                          ? "bg-[var(--obs-amber)]"
                           : marker.status === "nominal"
-                            ? "bg-[#6D8C7D]"
+                            ? "bg-[var(--obs-nominal)]"
                             : "bg-[var(--obs-accent)]"
                       )}
                     />
                     {marker.label}
                   </span>
-                  <span className="obs-tabular text-[10px] text-[#545E6C]">
+                  <span className="obs-tabular text-[10px] text-[var(--obs-text-dim)]">
                     {marker.coords}
                   </span>
                 </button>

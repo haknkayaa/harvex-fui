@@ -19,6 +19,17 @@ export interface TocItem {
   label: string;
 }
 
+const TocContext = React.createContext<React.Dispatch<React.SetStateAction<TocItem[]>> | null>(null);
+
+export function DocToc({ items }: { items: TocItem[] }) {
+  const setToc = React.useContext(TocContext);
+  const serialized = JSON.stringify(items);
+  React.useEffect(() => {
+    setToc?.(JSON.parse(serialized));
+  }, [setToc, serialized]);
+  return null;
+}
+
 export interface GraphicNavItem {
   slug: string;
   name: string;
@@ -138,7 +149,8 @@ export function PageFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function DocsShellClient({ locale, toc = [], graphics, graphicCategories, children }: DocsShellProps) {
+export function DocsShellClient({ locale, toc: initialToc = [], graphics, graphicCategories, children }: DocsShellProps) {
+  const [toc, setToc] = React.useState(initialToc);
   const pathname = usePathname();
   const router = useRouter();
   const dict = getDict(locale);
@@ -263,6 +275,7 @@ export function DocsShellClient({ locale, toc = [], graphics, graphicCategories,
   );
 
   return (
+    <TocContext.Provider value={setToc}>
     <div id="top" className="min-h-screen bg-site-bg text-site-fg">
       <SiteHeader
         locale={locale}
@@ -382,5 +395,6 @@ export function DocsShellClient({ locale, toc = [], graphics, graphicCategories,
         </div>
       )}
     </div>
+    </TocContext.Provider>
   );
 }

@@ -58,15 +58,15 @@ export function VectorSchematic({
     <div
       ref={rootRef}
       className={cn(
-        "obs-anim-frame relative w-full border border-white/12 bg-[#0B0D11]",
+        "obs-anim-frame relative w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)]",
         className
       )}
     >
       <CornerBrackets size="sm" color="accent" />
 
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0E1117] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.15em]">
-        <span className="flex items-center gap-2 text-[#8E98A6]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.15em]">
+        <span className="flex items-center gap-2 text-[var(--obs-text-muted)]">
           <span
             className={cn(
               "h-1.5 w-1.5 bg-[var(--obs-accent)]",
@@ -91,8 +91,8 @@ export function VectorSchematic({
               className={cn(
                 "border px-2 py-0.5 text-[9px] tracking-[0.14em] transition-colors cursor-pointer",
                 mode === item.id
-                  ? "border-[var(--obs-accent)] bg-[rgb(var(--obs-accent-rgb)/0.14)] text-[#E6E9EE]"
-                  : "border-transparent text-[#545E6C] hover:text-[#8E98A6]"
+                  ? "border-[var(--obs-accent)] bg-[rgb(var(--obs-accent-rgb)/0.14)] text-[var(--obs-text)]"
+                  : "border-transparent text-[var(--obs-text-dim)] hover:text-[var(--obs-text-muted)]"
               )}
             >
               {item.label}
@@ -103,7 +103,7 @@ export function VectorSchematic({
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause animation" : "Resume animation"}
-            className="ml-1 flex h-5 w-5 items-center justify-center border border-white/14 text-[#8E98A6] hover:border-[var(--obs-accent)] hover:text-[#E6E9EE] transition-colors cursor-pointer"
+            className="ml-1 flex h-5 w-5 items-center justify-center border border-[var(--obs-ink)]/14 text-[var(--obs-text-muted)] hover:border-[var(--obs-accent)] hover:text-[var(--obs-text)] transition-colors cursor-pointer"
           >
             {playing ? (
               <Pause className="h-2.5 w-2.5" />
@@ -115,7 +115,7 @@ export function VectorSchematic({
       </div>
 
       {/* Vector Canvas */}
-      <div className="relative h-[228px] w-full overflow-hidden bg-[#07090C] obs-grid-bg">
+      <div className="relative h-[228px] w-full overflow-hidden bg-[var(--obs-bg)] obs-grid-bg">
         <svg viewBox="0 0 420 220" className="h-full w-full">
           {/* Outer registration ruler frame */}
           <rect
@@ -124,7 +124,7 @@ export function VectorSchematic({
             width="392"
             height="192"
             fill="none"
-            stroke="rgba(218, 226, 236, 0.08)"
+            stroke="rgb(var(--obs-ink-rgb) / 0.08)"
             strokeWidth="1"
           />
 
@@ -142,7 +142,7 @@ export function VectorSchematic({
               <path
                 d="M 378 166 L 308 166 L 274 136"
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.35)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.35)"
                 strokeWidth="1"
                 className={playing ? "animate-obs-draw" : undefined}
               />
@@ -153,7 +153,7 @@ export function VectorSchematic({
                   <polygon
                     points="0,-78 55,-55 78,0 55,55 0,78 -55,55 -78,0 -55,-55"
                     fill="none"
-                    stroke="rgba(218, 226, 236, 0.24)"
+                    stroke="rgb(var(--obs-ink-rgb) / 0.24)"
                     strokeWidth="1"
                   />
                   <circle
@@ -182,7 +182,7 @@ export function VectorSchematic({
                     y1="-46"
                     x2="0"
                     y2="46"
-                    stroke="rgba(218, 226, 236, 0.2)"
+                    stroke="rgb(var(--obs-ink-rgb) / 0.2)"
                     strokeWidth="0.8"
                   />
                   <line
@@ -190,7 +190,7 @@ export function VectorSchematic({
                     y1="-23"
                     x2="40"
                     y2="23"
-                    stroke="rgba(218, 226, 236, 0.2)"
+                    stroke="rgb(var(--obs-ink-rgb) / 0.2)"
                     strokeWidth="0.8"
                   />
                   <line
@@ -198,7 +198,7 @@ export function VectorSchematic({
                     y1="-23"
                     x2="-40"
                     y2="23"
-                    stroke="rgba(218, 226, 236, 0.2)"
+                    stroke="rgb(var(--obs-ink-rgb) / 0.2)"
                     strokeWidth="0.8"
                   />
                 </g>
@@ -219,7 +219,7 @@ export function VectorSchematic({
                   y="-3"
                   width="6"
                   height="6"
-                  fill="#E6E9EE"
+                  fill="var(--obs-text)"
                 />
               </g>
 
@@ -237,7 +237,7 @@ export function VectorSchematic({
               <text
                 x="306"
                 y="180"
-                fill="#8E98A6"
+                fill="var(--obs-text-muted)"
                 fontSize="8.5"
                 fontFamily="monospace"
                 letterSpacing="1.6"
@@ -255,7 +255,7 @@ export function VectorSchematic({
                 y1="110"
                 x2="396"
                 y2="110"
-                stroke="rgba(218, 226, 236, 0.14)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.14)"
                 strokeDasharray="3 5"
               />
               <line
@@ -263,21 +263,21 @@ export function VectorSchematic({
                 y1="66"
                 x2="396"
                 y2="66"
-                stroke="rgba(218, 226, 236, 0.07)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.07)"
               />
               <line
                 x1="24"
                 y1="154"
                 x2="396"
                 y2="154"
-                stroke="rgba(218, 226, 236, 0.07)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.07)"
               />
 
               {/* Secondary harmonic ghost line */}
               <path
                 d={wavePath}
                 fill="none"
-                stroke="rgba(218, 226, 236, 0.18)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.18)"
                 strokeWidth="1"
                 transform="translate(0, 6)"
               />
@@ -292,11 +292,11 @@ export function VectorSchematic({
 
               {/* Endcap telemetry nodes */}
               <rect x="21" y="107" width="6" height="6" fill="var(--obs-accent)" />
-              <rect x="393" y="107" width="6" height="6" fill="#E6E9EE" />
+              <rect x="393" y="107" width="6" height="6" fill="var(--obs-text)" />
               <text
                 x="28"
                 y="36"
-                fill="#8E98A6"
+                fill="var(--obs-text-muted)"
                 fontSize="8.5"
                 fontFamily="monospace"
                 letterSpacing="1.5"
@@ -317,7 +317,7 @@ export function VectorSchematic({
                   width={size}
                   height={size}
                   fill="none"
-                  stroke={idx === 1 ? "var(--obs-accent)" : "rgba(218, 226, 236, 0.16)"}
+                  stroke={idx === 1 ? "var(--obs-accent)" : "rgb(var(--obs-ink-rgb) / 0.16)"}
                   strokeOpacity={idx === 1 ? 0.65 : 1}
                   strokeWidth="1"
                   strokeDasharray={idx === 2 ? "6 6" : undefined}
@@ -333,7 +333,7 @@ export function VectorSchematic({
                 y1="110"
                 x2="362"
                 y2="110"
-                stroke="rgba(218, 226, 236, 0.16)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.16)"
                 strokeWidth="0.9"
               />
               <line
@@ -341,7 +341,7 @@ export function VectorSchematic({
                 y1="22"
                 x2="210"
                 y2="198"
-                stroke="rgba(218, 226, 236, 0.16)"
+                stroke="rgb(var(--obs-ink-rgb) / 0.16)"
                 strokeWidth="0.9"
               />
 
@@ -386,9 +386,9 @@ export function VectorSchematic({
         </svg>
 
         {/* Bottom coordinate status strip */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.15em] text-[#545E6C]">
+        <div className="pointer-events-none absolute inset-x-3 bottom-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.15em] text-[var(--obs-text-dim)]">
           <span>{code}</span>
-          <span className="obs-tabular text-[#8E98A6]">
+          <span className="obs-tabular text-[var(--obs-text-muted)]">
             MODE: {mode.toUpperCase()} · {playing ? "LIVE" : "HOLD"}
           </span>
         </div>

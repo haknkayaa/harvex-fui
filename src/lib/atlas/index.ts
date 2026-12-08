@@ -1,4 +1,5 @@
-import { geoEntries } from "./entries/geo";
+import { compositionEntries } from "./entries/composition";
+import { geoEntries, geoLayerEntries } from "./entries/geo";
 import { radialEntries } from "./entries/radial";
 import { frameEntries, symbolEntries } from "./entries/frames";
 import { instrumentEntries } from "./entries/instruments";
@@ -15,6 +16,8 @@ export const atlasEntries: AtlasEntry[] = [
   ...scientificEntries,
   ...spatialEntries,
   ...geoEntries,
+  ...geoLayerEntries,
+  ...compositionEntries,
   ...instrumentEntries,
 ];
 

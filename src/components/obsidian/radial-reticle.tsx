@@ -69,14 +69,14 @@ export function RadialReticle({
 
         {/* Center Readout */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#545E6C]">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--obs-text-dim)]">
             {heading}
           </span>
-          <span className="obs-tabular mt-0.5 font-mono text-2xl font-medium tracking-tight text-[#E6E9EE]">
+          <span className="obs-tabular mt-0.5 font-mono text-2xl font-medium tracking-tight text-[var(--obs-text)]">
             {Math.round(shown)}
             <span className="ml-0.5 text-xs text-[var(--obs-accent)]">{unit}</span>
           </span>
-          <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#8E98A6]">
+          <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--obs-text-muted)]">
             {label}
           </span>
         </div>

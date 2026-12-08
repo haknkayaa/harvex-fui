@@ -41,7 +41,7 @@ export function TacticalAccordion({
   return (
     <div
       className={cn(
-        "w-full border border-white/12 bg-[#0B0D11] divide-y divide-white/10",
+        "w-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] divide-y divide-[var(--obs-ink)]/10",
         className
       )}
     >
@@ -59,8 +59,8 @@ export function TacticalAccordion({
                 "flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[var(--obs-accent)]",
                 isOpen
-                  ? "bg-[#10141B] text-[#E6E9EE]"
-                  : "text-[#B6C0CC] hover:bg-white/[0.025] hover:text-[#E6E9EE]"
+                  ? "bg-[var(--obs-surface-elevated)] text-[var(--obs-text)]"
+                  : "text-[var(--obs-text-muted)] hover:bg-[var(--obs-ink)]/[0.025] hover:text-[var(--obs-text)]"
               )}
             >
               <span className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export function TacticalAccordion({
                   {item.title}
                 </span>
               </span>
-              <span className="flex h-5 w-5 items-center justify-center border border-white/12 text-[#8E98A6]">
+              <span className="flex h-5 w-5 items-center justify-center border border-[var(--obs-ink)]/12 text-[var(--obs-text-muted)]">
                 {isOpen ? (
                   <Minus key="m" className="obs-anim-fade h-3 w-3 text-[var(--obs-accent)]" />
                 ) : (
@@ -83,7 +83,7 @@ export function TacticalAccordion({
             {/* Always mounted so height can animate; inert while closed. */}
             <div id={panelId} role="region" className="obs-collapse" data-open={isOpen} inert={!isOpen}>
               <div>
-                <div className="border-t border-white/6 bg-[#080A0D] px-4 py-4 pl-11 text-sm leading-relaxed text-[#9AA4B2]">
+                <div className="border-t border-[var(--obs-ink)]/6 bg-[var(--obs-bg)] px-4 py-4 pl-11 text-sm leading-relaxed text-[var(--obs-text-muted)]">
                   {item.content}
                 </div>
               </div>

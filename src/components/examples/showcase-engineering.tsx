@@ -53,9 +53,9 @@ function SheetBorder() {
   const cols = ["1", "2", "3", "4", "5", "6", "7", "8"];
   const rows = ["A", "B", "C", "D"];
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[9px] text-[#545E6C]">
-      <div className="absolute inset-[14px] border border-white/15" />
-      <div className="absolute inset-[4px] border border-white/[0.07]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[9px] text-[var(--obs-text-dim)]">
+      <div className="absolute inset-[14px] border border-[var(--obs-ink)]/15" />
+      <div className="absolute inset-[4px] border border-[var(--obs-ink)]/[0.07]" />
       {cols.map((c, i) => (
         <React.Fragment key={c}>
           <span className="absolute top-[3px] -translate-x-1/2" style={{ left: `calc(14px + (100% - 28px) * ${(i + 0.5) / cols.length})` }}>
@@ -64,8 +64,8 @@ function SheetBorder() {
           <span className="absolute bottom-[3px] -translate-x-1/2" style={{ left: `calc(14px + (100% - 28px) * ${(i + 0.5) / cols.length})` }}>
             {c}
           </span>
-          {i > 0 && <span className="absolute top-[4px] h-[10px] w-px bg-white/15" style={{ left: `calc(14px + (100% - 28px) * ${i / cols.length})` }} />}
-          {i > 0 && <span className="absolute bottom-[4px] h-[10px] w-px bg-white/15" style={{ left: `calc(14px + (100% - 28px) * ${i / cols.length})` }} />}
+          {i > 0 && <span className="absolute top-[4px] h-[10px] w-px bg-[var(--obs-ink)]/15" style={{ left: `calc(14px + (100% - 28px) * ${i / cols.length})` }} />}
+          {i > 0 && <span className="absolute bottom-[4px] h-[10px] w-px bg-[var(--obs-ink)]/15" style={{ left: `calc(14px + (100% - 28px) * ${i / cols.length})` }} />}
         </React.Fragment>
       ))}
       {rows.map((r, i) => (
@@ -76,8 +76,8 @@ function SheetBorder() {
           <span className="absolute right-[5px] -translate-y-1/2" style={{ top: `calc(14px + (100% - 28px) * ${(i + 0.5) / rows.length})` }}>
             {r}
           </span>
-          {i > 0 && <span className="absolute left-[4px] h-px w-[10px] bg-white/15" style={{ top: `calc(14px + (100% - 28px) * ${i / rows.length})` }} />}
-          {i > 0 && <span className="absolute right-[4px] h-px w-[10px] bg-white/15" style={{ top: `calc(14px + (100% - 28px) * ${i / rows.length})` }} />}
+          {i > 0 && <span className="absolute left-[4px] h-px w-[10px] bg-[var(--obs-ink)]/15" style={{ top: `calc(14px + (100% - 28px) * ${i / rows.length})` }} />}
+          {i > 0 && <span className="absolute right-[4px] h-px w-[10px] bg-[var(--obs-ink)]/15" style={{ top: `calc(14px + (100% - 28px) * ${i / rows.length})` }} />}
         </React.Fragment>
       ))}
     </div>
@@ -92,17 +92,17 @@ function TitleBlock({ t }: { t: number }) {
     ["SAMPLE", String(18420 + t).padStart(7, "0")],
   ];
   return (
-    <div className="grid grid-cols-[auto_1fr] border border-white/15 font-mono text-[10px]">
+    <div className="grid grid-cols-[auto_1fr] border border-[var(--obs-ink)]/15 font-mono text-[10px]">
       {rows.map(([k, v]) => (
         <React.Fragment key={k}>
-          <span className="border-b border-r border-white/10 px-2 py-1 tracking-[0.16em] text-[#545E6C]">{k}</span>
-          <span className="border-b border-white/10 px-2 py-1 text-[#C9CFD8]">{v}</span>
+          <span className="border-b border-r border-[var(--obs-ink)]/10 px-2 py-1 tracking-[0.16em] text-[var(--obs-text-dim)]">{k}</span>
+          <span className="border-b border-[var(--obs-ink)]/10 px-2 py-1 text-[var(--obs-text)]">{v}</span>
         </React.Fragment>
       ))}
-      <span className="px-2 py-1 tracking-[0.16em] text-[#545E6C]">REV</span>
-      <span className="flex gap-3 px-2 py-1 text-[#8E98A6]">
+      <span className="px-2 py-1 tracking-[0.16em] text-[var(--obs-text-dim)]">REV</span>
+      <span className="flex gap-3 px-2 py-1 text-[var(--obs-text-muted)]">
         <span>C</span>
-        <span className="text-[#545E6C]">SCALE 1:1 · UNITS SI</span>
+        <span className="text-[var(--obs-text-dim)]">SCALE 1:1 · UNITS SI</span>
       </span>
     </div>
   );
@@ -122,14 +122,14 @@ export function EngineeringConsole() {
       <div className="relative grid gap-y-6 lg:grid-cols-[1.25fr_1fr_1fr]">
         {/* Zone A1–B3: primary rotor instrument on datum A */}
         <div className="relative flex flex-col items-start">
-          <div className="mb-2 flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-[#8E98A6]">
-            <span className="text-[#E6E9EE]">DATUM A</span> ROTOR SHAFT · ENCODER 17-BIT
+          <div className="mb-2 flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-[var(--obs-text-muted)]">
+            <span className="text-[var(--obs-text)]">DATUM A</span> ROTOR SHAFT · ENCODER 17-BIT
           </div>
           <RotationalPosition fluid angle={angle} target={target} rpm={rpm} />
         </div>
         <div className="flex flex-col items-center justify-start gap-2">
-          <div className="self-start font-mono text-[10px] tracking-[0.18em] text-[#8E98A6]">
-            <span className="text-[#E6E9EE]">DATUM B</span> MOUNT ALIGNMENT
+          <div className="self-start font-mono text-[10px] tracking-[0.18em] text-[var(--obs-text-muted)]">
+            <span className="text-[var(--obs-text)]">DATUM B</span> MOUNT ALIGNMENT
           </div>
           <CalibrationInstrument fluid axes={[
             { label: "X", value: cal[0], tolerance: 0.5, range: 1.5, unit: "mm" },
@@ -138,8 +138,8 @@ export function EngineeringConsole() {
           ]} />
         </div>
         <div className="flex flex-col items-center justify-start gap-2">
-          <div className="self-start font-mono text-[10px] tracking-[0.18em] text-[#8E98A6]">
-            <span className="text-[#E6E9EE]">DATUM C</span> THRUST vs. BASELINE
+          <div className="self-start font-mono text-[10px] tracking-[0.18em] text-[var(--obs-text-muted)]">
+            <span className="text-[var(--obs-text)]">DATUM C</span> THRUST vs. BASELINE
           </div>
           <ComparativeGauge fluid a={{ label: "BASELINE", value: 62.5 }} b={{ label: "MEASURED", value: 62.5 + loads.reduce((a, b) => a + b, 0) / 10 }} unit="kN" />
         </div>
@@ -158,7 +158,7 @@ export function EngineeringConsole() {
 
       <div className="relative mt-4 grid items-end gap-8 xl:grid-cols-[1fr_1.5fr_250px]">
         <div className="space-y-2">
-          <div className="font-mono text-[10px] tracking-[0.18em] text-[#8E98A6]">LOAD CELLS LC-1 … LC-4</div>
+          <div className="font-mono text-[10px] tracking-[0.18em] text-[var(--obs-text-muted)]">LOAD CELLS LC-1 … LC-4</div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-2">
             {loads.map((v, i) => (
               <LoadCell key={i} label={`LC-${i + 1}`} value={v} max={40} />

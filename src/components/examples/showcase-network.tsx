@@ -157,10 +157,10 @@ function PopHitTargets({ onSelect }: { onSelect: (id: string) => void }) {
 function Kpi({ label, value, unit, tone }: { label: string; value: string; unit?: string; tone?: "warn" | "alert" }) {
   return (
     <div className="min-w-0">
-      <div className="text-[9px] tracking-[0.18em] text-[#545E6C]">{label}</div>
-      <div className={cn("obs-tabular text-[17px] leading-tight tracking-tight", tone === "alert" ? "text-[#E5484D]" : tone === "warn" ? "text-[#E0A84E]" : "text-[#E6E9EE]")}>
+      <div className="text-[9px] tracking-[0.18em] text-[var(--obs-text-dim)]">{label}</div>
+      <div className={cn("obs-tabular text-[17px] leading-tight tracking-tight", tone === "alert" ? "text-[var(--obs-crimson)]" : tone === "warn" ? "text-[var(--obs-amber)]" : "text-[var(--obs-text)]")}>
         {value}
-        {unit && <span className="ml-1 text-[10px] text-[#8E98A6]">{unit}</span>}
+        {unit && <span className="ml-1 text-[10px] text-[var(--obs-text-muted)]">{unit}</span>}
       </div>
     </div>
   );
@@ -217,27 +217,27 @@ export function NetworkOperations() {
   return (
     <div className="relative min-h-[900px] p-5 font-mono sm:p-7">
       {/* Title strip */}
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b border-[var(--obs-ink)]/10 pb-3">
         <div>
-          <div className="text-[10px] tracking-[0.22em] text-[#545E6C]">NOC · AS64512 · GLOBAL BACKBONE</div>
-          <div className="text-[15px] tracking-[0.08em] text-[#E6E9EE]">NETWORK OPERATIONS</div>
+          <div className="text-[10px] tracking-[0.22em] text-[var(--obs-text-dim)]">NOC · AS64512 · GLOBAL BACKBONE</div>
+          <div className="text-[15px] tracking-[0.08em] text-[var(--obs-text)]">NETWORK OPERATIONS</div>
         </div>
-        <div className="flex gap-6 text-[10px] tracking-[0.14em] text-[#8E98A6]">
+        <div className="flex gap-6 text-[10px] tracking-[0.14em] text-[var(--obs-text-muted)]">
           <span>
-            PROJECTION <span className="text-[#C9CFD8]">EQUAL EARTH</span>
+            PROJECTION <span className="text-[var(--obs-text)]">EQUAL EARTH</span>
           </span>
           <span>
-            DATA <span className="text-[#C9CFD8]">NATURAL EARTH 110M</span>
+            DATA <span className="text-[var(--obs-text)]">NATURAL EARTH 110M</span>
           </span>
           <span>
-            UTC <span className="obs-tabular text-[#E6E9EE]">{clock}</span>
+            UTC <span className="obs-tabular text-[var(--obs-text)]">{clock}</span>
           </span>
         </div>
       </div>
 
       <div className="grid xl:grid-cols-[minmax(0,1fr)_300px]">
         {/* ------------------------------------------------------------ map */}
-        <div className="relative min-h-[300px] border-b border-white/10 xl:border-b-0">
+        <div className="relative min-h-[300px] border-b border-[var(--obs-ink)]/10 xl:border-b-0">
           {/* KPIs: north-west corner (outside the projection) */}
           <div className="pointer-events-none flex flex-wrap gap-x-10 gap-y-1.5 py-2 xl:absolute xl:left-1 xl:top-1 xl:grid xl:grid-cols-2 xl:gap-x-5 xl:py-0">
             <Kpi label="AGGREGATE" value={(totalGbps / 1000).toFixed(2)} unit="Tbps" />
@@ -284,11 +284,11 @@ export function NetworkOperations() {
           </div>
 
           {/* Legend: north-east corner */}
-          <div className="pointer-events-none absolute right-1 top-2 hidden space-y-1 text-[9px] tracking-[0.14em] text-[#8E98A6] sm:block">
-            <LegendRow label="1.6 T" swatch={<path d="M1 4h24" stroke="#8E98A6" strokeWidth={2} />} />
-            <LegendRow label="800 G" swatch={<path d="M1 4h24" stroke="#8E98A6" strokeWidth={1.35} />} />
-            <LegendRow label="≤400 G" swatch={<path d="M1 4h24" stroke="#8E98A6" strokeWidth={0.8} />} />
-            <LegendRow label=">78% UTIL" swatch={<path d="M1 4h24" stroke="#E0A84E" strokeWidth={1.35} />} />
+          <div className="pointer-events-none absolute right-1 top-2 hidden space-y-1 text-[9px] tracking-[0.14em] text-[var(--obs-text-muted)] sm:block">
+            <LegendRow label="1.6 T" swatch={<path d="M1 4h24" stroke="var(--obs-text-muted)" strokeWidth={2} />} />
+            <LegendRow label="800 G" swatch={<path d="M1 4h24" stroke="var(--obs-text-muted)" strokeWidth={1.35} />} />
+            <LegendRow label="≤400 G" swatch={<path d="M1 4h24" stroke="var(--obs-text-muted)" strokeWidth={0.8} />} />
+            <LegendRow label=">78% UTIL" swatch={<path d="M1 4h24" stroke="var(--obs-amber)" strokeWidth={1.35} />} />
             <LegendRow label="RTT 10/20/30 MS" swatch={<path d="M13 4m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="none" stroke="var(--obs-accent)" strokeWidth={0.8} />} />
           </div>
 
@@ -301,15 +301,15 @@ export function NetworkOperations() {
               ))}
               <GeographicMarker lat={selPop.lat} lon={selPop.lon} symbol="ring" size={6} />
             </DotMatrixGlobe>
-            <div className="mt-0.5 text-center text-[9px] tracking-[0.18em] text-[#545E6C]">
+            <div className="mt-0.5 text-center text-[9px] tracking-[0.18em] text-[var(--obs-text-dim)]">
               ORTHO · {Math.abs(selPop.lat).toFixed(1)}°{selPop.lat >= 0 ? "N" : "S"} {Math.abs(selPop.lon).toFixed(1)}°{selPop.lon >= 0 ? "E" : "W"}
             </div>
           </div>
         </div>
 
         {/* ------------------------------------------------------- PoP rail */}
-        <aside className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] xl:flex xl:flex-col xl:border-l xl:border-white/10">
-          <div className="flex items-baseline justify-between px-3 pb-1 pt-3 text-[9px] tracking-[0.18em] text-[#545E6C]">
+        <aside className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] xl:flex xl:flex-col xl:border-l xl:border-[var(--obs-ink)]/10">
+          <div className="flex items-baseline justify-between px-3 pb-1 pt-3 text-[9px] tracking-[0.18em] text-[var(--obs-text-dim)]">
             <span>POINTS OF PRESENCE</span>
             <span>LOAD · WORST</span>
           </div>
@@ -325,20 +325,20 @@ export function NetworkOperations() {
                     aria-pressed={isSel}
                     className={cn(
                       "grid w-full grid-cols-[10px_44px_1fr_54px_34px] items-center gap-2 px-3 py-[3px] text-left transition-colors",
-                      isSel ? "bg-white/[0.06] text-white" : "text-[#8E98A6] hover:bg-white/[0.03] hover:text-[#C9CFD8]"
+                      isSel ? "bg-[var(--obs-ink)]/[0.06] text-[var(--obs-ink)]" : "text-[var(--obs-text-muted)] hover:bg-[var(--obs-ink)]/[0.03] hover:text-[var(--obs-text)]"
                     )}
                   >
-                    <span className={cn("h-[5px] w-[5px] rounded-full", pl.worst >= 0.9 ? "bg-[#E5484D]" : pl.worst >= 0.78 ? "bg-[#E0A84E]" : isSel ? "bg-[var(--obs-accent)]" : "bg-[#545E6C]")} />
-                    <span className={isSel ? "text-[var(--obs-accent)]" : "text-[#C9CFD8]"}>{p.code}</span>
+                    <span className={cn("h-[5px] w-[5px] rounded-full", pl.worst >= 0.9 ? "bg-[var(--obs-crimson)]" : pl.worst >= 0.78 ? "bg-[var(--obs-amber)]" : isSel ? "bg-[var(--obs-accent)]" : "bg-[var(--obs-text-dim)]")} />
+                    <span className={isSel ? "text-[var(--obs-accent)]" : "text-[var(--obs-text)]"}>{p.code}</span>
                     <span className="truncate text-[10px] tracking-[0.06em]">{p.city}</span>
                     <span className="obs-tabular text-right">{fmtGbps(pl.gbps)}</span>
-                    <span className={cn("obs-tabular text-right", pl.worst >= 0.78 && "text-[#E0A84E]")}>{Math.round(pl.worst * 100)}%</span>
+                    <span className={cn("obs-tabular text-right", pl.worst >= 0.78 && "text-[var(--obs-amber)]")}>{Math.round(pl.worst * 100)}%</span>
                   </button>
                 </li>
               );
             })}
           </ul>
-          <div className="border-t border-white/10 px-2 pt-2 md:border-l md:border-t-0 xl:mt-auto xl:border-l-0 xl:border-t">
+          <div className="border-t border-[var(--obs-ink)]/10 px-2 pt-2 md:border-l md:border-t-0 xl:mt-auto xl:border-l-0 xl:border-t">
             <PolarChannelMonitor
               fluid
               label={`${selPop.code} · PORTS`}
@@ -354,7 +354,7 @@ export function NetworkOperations() {
       </div>
 
       {/* --------------------------------------------- incidents / latency / links */}
-      <div className="grid border-t border-white/10 xl:grid-cols-[minmax(0,1fr)_250px_330px]">
+      <div className="grid border-t border-[var(--obs-ink)]/10 xl:grid-cols-[minmax(0,1fr)_250px_330px]">
         <div className="min-w-0 pt-2 xl:pr-3">
           <MultiLayerTimeline
             fluid
@@ -378,13 +378,13 @@ export function NetworkOperations() {
             ]}
           />
         </div>
-        <div className="flex flex-col items-center border-t border-white/10 pt-2 xl:border-l xl:border-t-0">
+        <div className="flex flex-col items-center border-t border-[var(--obs-ink)]/10 pt-2 xl:border-l xl:border-t-0">
           <div className="w-full max-w-[250px]">
             <RadialDistribution fluid samples={rttSamples} domain={rttDomain} bins={36} unit="ms" label={`${selPop.code} RTT`} percentiles={[50, 99]} />
           </div>
         </div>
-        <div className="border-t border-white/10 pt-2 xl:border-l xl:border-t-0">
-          <div className="grid grid-cols-[1fr_52px_74px_50px] gap-2 px-3 pb-1 text-[9px] tracking-[0.18em] text-[#545E6C]">
+        <div className="border-t border-[var(--obs-ink)]/10 pt-2 xl:border-l xl:border-t-0">
+          <div className="grid grid-cols-[1fr_52px_74px_50px] gap-2 px-3 pb-1 text-[9px] tracking-[0.18em] text-[var(--obs-text-dim)]">
             <span>{selPop.code} CIRCUITS</span>
             <span className="text-right">RTT</span>
             <span>UTIL</span>
@@ -398,29 +398,29 @@ export function NetworkOperations() {
                 type="button"
                 key={l.i}
                 onClick={() => setSel(other.id)}
-                className="grid w-full grid-cols-[1fr_52px_74px_50px] items-center gap-2 px-3 py-[3px] text-left text-[11px] text-[#C9CFD8] hover:bg-white/[0.03]"
+                className="grid w-full grid-cols-[1fr_52px_74px_50px] items-center gap-2 px-3 py-[3px] text-left text-[11px] text-[var(--obs-text)] hover:bg-[var(--obs-ink)]/[0.03]"
                 title={`Focus ${other.code}`}
               >
                 <span>
-                  <span className="text-[#545E6C]">→ </span>
+                  <span className="text-[var(--obs-text-dim)]">→ </span>
                   {other.code}
-                  <span className="ml-2 text-[9px] text-[#545E6C]">{Math.round(distanceKm(pt(selPop), pt(other)))} KM</span>
+                  <span className="ml-2 text-[9px] text-[var(--obs-text-dim)]">{Math.round(distanceKm(pt(selPop), pt(other)))} KM</span>
                 </span>
                 <span className="obs-tabular text-right">{l.rtt.toFixed(1)}</span>
                 <span className="flex items-center gap-1.5">
-                  <span className="relative h-[4px] flex-1 bg-white/[0.07]">
+                  <span className="relative h-[4px] flex-1 bg-[var(--obs-ink)]/[0.07]">
                     <span
                       className="absolute inset-y-0 left-0"
-                      style={{ width: `${Math.round(l.u * 100)}%`, background: tn === "alert" ? "#E5484D" : tn === "warn" ? "#E0A84E" : "var(--obs-accent)" }}
+                      style={{ width: `${Math.round(l.u * 100)}%`, background: tn === "alert" ? "var(--obs-crimson)" : tn === "warn" ? "var(--obs-amber)" : "var(--obs-accent)" }}
                     />
                   </span>
                   <span className="obs-tabular w-6 text-right text-[10px]">{Math.round(l.u * 100)}</span>
                 </span>
-                <span className="obs-tabular text-right text-[#8E98A6]">{fmtGbps(l.cap)}</span>
+                <span className="obs-tabular text-right text-[var(--obs-text-muted)]">{fmtGbps(l.cap)}</span>
               </button>
             );
           })}
-          <div className="px-3 pt-2 text-[9px] leading-relaxed tracking-[0.12em] text-[#545E6C]">
+          <div className="px-3 pt-2 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--obs-text-dim)]">
             RTT = 2 × 1.35 × GREAT-CIRCLE ÷ 200 KM/MS + 0.6 MS
           </div>
         </div>

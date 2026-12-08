@@ -82,7 +82,7 @@ export function TacticalRadarChart({
                 key={ri}
                 points={pts}
                 fill="none"
-                stroke={ri === rings - 1 ? "rgba(218,226,236,0.22)" : "rgba(218,226,236,0.07)"}
+                stroke={ri === rings - 1 ? "rgb(var(--obs-ink-rgb) / 0.22)" : "rgb(var(--obs-ink-rgb) / 0.07)"}
                 strokeWidth={1}
               />
             );
@@ -102,7 +102,7 @@ export function TacticalRadarChart({
                   y1={c}
                   x2={ex}
                   y2={ey}
-                  stroke={hover === i ? "rgba(218,226,236,0.4)" : "rgba(218,226,236,0.08)"}
+                  stroke={hover === i ? "rgb(var(--obs-ink-rgb) / 0.4)" : "rgb(var(--obs-ink-rgb) / 0.08)"}
                   strokeWidth={1}
                 />
                 <text
@@ -112,7 +112,7 @@ export function TacticalRadarChart({
                   textAnchor={Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end"}
                   className={cn(
                     "font-mono text-[9px] uppercase tracking-[0.12em]",
-                    hover === i ? "fill-[#E6E9EE]" : "fill-[#8E98A6]"
+                    hover === i ? "fill-[var(--obs-text)]" : "fill-[var(--obs-text-muted)]"
                   )}
                 >
                   {a}
@@ -130,7 +130,7 @@ export function TacticalRadarChart({
                 x={c + 4}
                 y={c - (r * (ri + 1)) / rings}
                 dy="-0.25em"
-                className="fill-[#545E6C] font-mono text-[8px] obs-tabular"
+                className="fill-[var(--obs-text-dim)] font-mono text-[8px] obs-tabular"
               >
                 {formatValue(v, unit)}
               </text>

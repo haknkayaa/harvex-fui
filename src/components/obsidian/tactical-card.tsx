@@ -32,7 +32,7 @@ export function TacticalCard({
   return (
     <div
       className={cn(
-        "group relative border border-white/12 bg-[#0B0D11] transition-colors duration-200 hover:border-white/20",
+        "group relative border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] transition-colors duration-200 hover:border-[var(--obs-ink)]/20",
         // Chamfered cards already use clip-path for their corners, so they fade instead.
         chamfer ? "obs-anim-fade" : "obs-anim-frame",
         grid && "obs-grid-bg",
@@ -59,12 +59,12 @@ export function TacticalCard({
       )}
 
       {(classification || code) && (
-        <div className="obs-anim-scan flex items-center justify-between border-b border-white/10 bg-[#0E1117]/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-          <span className="flex items-center gap-2 text-[#8E98A6]">
+        <div className="obs-anim-scan flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)]/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+          <span className="flex items-center gap-2 text-[var(--obs-text-muted)]">
             <span className="h-1.5 w-1.5 bg-[var(--obs-accent)]" />
             {classification}
           </span>
-          {code && <span className="obs-tabular text-[#545E6C]">{code}</span>}
+          {code && <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>}
         </div>
       )}
 

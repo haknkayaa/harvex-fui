@@ -29,13 +29,13 @@ export function SchematicDivider({
       />
 
       {label && (
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E98A6]">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--obs-text-muted)]">
           {label}
         </span>
       )}
 
       {/* 1px hairline rail with optional sweeping accent trace */}
-      <div className="obs-anim-grow-x relative h-px flex-1 overflow-hidden bg-white/12">
+      <div className="obs-anim-grow-x relative h-px flex-1 overflow-hidden bg-[var(--obs-ink)]/12">
         {animated && (
           <span
             aria-hidden="true"
@@ -50,13 +50,13 @@ export function SchematicDivider({
 
       {/* Center micro tick cluster */}
       <span aria-hidden="true" className="hidden sm:flex items-center gap-1">
-        <span className="h-1.5 w-px bg-white/20" />
+        <span className="h-1.5 w-px bg-[var(--obs-ink)]/20" />
         <span className="h-2.5 w-px bg-[var(--obs-accent)]/60" />
-        <span className="h-1.5 w-px bg-white/20" />
+        <span className="h-1.5 w-px bg-[var(--obs-ink)]/20" />
       </span>
 
       {code && (
-        <span className="obs-tabular shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-[#545E6C]">
+        <span className="obs-tabular shrink-0 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--obs-text-dim)]">
           {code}
         </span>
       )}

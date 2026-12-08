@@ -127,7 +127,7 @@ export function SpatialView({
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
     const mo = new MutationObserver(readPalette);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-theme"] });
     return () => {
       ro.disconnect();
       mo.disconnect();

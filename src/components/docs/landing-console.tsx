@@ -97,7 +97,7 @@ export function LandingConsole() {
                 onLabel="ENGAGED"
                 offLabel="STANDBY"
               />
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--obs-ink)]/10 pt-3">
                 <TacticalActionButton
                   code="UPL"
                   label="SYNC RELAY"

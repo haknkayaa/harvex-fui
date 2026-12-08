@@ -12,22 +12,22 @@ const variantClasses: Record<
   NonNullable<TacticalBadgeProps["variant"]>,
   string
 > = {
-  default: "bg-[#12161D] text-[#D7DDE5] border-white/14",
+  default: "bg-[var(--obs-surface-elevated)] text-[var(--obs-text)] border-[var(--obs-ink)]/14",
   steel:
     "bg-[rgb(var(--obs-accent-rgb)/0.13)] text-[var(--obs-accent)] border-[rgb(var(--obs-accent-rgb)/0.42)]",
-  nominal: "bg-[#6D8C7D]/14 text-[#A9C4B7] border-[#6D8C7D]/40",
-  amber: "bg-[#B89254]/12 text-[#D5B57E] border-[#B89254]/40",
-  crimson: "bg-[#A84A4A]/14 text-[#DF9494] border-[#A84A4A]/45",
-  outline: "bg-transparent text-[#8E98A6] border-white/16",
+  nominal: "bg-[var(--obs-nominal)]/14 text-[var(--obs-nominal)] border-[var(--obs-nominal)]/40",
+  amber: "bg-[var(--obs-amber)]/12 text-[var(--obs-amber)] border-[var(--obs-amber)]/40",
+  crimson: "bg-[var(--obs-crimson)]/14 text-[var(--obs-crimson)] border-[var(--obs-crimson)]/45",
+  outline: "bg-transparent text-[var(--obs-text-muted)] border-[var(--obs-ink)]/16",
 };
 
 const dotClasses: Record<NonNullable<TacticalBadgeProps["variant"]>, string> = {
-  default: "bg-[#8E98A6]",
+  default: "bg-[var(--obs-text-muted)]",
   steel: "bg-[var(--obs-accent)]",
-  nominal: "bg-[#6D8C7D]",
-  amber: "bg-[#B89254]",
-  crimson: "bg-[#A84A4A]",
-  outline: "bg-[#8E98A6]",
+  nominal: "bg-[var(--obs-nominal)]",
+  amber: "bg-[var(--obs-amber)]",
+  crimson: "bg-[var(--obs-crimson)]",
+  outline: "bg-[var(--obs-text-muted)]",
 };
 
 export function TacticalBadge({

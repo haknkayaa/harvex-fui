@@ -44,8 +44,8 @@ function Cell({ index, name, wide, children }: { index: number; name: string; wi
   return (
     <figure className={wide ? "sm:col-span-2" : undefined}>
       <div className="flex items-center justify-center py-3">{children}</div>
-      <figcaption className="flex items-center gap-2 border-t border-white/10 pt-2 font-mono text-[11px] tracking-[0.04em] text-[#8E98A6]">
-        <span className="text-[#545E6C]">{String(index).padStart(2, "0")}</span>
+      <figcaption className="flex items-center gap-2 border-t border-[var(--obs-ink)]/10 pt-2 font-mono text-[11px] tracking-[0.04em] text-[var(--obs-text-muted)]">
+        <span className="text-[var(--obs-text-dim)]">{String(index).padStart(2, "0")}</span>
         <span>{name}</span>
       </figcaption>
     </figure>
@@ -55,8 +55,8 @@ function Cell({ index, name, wide, children }: { index: number; name: string; wi
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-[#E6E9EE]">
-        <span className="h-px w-6 bg-white/30" />
+      <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-[var(--obs-text)]">
+        <span className="h-px w-6 bg-[var(--obs-ink)]/30" />
         {title}
       </div>
       {children}

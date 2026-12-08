@@ -73,7 +73,7 @@ function FieldCallout({ x, y, dx, dy, title, value }: { x: number; y: number; dx
       <circle cx={x} cy={y} r={3.2} fill="none" stroke={tone("ink")} strokeWidth={0.75} />
       <circle cx={x} cy={y} r={0.8} fill={tone("ink")} />
       <path d={`M${r2(x)} ${r2(y)}L${r2(ex)} ${r2(ey)}`} stroke={tone("ink")} strokeWidth={0.5} fill="none" />
-      <rect x={r2(bx)} y={r2(ey - 9)} width={r2(w)} height={20} fill="rgba(6,7,9,0.82)" stroke={tone("ink-3")} strokeWidth={0.5} />
+      <rect x={r2(bx)} y={r2(ey - 9)} width={r2(w)} height={20} fill="color-mix(in srgb, var(--obs-bg) 82%, transparent)" stroke={tone("ink-3")} strokeWidth={0.5} />
       <text x={r2(bx + 5)} y={r2(ey - 1.5)} {...labelProps(4.8, "ink-3", 0.18)}>
         {title}
       </text>
@@ -157,7 +157,7 @@ function FieldView({ data, cursor, setCursor, pinned, setPinned, t }: {
         <line x1={P.x0} y1={cy} x2={STRIP.x1} y2={cy} stroke={tone("accent")} strokeWidth={0.6} strokeDasharray={pinned ? undefined : "2 2"} />
         <rect x={cx - 3} y={cy - 3} width={6} height={6} fill="none" stroke={tone("ink")} strokeWidth={0.75} />
         <g transform={`translate(${r2(cx > P.x1 - 110 ? cx - 108 : cx + 6)} ${r2(cy < P.y0 + 30 ? cy + 6 : cy - 26)})`}>
-          <rect width={102} height={20} fill="rgba(6,7,9,0.86)" stroke={tone("accent-2")} strokeWidth={0.5} />
+          <rect width={102} height={20} fill="color-mix(in srgb, var(--obs-bg) 86%, transparent)" stroke={tone("accent-2")} strokeWidth={0.5} />
           <text x={5} y={8} {...labelProps(4.8, "ink-3", 0.16)}>
             {pinned ? "PINNED" : "PROBE"} · T−{secs(cursor.r).toFixed(2)} s
           </text>
@@ -244,10 +244,10 @@ export function ScientificAnalysis() {
       <div aria-hidden="true" className="obs-grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
       {/* Run header — a single hairline, no box */}
-      <div className="relative mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-b border-white/10 pb-3 font-mono">
+      <div className="relative mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-b border-[var(--obs-ink)]/10 pb-3 font-mono">
         <div>
-          <div className="text-[10px] tracking-[0.22em] text-[#545E6C]">RUN 0412 · ACOUSTIC EMISSION · SENSOR ARRAY B</div>
-          <div className="mt-1 text-[22px] font-light tracking-[-0.01em] text-[#E6E9EE]">Spectral analysis</div>
+          <div className="text-[10px] tracking-[0.22em] text-[var(--obs-text-dim)]">RUN 0412 · ACOUSTIC EMISSION · SENSOR ARRAY B</div>
+          <div className="mt-1 text-[22px] font-light tracking-[-0.01em] text-[var(--obs-text)]">Spectral analysis</div>
         </div>
         <dl className="grid grid-cols-2 gap-x-8 gap-y-1 text-[10px] tracking-[0.12em] sm:grid-cols-4">
           {[
@@ -257,8 +257,8 @@ export function ScientificAnalysis() {
             ["SOURCES", "4 TRACKED"],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[#545E6C]">{k}</dt>
-              <dd className="obs-tabular text-[#C9CFD8]">{v}</dd>
+              <dt className="text-[var(--obs-text-dim)]">{k}</dt>
+              <dd className="obs-tabular text-[var(--obs-text)]">{v}</dd>
             </div>
           ))}
         </dl>
@@ -266,9 +266,9 @@ export function ScientificAnalysis() {
           type="button"
           onClick={() => setRunning((r) => !r)}
           aria-pressed={!running}
-          className="flex items-center gap-2 border border-white/15 px-2.5 py-1 text-[10px] tracking-[0.16em] text-[#8E98A6] transition-colors hover:text-white"
+          className="flex items-center gap-2 border border-[var(--obs-ink)]/15 px-2.5 py-1 text-[10px] tracking-[0.16em] text-[var(--obs-text-muted)] transition-colors hover:text-[var(--obs-ink)]"
         >
-          <span className={live ? "h-1.5 w-1.5 bg-[var(--obs-accent)]" : "h-1.5 w-1.5 border border-white/40"} />
+          <span className={live ? "h-1.5 w-1.5 bg-[var(--obs-accent)]" : "h-1.5 w-1.5 border border-[var(--obs-ink)]/40"} />
           {live ? "ACQUIRING" : "HELD"}
         </button>
       </div>
@@ -283,7 +283,7 @@ export function ScientificAnalysis() {
             <div>
             <table className="w-full border-collapse font-mono text-[10.5px]">
               <thead>
-                <tr className="text-left text-[9.5px] tracking-[0.18em] text-[#545E6C]">
+                <tr className="text-left text-[9.5px] tracking-[0.18em] text-[var(--obs-text-dim)]">
                   <th className="pb-2 font-normal">ID</th>
                   <th className="pb-2 font-normal">CLASS</th>
                   <th className="pb-2 font-normal">BAND</th>
@@ -292,33 +292,33 @@ export function ScientificAnalysis() {
               </thead>
               <tbody>
                 {DETECTIONS.map((d, i) => (
-                  <tr key={d.id} className="border-t border-white/[0.07]">
-                    <td className="py-1.5 text-[#545E6C]">{d.id}</td>
+                  <tr key={d.id} className="border-t border-[var(--obs-ink)]/[0.07]">
+                    <td className="py-1.5 text-[var(--obs-text-dim)]">{d.id}</td>
                     <td className="py-1.5">
-                      <span className="flex items-center gap-2 text-[#C9CFD8]">
+                      <span className="flex items-center gap-2 text-[var(--obs-text)]">
                         <Graphic width={16} height={16} size={14} animate={false}>
                           <TechSymbol name={d.sym} x={8} y={8} size={14} tone={i === 0 ? "accent" : "ink-2"} />
                         </Graphic>
                         {d.label}
                       </span>
                     </td>
-                    <td className="obs-tabular py-1.5 text-[#8E98A6]">{d.band}</td>
+                    <td className="obs-tabular py-1.5 text-[var(--obs-text-muted)]">{d.band}</td>
                     <td className="py-1.5">
                       <span className="flex items-center justify-end gap-2">
-                        <span className="relative h-[3px] w-16 bg-white/10">
-                          <span className="absolute inset-y-0 left-0" style={{ width: `${d.conf * 100}%`, background: d.conf > 0.8 ? "var(--obs-accent)" : "rgba(230,233,238,0.45)" }} />
+                        <span className="relative h-[3px] w-16 bg-[var(--obs-ink)]/10">
+                          <span className="absolute inset-y-0 left-0" style={{ width: `${d.conf * 100}%`, background: d.conf > 0.8 ? "var(--obs-accent)" : "rgb(var(--obs-ink-rgb) / 0.45)" }} />
                         </span>
-                        <span className="obs-tabular w-8 text-right text-[#C9CFD8]">{d.conf.toFixed(2)}</span>
+                        <span className="obs-tabular w-8 text-right text-[var(--obs-text)]">{d.conf.toFixed(2)}</span>
                       </span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-              <div className="mt-4 flex gap-6 border-t border-white/10 pt-3 font-mono text-[10px] tracking-[0.12em] text-[#545E6C]">
+              <div className="mt-4 flex gap-6 border-t border-[var(--obs-ink)]/10 pt-3 font-mono text-[10px] tracking-[0.12em] text-[var(--obs-text-dim)]">
                 <span>INTEGRATION 7.2 s</span>
                 <span>P<sub>FA</sub> 1e−4</span>
-                <span className="text-[#8E98A6]">CFAR · OS-k 24/32</span>
+                <span className="text-[var(--obs-text-muted)]">CFAR · OS-k 24/32</span>
               </div>
             </div>
             <Surface mode="frameless" code="A3" title="Band energy vs line pressure" meta="OLS · 95% CI">
