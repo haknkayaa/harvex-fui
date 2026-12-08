@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ButtonVariations, CardVariations, DisclosureVariations, FeedbackVariations, FormVariations, NavigationVariations } from "./everyday-demos";
 import { Crosshair, Radio, Shield, Radar } from "lucide-react";
 import {
   TacticalButton,
@@ -98,69 +99,12 @@ export function ComponentDemo({ slug }: { slug: string }) {
 
 export function ComponentVariantsDemo({ slug }: { slug: string }) {
   switch (slug) {
-    case "button":
-      return (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TacticalCard classification="VARIANTS // SIZES" code="01">
-            <div className="flex flex-wrap items-center gap-3">
-              <TacticalButton size="sm" code="SM">
-                COMPACT
-              </TacticalButton>
-              <TacticalButton size="md" code="MD">
-                STANDARD
-              </TacticalButton>
-              <TacticalButton size="lg" code="LG">
-                DIRECTIVE
-              </TacticalButton>
-            </div>
-          </TacticalCard>
-          <TacticalCard classification="VARIANTS // CHAMFER & ICON" code="02">
-            <div className="flex flex-wrap items-center gap-3">
-              <TacticalButton variant="primary" chamfer>
-                CHAMFER PRIMARY
-              </TacticalButton>
-              <TacticalButton variant="tactical" chamfer>
-                CHAMFER TACTICAL
-              </TacticalButton>
-              <TacticalButton variant="outline" size="icon" aria-label="Target">
-                <Crosshair className="h-4 w-4 text-[#8A9DB0]" />
-              </TacticalButton>
-            </div>
-          </TacticalCard>
-        </div>
-      );
-
-    case "tabs":
-      return (
-        <TacticalCard classification="VARIANT // HORIZONTAL RAIL" code="02">
-          <TacticalTabs
-            variant="rail"
-            items={[
-              {
-                id: "diag",
-                code: "A1",
-                label: "DIAGNOSTICS",
-                content:
-                  "All perimeter relays reporting 0.4ms latency across Sector 04.",
-              },
-              {
-                id: "enc",
-                code: "A2",
-                label: "ENCRYPTION",
-                content:
-                  "Active transport cipher: AES-256-GCM with rotating hardware tokens.",
-              },
-              {
-                id: "pwr",
-                code: "A3",
-                label: "POWER GRID",
-                content:
-                  "Auxiliary battery reserve steady at 94.2% under silent load.",
-              },
-            ]}
-          />
-        </TacticalCard>
-      );
+    case "button": return <ButtonVariations />;
+    case "tabs": return <NavigationVariations />;
+    case "input": return <FormVariations />;
+    case "card": return <CardVariations />;
+    case "toast": return <FeedbackVariations />;
+    case "accordion": return <DisclosureVariations />;
 
     case "radial-reticle":
       return <ReticleInteractiveVariant />;

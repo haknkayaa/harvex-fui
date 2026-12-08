@@ -15,7 +15,7 @@ export interface TacticalTabsProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (id: string) => void;
-  variant?: "segmented" | "rail";
+  variant?: "segmented" | "rail" | "pill";
   className?: string;
   contentClassName?: string;
 }
@@ -29,6 +29,7 @@ export function TacticalTabs({
   className,
   contentClassName,
 }: TacticalTabsProps) {
+  const uid = React.useId();
   const [internalValue, setInternalValue] = React.useState(
     defaultValue ?? items[0]?.id ?? ""
   );
@@ -51,6 +52,7 @@ export function TacticalTabs({
           "inline-flex items-center",
           variant === "segmented" &&
             "border border-[var(--obs-ink)]/12 bg-[var(--obs-bg)] p-1 gap-1",
+          variant === "pill" && "gap-1 rounded-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface-elevated)] p-1",
           variant === "rail" &&
             "w-full border-b border-[var(--obs-ink)]/10 gap-0"
         )}
@@ -62,11 +64,24 @@ export function TacticalTabs({
               key={item.id}
               role="tab"
               type="button"
+              id={`${uid}-${item.id}`}
+              aria-controls={item.content !== undefined ? `${uid}-panel` : undefined}
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
+              onKeyDown={(event) => {
+                const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+                if (!step && event.key !== "Home" && event.key !== "End") return;
+                event.preventDefault();
+                const index = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (idx + step + items.length) % items.length;
+                setActive(items[index].id);
+                document.getElementById(`${uid}-${items[index].id}`)?.focus();
+              }}
               onClick={() => setActive(item.id)}
               className={cn(
                 "obs-press relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
+                variant === "pill" && "h-8 rounded-full px-4 transition-colors",
+                variant === "pill" && (isActive ? "bg-[var(--obs-text)] text-[var(--obs-bg)]" : "text-[var(--obs-text-muted)] hover:text-[var(--obs-text)]"),
                 variant === "segmented" && "h-8 px-3.5",
                 variant === "segmented" &&
                   (isActive
@@ -104,9 +119,12 @@ export function TacticalTabs({
 
       {activeItem?.content !== undefined && (
         <div
+          key={activeId}
+          id={`${uid}-panel`}
+          aria-labelledby={`${uid}-${activeId}`}
           role="tabpanel"
           className={cn(
-            "mt-3 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4 text-sm text-[var(--obs-text)]",
+            "obs-anim-rise mt-3 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4 text-sm text-[var(--obs-text)]",
             contentClassName
           )}
         >

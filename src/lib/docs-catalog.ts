@@ -59,9 +59,13 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "loading", "type": "boolean", "defaultValue": "false", "description": {"tr": "Tekrar tıklamayı engeller ve yüklenme göstergesini açar.", "en": "Disables repeat actions and shows a busy indicator."}},
+      {"name": "loadingLabel", "type": "string", "defaultValue": "\"WORKING\"", "description": {"tr": "Yüklenirken gösterilen metin.", "en": "Label displayed while busy."}},
+      {"name": "motion", "type": "\"press\" | \"sweep\" | \"lift\"", "defaultValue": "\"press\"", "description": {"tr": "Basış, ışık geçişi veya yükselme hareketi.", "en": "Press, sweep or lift feedback; respects reduced motion."}},
+
       {
         name: "variant",
-        type: '"primary" | "tactical" | "outline" | "ghost" | "danger"',
+        type: '"primary" | "tactical" | "outline" | "ghost" | "danger" | "soft"',
         defaultValue: '"tactical"',
         description: {
           tr: "Butonun görsel hiyerarşi ve yüzey tonu.",
@@ -211,7 +215,7 @@ export function Example() {
       },
       {
         name: "variant",
-        type: '"segmented" | "rail"',
+        type: '"segmented" | "rail" | "pill"',
         defaultValue: '"segmented"',
         description: {
           tr: "Segmentli kutu veya yatay ray görünüm modu.",
@@ -379,6 +383,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"default\" | \"elevated\" | \"outline\" | \"interactive\"", "defaultValue": "\"default\"", "description": {"tr": "Kart yüzeyi ve etkileşim biçimi.", "en": "Card surface and interaction treatment."}},
+
       {
         name: "classification",
         type: "string",
@@ -513,6 +519,8 @@ export function Example() {
   );
 }`,
     props: [
+      {"name": "variant", "type": "\"outline\" | \"filled\" | \"underline\"", "defaultValue": "\"outline\"", "description": {"tr": "Çerçeveli, dolgulu veya alt çizgili giriş.", "en": "Outlined, filled or underlined field."}},
+
       {
         name: "label",
         type: "string",

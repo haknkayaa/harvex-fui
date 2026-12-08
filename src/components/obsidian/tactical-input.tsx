@@ -10,6 +10,7 @@ export interface TacticalInputProps
   prefixTag?: string;
   hint?: string;
   error?: string;
+  variant?: "outline" | "filled" | "underline";
 }
 
 export const TacticalInput = React.forwardRef<
@@ -17,7 +18,7 @@ export const TacticalInput = React.forwardRef<
   TacticalInputProps
 >(
   (
-    { className, label, code, prefixTag, hint, error, id, ...props },
+    { className, label, code, prefixTag, hint, error, variant = "outline", id, ...props },
     ref
   ) => {
     const generatedId = React.useId();
@@ -44,6 +45,8 @@ export const TacticalInput = React.forwardRef<
         <div
           className={cn(
             "group relative flex items-center border bg-[var(--obs-bg)] transition-colors duration-150",
+            variant === "filled" && "bg-[var(--obs-surface-elevated)]",
+            variant === "underline" && "border-x-0 border-t-0 bg-transparent",
             error
               ? "border-[var(--obs-crimson)]/65 focus-within:border-[var(--obs-crimson)]"
               : "border-[var(--obs-ink)]/14 focus-within:border-[rgb(var(--obs-accent-rgb)/0.80)] hover:border-[var(--obs-ink)]/24"

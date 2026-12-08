@@ -16,6 +16,7 @@ export interface TacticalCardProps
   grid?: boolean;
   /** Subtle animated hairline accent trace along the top edge */
   trace?: boolean;
+  variant?: "default" | "elevated" | "outline" | "interactive";
 }
 
 export function TacticalCard({
@@ -25,6 +26,7 @@ export function TacticalCard({
   chamfer = false,
   grid = false,
   trace = false,
+  variant = "default",
   className,
   children,
   ...props
@@ -35,6 +37,9 @@ export function TacticalCard({
         "group relative border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] transition-colors duration-200 hover:border-[var(--obs-ink)]/20",
         // Chamfered cards already use clip-path for their corners, so they fade instead.
         chamfer ? "obs-anim-fade" : "obs-anim-frame",
+        variant === "elevated" && "bg-[var(--obs-surface-elevated)] shadow-[0_12px_32px_-20px_rgb(0_0_0/0.4)]",
+        variant === "outline" && "bg-transparent",
+        variant === "interactive" && "obs-interactive-card motion-safe:hover:-translate-y-1 hover:bg-[var(--obs-surface-hover)]",
         grid && "obs-grid-bg",
         chamfer && "obs-chamfer-md",
         className

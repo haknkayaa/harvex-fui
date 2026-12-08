@@ -142,8 +142,8 @@ function OnThisPage({ toc, title, backToTop }: { toc: TocItem[]; title: string; 
 export function PageFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative mx-auto max-w-[1320px] border-x border-site-rail">
-      <span aria-hidden="true" className="absolute -left-[4.5px] top-0 h-2 w-2 -translate-y-1/2 rounded-full border border-site-node bg-site-bg" />
-      <span aria-hidden="true" className="absolute -right-[4.5px] top-0 h-2 w-2 -translate-y-1/2 rounded-full border border-site-node bg-site-bg" />
+      <span aria-hidden="true" className="absolute hidden sm:block -left-[4.5px] top-0 h-2 w-2 -translate-y-1/2 rounded-full border border-site-node bg-site-bg" />
+      <span aria-hidden="true" className="absolute hidden sm:block -right-[4.5px] top-0 h-2 w-2 -translate-y-1/2 rounded-full border border-site-node bg-site-bg" />
       {children}
     </div>
   );

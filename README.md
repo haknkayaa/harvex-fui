@@ -57,3 +57,16 @@ npm run geo:data             # regenerate geo datasets
 Use the header's System / Light / Dark selector. The selection persists across navigation and reloads; System follows the device preference. Interface controls, SVG graphics and canvas visualizations share the same semantic palette.
 
 When using the kit in another app, set `data-theme="light"` or `data-theme="dark"` on the root element and include the theme tokens from `src/app/globals.css`. `useObsidianTheme()` exposes `colorTheme` and `setColorTheme("system" | "light" | "dark")` inside `ObsidianThemeProvider`.
+
+## Everyday components and example previews
+
+The homepage prioritizes interactive buttons, forms, navigation, cards and feedback. `TacticalButton` adds `soft`, `loading`, `loadingLabel`, and `motion="press" | "sweep" | "lift"`; `TacticalInput` supports outline/filled/underline surfaces; cards support default/elevated/outline/interactive surfaces; tabs add a pill variant and arrow/Home/End keyboard navigation. Motion follows the existing FX and reduced-motion controls.
+
+The original three dashboard routes now demonstrate a workspace, access management and cloud resources with local search, filtering, record creation and CSV export. The laptop frames use screenshots of the actual examples in both themes. Refresh them after changing an example:
+
+```bash
+npm run dev -- -p 3141
+# In another terminal:
+npm run previews
+# Or: PREVIEW_BASE_URL=http://localhost:3000 npm run previews
+```

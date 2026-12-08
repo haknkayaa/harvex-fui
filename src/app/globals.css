@@ -676,3 +676,29 @@ body {
   :is(.obs-press, .obs-collapse) { transition: none !important; }
   .obs-press:active { transform: none; }
 }
+
+/* Everyday controls: short feedback, with the same global motion policy. */
+.obs-button-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, currentColor 50%, transparent 70%);
+  opacity: 0.1;
+  transform: translateX(-130%);
+  transition: transform 500ms var(--obs-ease-servo);
+}
+.obs-button-sweep:hover::after { transform: translateX(130%); }
+.obs-busy-indicator { animation: obs-spin-slow 850ms linear infinite; }
+.obs-interactive-card { transition: transform 220ms var(--obs-ease-servo), background-color 220ms, border-color 220ms; }
+[data-obs-motion="off"] :is(.obs-busy-indicator, .obs-button-sweep::after, .obs-interactive-card) { animation: none; transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .obs-busy-indicator { animation: none; }
+  .obs-button-sweep::after, .obs-interactive-card { transition: none; transform: none; }
+}
+
+.device-dark { display: none; }
+:root[data-theme="dark"] .device-light { display: none; }
+:root[data-theme="dark"] .device-dark { display: block; }
+
+[data-obs-motion="off"] .obs-press { transform: none !important; }

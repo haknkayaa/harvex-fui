@@ -27,6 +27,10 @@ export function generateStaticParams() {
 const slugsWithVariants = new Set([
   "button",
   "tabs",
+  "input",
+  "card",
+  "toast",
+  "accordion",
   "radial-reticle",
   "telemetry-meter",
   "line-chart",

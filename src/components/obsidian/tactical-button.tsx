@@ -5,15 +5,20 @@ import { cn } from "@/lib/utils";
 
 export interface TacticalButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "tactical" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "tactical" | "outline" | "ghost" | "danger" | "soft";
   size?: "sm" | "md" | "lg" | "icon";
   /** Optional 2-character tactical index code displayed in a side channel */
   code?: string;
+  /** Disables repeat actions and shows a reduced-motion-aware busy indicator. */
+  loading?: boolean;
+  loadingLabel?: string;
+  motion?: "press" | "sweep" | "lift";
   /** Apply 45-degree chamfered corner cut */
   chamfer?: boolean;
 }
 
 const variantStyles: Record<NonNullable<TacticalButtonProps["variant"]>, string> = {
+  soft: "border border-transparent bg-[var(--obs-accent)]/12 text-[var(--obs-accent)] hover:bg-[var(--obs-accent)]/22",
   primary:
     "bg-[var(--obs-text)] text-[var(--obs-bg)] border border-[var(--obs-text)] hover:bg-[var(--obs-text-muted)] active:bg-[var(--obs-text-dim)]",
   tactical:
@@ -43,6 +48,9 @@ export const TacticalButton = React.forwardRef<
       variant = "tactical",
       size = "md",
       code,
+      loading = false,
+      loadingLabel = "WORKING",
+      motion = "press",
       chamfer = false,
       children,
       disabled,
@@ -55,12 +63,15 @@ export const TacticalButton = React.forwardRef<
       <button
         ref={ref}
         type={type}
-        disabled={disabled}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
         className={cn(
           "group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] obs-press select-none cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--obs-bg)]",
           "disabled:pointer-events-none disabled:opacity-40",
           variantStyles[variant],
+          motion === "sweep" && "obs-button-sweep overflow-hidden",
+          motion === "lift" && "motion-safe:hover:-translate-y-0.5",
           sizeStyles[size],
           chamfer && "obs-chamfer-sm",
           className
@@ -92,7 +103,10 @@ export const TacticalButton = React.forwardRef<
             {code}
           </span>
         )}
-        <span className="inline-flex items-center gap-2">{children}</span>
+        <span className="relative inline-flex items-center gap-2">
+          {loading && <span aria-hidden="true" className="obs-busy-indicator h-3 w-3 rounded-full border border-current border-r-transparent" />}
+          {loading ? loadingLabel : children}
+        </span>
       </button>
     );
   }
