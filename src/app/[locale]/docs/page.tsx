@@ -1,14 +1,25 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { DocsShell } from "@/components/docs/docs-shell";
 import { CodeBlock } from "@/components/docs/code-block";
+import { DocHeader, DocSection, PagerLinks } from "@/components/docs/doc-header";
+import { ShowcaseCard } from "@/components/docs/showcase-card";
 import { getDict, isValidLocale, type Locale } from "@/lib/i18n";
-import { componentCatalog } from "@/lib/docs-catalog";
+import { getComponentBySlug } from "@/lib/docs-catalog";
 
 export function generateStaticParams() {
   return [{ locale: "tr" }, { locale: "en" }];
 }
+
+/** Live cards on the intro page; `wide` spans both columns. */
+const SHOWCASE: { slug: string; wide?: boolean }[] = [
+  { slug: "point-cloud", wide: true },
+  { slug: "radial-reticle" },
+  { slug: "switch" },
+  { slug: "progress", wide: true },
+  { slug: "slide-to-confirm" },
+  { slug: "badge" },
+  { slug: "line-chart", wide: true },
+];
 
 export default async function DocsIntroPage({
   params,
@@ -19,90 +30,75 @@ export default async function DocsIntroPage({
   if (!isValidLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
   const dict = getDict(locale);
+  const tr = locale === "tr";
 
   const toc = [
-    { id: "overview", label: dict.docs.overview },
     { id: "principles", label: dict.intro.principlesTitle },
     { id: "quick-install", label: dict.docs.installCli },
-    { id: "catalog", label: dict.intro.catalogTitle },
   ];
 
   return (
     <DocsShell locale={locale} toc={toc}>
-      <article className="max-w-3xl space-y-12">
-        <header id="overview" className="space-y-3">
-          <div className="text-sm text-zinc-500">{dict.sidebar.gettingStarted}</div>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
-            {dict.intro.title}
-          </h1>
-          <p className="text-base leading-relaxed text-zinc-600">{dict.intro.lead}</p>
-        </header>
+      <article className="max-w-[760px] space-y-14">
+        <div className="space-y-8">
+          <DocHeader
+            crumb={dict.sidebar.gettingStarted}
+            title={tr ? "Giriş" : "Introduction"}
+            lead={
+              tr
+                ? "React için sinematik taktik arayüz bileşenleri. Dosyayı kopyala, demoda gördüğünün aynısını al."
+                : "Cinematic tactical interface components for React. Copy the file, get exactly what you see in the demo."
+            }
+            next={{ href: `/${locale}/docs/installation`, title: dict.sidebar.installation }}
+            copyText={`# Obsidian FUI\n\n${dict.intro.lead}`}
+            labels={{ copyPage: tr ? "Sayfayı kopyala" : "Copy page", copied: dict.docs.copied, source: tr ? "Kaynak" : "Source" }}
+          />
+          <p className="text-[15px] leading-[1.75] text-site-subtle">{dict.intro.lead}</p>
+        </div>
 
-        <section id="principles" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.intro.principlesTitle}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {SHOWCASE.map(({ slug, wide }) => {
+            const c = getComponentBySlug(slug);
+            if (!c) return null;
+            return (
+              <ShowcaseCard
+                key={slug}
+                slug={slug}
+                wide={wide}
+                href={`/${locale}/docs/components/${slug}`}
+                title={c.name.replace("Tactical", "")}
+                summary={c.summary[locale]}
+              />
+            );
+          })}
+        </div>
+
+        <DocSection id="principles" title={dict.intro.principlesTitle}>
+          <ul className="space-y-3">
             {dict.intro.principles.map((p) => (
-              <div key={p.code} className="rounded-xl border border-zinc-200 p-4">
-                <h3 className="text-sm font-semibold text-zinc-900">{p.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{p.desc}</p>
-              </div>
+              <li key={p.code} className="flex gap-3 text-[15px] leading-[1.75]">
+                <span className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-site-fg" />
+                <span className="text-site-subtle">
+                  <span className="font-medium text-site-fg">{p.title}.</span> {p.desc}
+                </span>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </DocSection>
 
-        <section id="quick-install" className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.docs.installCli}</h2>
+        <DocSection id="quick-install" title={dict.docs.installCli}>
           <CodeBlock
             compact
             code="npx shadcn@latest add https://obsidian-fui.dev/r/obsidian-fui.json"
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           />
-        </section>
+        </DocSection>
 
-        <section id="catalog" className="space-y-3">
-          <div className="space-y-1">
-            <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.intro.catalogTitle}</h2>
-            <p className="text-sm text-zinc-600">{dict.intro.catalogDesc}</p>
-          </div>
-          <div className="overflow-x-auto rounded-xl border border-zinc-200">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 text-xs text-zinc-500">
-                  <th className="px-4 py-2.5 font-medium">{locale === "tr" ? "Bileşen" : "Component"}</th>
-                  <th className="px-4 py-2.5 font-medium">{locale === "tr" ? "Kategori" : "Category"}</th>
-                  <th className="px-4 py-2.5 font-medium">{locale === "tr" ? "Açıklama" : "Description"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-200">
-                {componentCatalog.map((comp) => (
-                  <tr key={comp.slug} className="transition-colors hover:bg-zinc-50">
-                    <td className="whitespace-nowrap px-4 py-2.5 font-medium text-zinc-900">
-                      <Link href={`/${locale}/docs/components/${comp.slug}`} className="underline-offset-4 hover:underline">
-                        {comp.name}
-                      </Link>
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-2.5 text-zinc-500">{dict.sidebar[comp.category]}</td>
-                    <td className="px-4 py-2.5 text-zinc-600">{comp.summary[locale]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <footer className="flex justify-end border-t border-zinc-200 pt-6">
-          <Link
-            href={`/${locale}/docs/installation`}
-            className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
-          >
-            <div className="text-right">
-              <div className="text-xs text-zinc-500">{dict.docs.next}</div>
-              <div className="text-sm font-medium text-zinc-900">{dict.sidebar.installation}</div>
-            </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400" />
-          </Link>
-        </footer>
+        <PagerLinks
+          next={{ href: `/${locale}/docs/installation`, title: dict.sidebar.installation }}
+          labels={{ previous: dict.docs.previous, next: dict.docs.next }}
+        />
       </article>
     </DocsShell>
   );

@@ -30,29 +30,29 @@ export default async function InstallationPage({
     <DocsShell locale={locale} toc={toc}>
       <article className="max-w-3xl space-y-12">
         <header className="space-y-3">
-          <div className="text-sm text-zinc-500">
+          <div className="text-sm text-site-subtle">
             {dict.install.eyebrow}
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
+          <h1 className="font-display text-[40px] leading-[1.1] tracking-[-0.01em] text-site-fg">
             {dict.install.title}
           </h1>
-          <p className="text-base leading-relaxed text-zinc-600">
+          <p className="text-base leading-relaxed text-site-subtle">
             {dict.install.lead}
           </p>
         </header>
 
         {/* Requirements */}
         <section id="requirements" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.install.reqTitle}
           </h2>
-          <ul className="divide-y divide-zinc-200 rounded-xl border border-zinc-200">
+          <ul className="divide-y divide-site-border rounded-2xl border border-site-border">
             {dict.install.reqs.map((req, idx) => (
               <li
                 key={req}
-                className="flex items-center gap-3 px-4 py-3 text-sm text-zinc-700"
+                className="flex items-center gap-3 px-4 py-3 text-sm text-site-fg"
               >
-                <span className="tabular-nums text-xs font-medium text-zinc-400">
+                <span className="tabular-nums text-xs font-medium text-site-faint">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span>{req}</span>
@@ -63,10 +63,10 @@ export default async function InstallationPage({
 
         {/* Shadcn CLI */}
         <section id="cli" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.install.cliTitle}
           </h2>
-          <p className="text-sm text-zinc-600">{dict.install.cliDesc}</p>
+          <p className="text-sm text-site-subtle">{dict.install.cliDesc}</p>
 
           <div className="space-y-3">
             <CodeBlock
@@ -86,10 +86,10 @@ export default async function InstallationPage({
 
         {/* Manual Setup */}
         <section id="manual" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.install.manualTitle}
           </h2>
-          <p className="text-sm leading-relaxed text-zinc-600">
+          <p className="text-sm leading-relaxed text-site-subtle">
             {dict.install.manualDesc}
           </p>
           <CodeBlock
@@ -113,10 +113,10 @@ export function cn(...inputs: ClassValue[]) {
 
         {/* AI Agents llms.txt */}
         <section id="llms" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.install.aiTitle}
           </h2>
-          <p className="text-sm leading-relaxed text-zinc-600">
+          <p className="text-sm leading-relaxed text-site-subtle">
             {dict.install.aiDesc}
           </p>
           <CodeBlock
@@ -128,17 +128,17 @@ export function cn(...inputs: ClassValue[]) {
         </section>
 
         {/* Pagination */}
-        <footer className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-6">
+        <footer className="flex items-center justify-between gap-4 border-t border-site-border pt-6">
           <Link
             href={`/${locale}/docs`}
-            className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
+            className="flex items-center gap-3 rounded-lg border border-site-border px-4 py-3 transition-colors hover:bg-site-muted"
           >
-            <ArrowLeft className="h-4 w-4 text-zinc-400" />
+            <ArrowLeft className="h-4 w-4 text-site-faint" />
             <div>
-              <div className="text-xs text-zinc-500">
+              <div className="text-xs text-site-subtle">
                 {dict.docs.previous}
               </div>
-              <div className="text-sm font-medium text-zinc-900">
+              <div className="text-sm font-medium text-site-fg">
                 {dict.sidebar.introduction}
               </div>
             </div>
@@ -146,17 +146,17 @@ export function cn(...inputs: ClassValue[]) {
 
           <Link
             href={`/${locale}/docs/design-tokens`}
-            className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
+            className="flex items-center gap-3 rounded-lg border border-site-border px-4 py-3 transition-colors hover:bg-site-muted"
           >
             <div className="text-right">
-              <div className="text-xs text-zinc-500">
+              <div className="text-xs text-site-subtle">
                 {dict.docs.next}
               </div>
-              <div className="text-sm font-medium text-zinc-900">
+              <div className="text-sm font-medium text-site-fg">
                 {dict.sidebar.designTokens}
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400" />
+            <ArrowRight className="h-4 w-4 text-site-faint" />
           </Link>
         </footer>
       </article>

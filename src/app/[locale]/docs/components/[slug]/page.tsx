@@ -1,15 +1,21 @@
-import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DocsShell } from "@/components/docs/docs-shell";
-import { CodeBlock } from "@/components/docs/code-block";
+import { CodeBlock, InstallCommand } from "@/components/docs/code-block";
 import { ComponentPreview, PreviewStage } from "@/components/docs/component-preview";
+import { DocHeader, DocSection, PagerLinks } from "@/components/docs/doc-header";
 import {
   ComponentDemo,
   ComponentVariantsDemo,
 } from "@/components/docs/component-demos";
 import { getDict, isValidLocale, type Locale } from "@/lib/i18n";
-import { componentCatalog, getComponentBySlug } from "@/lib/docs-catalog";
+import {
+  componentCatalog,
+  getComponentBySlug,
+  getComponentsByCategory,
+  type ComponentCategory,
+} from "@/lib/docs-catalog";
 
 export function generateStaticParams() {
   const locales: Locale[] = ["tr", "en"];
@@ -28,6 +34,22 @@ const slugsWithVariants = new Set([
   "progress",
 ]);
 
+const CATEGORY_ORDER: ComponentCategory[] = ["core", "form", "overlay", "hud", "charts"];
+
+/** Reads the generated registry item so install info always matches what ships. */
+function readRegistry(slug: string): { dependencies: string[]; files: string[] } | null {
+  try {
+    const raw = fs.readFileSync(path.join(process.cwd(), "public/r", `${slug}.json`), "utf8");
+    const json = JSON.parse(raw) as { dependencies?: string[]; files?: { path: string }[] };
+    return {
+      dependencies: json.dependencies ?? [],
+      files: (json.files ?? []).map((f) => f.path.split("/").pop() ?? f.path),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export default async function ComponentDocPage({
   params,
 }: {
@@ -41,134 +63,126 @@ export default async function ComponentDocPage({
   const comp = getComponentBySlug(slug);
   if (!comp) notFound();
 
-  const currentIdx = componentCatalog.findIndex((c) => c.slug === slug);
-  const prevComp = currentIdx > 0 ? componentCatalog[currentIdx - 1] : null;
-  const nextComp =
-    currentIdx < componentCatalog.length - 1
-      ? componentCatalog[currentIdx + 1]
-      : null;
+  // Prev/next follow the sidebar order.
+  const ordered = CATEGORY_ORDER.flatMap((c) => getComponentsByCategory(c));
+  const idx = ordered.findIndex((c) => c.slug === slug);
+  const prevComp = idx > 0 ? ordered[idx - 1] : null;
+  const nextComp = idx < ordered.length - 1 ? ordered[idx + 1] : null;
+  const prev = prevComp
+    ? { href: `/${locale}/docs/components/${prevComp.slug}`, title: prevComp.name }
+    : { href: `/${locale}/docs/design-tokens`, title: dict.sidebar.designTokens };
+  const next = nextComp ? { href: `/${locale}/docs/components/${nextComp.slug}`, title: nextComp.name } : undefined;
 
   const hasVariants = slugsWithVariants.has(slug);
+  const registry = readRegistry(slug);
+  const tr = locale === "tr";
 
   const toc = [
-    { id: "preview", label: dict.docs.preview },
-    { id: "install", label: dict.docs.installCli },
-    ...(hasVariants ? [{ id: "variants", label: dict.docs.variants }] : []),
-    { id: "api", label: dict.docs.apiRef },
+    { id: "install", label: tr ? "Kurulum" : "Installation" },
+    { id: "usage", label: tr ? "Kullanım" : "Usage" },
+    ...(hasVariants ? [{ id: "examples", label: tr ? "Örnekler" : "Examples" }] : []),
+    { id: "api", label: tr ? "API referansı" : "API reference" },
   ];
 
-  const categoryLabel = dict.sidebar[comp.category];
+  const copyText = `# ${comp.name}\n\n${comp.description[locale]}\n\n## ${tr ? "Kurulum" : "Installation"}\n\n\`\`\`bash\nnpx shadcn@latest add https://obsidian-fui.dev/r/${comp.slug}.json\n\`\`\`\n\n## ${tr ? "Kullanım" : "Usage"}\n\n\`\`\`tsx\n${comp.usageCode}\n\`\`\`\n`;
 
   return (
     <DocsShell locale={locale} toc={toc}>
-      <article className="max-w-3xl space-y-12">
-        <header className="space-y-3">
-          <div className="text-sm text-zinc-500">{categoryLabel}</div>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
-            {comp.name}
-          </h1>
-          <p className="text-base leading-relaxed text-zinc-600">{comp.description[locale]}</p>
-        </header>
+      <article className="max-w-[760px] space-y-14">
+        <div className="space-y-8">
+          <DocHeader
+            crumb={dict.sidebar[comp.category]}
+            title={comp.name}
+            lead={comp.summary[locale]}
+            prev={prev}
+            next={next}
+            copyText={copyText}
+            sourceHref={`/r/${comp.slug}.json`}
+            labels={{ copyPage: tr ? "Sayfayı kopyala" : "Copy page", copied: dict.docs.copied, source: tr ? "Kaynak" : "Source" }}
+          />
 
-        <section id="preview">
           <ComponentPreview
             code={comp.usageCode}
             codeLabel={`${comp.slug}.tsx`}
-            previewLabel={dict.docs.preview}
-            sourceLabel={dict.docs.code}
+            previewLabel={tr ? "Önizleme" : "Preview"}
+            sourceLabel={tr ? "Kod" : "Code"}
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           >
             <ComponentDemo slug={comp.slug} />
           </ComponentPreview>
-        </section>
 
-        <section id="install" className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.docs.installCli}</h2>
-          <CodeBlock
-            compact
-            code={`npx shadcn@latest add https://obsidian-fui.dev/r/${comp.slug}.json`}
+          <p className="text-[15px] leading-[1.75] text-site-subtle">{comp.description[locale]}</p>
+        </div>
+
+        <DocSection id="install" title={tr ? "Kurulum" : "Installation"}>
+          <InstallCommand
+            url={`https://obsidian-fui.dev/r/${comp.slug}.json`}
             copyLabel={dict.docs.copy}
             copiedLabel={dict.docs.copied}
           />
-        </section>
+          {registry && (
+            <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-site-subtle">
+              <span className="mr-1">{tr ? "Bağımlılıklar" : "Dependencies"}</span>
+              {registry.dependencies.map((d) => (
+                <span key={d} className="rounded-md border border-site-border bg-site-surface px-1.5 py-0.5 font-site-mono text-[11px] text-site-fg">
+                  {d}
+                </span>
+              ))}
+              <span className="ml-2 mr-1">{tr ? "Dosyalar" : "Files"}</span>
+              {registry.files.map((f) => (
+                <span key={f} className="rounded-md bg-site-muted px-1.5 py-0.5 font-site-mono text-[11px] text-site-subtle">
+                  {f}
+                </span>
+              ))}
+            </div>
+          )}
+        </DocSection>
+
+        <DocSection id="usage" title={tr ? "Kullanım" : "Usage"}>
+          <CodeBlock code={comp.usageCode} label="app.tsx" copyLabel={dict.docs.copy} copiedLabel={dict.docs.copied} />
+        </DocSection>
 
         {hasVariants && (
-          <section id="variants" className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.docs.variants}</h2>
-            <PreviewStage className="block min-h-0 p-6 sm:p-6">
-              <ComponentVariantsDemo slug={comp.slug} />
-            </PreviewStage>
-          </section>
+          <DocSection id="examples" title={tr ? "Örnekler" : "Examples"}>
+            <div className="overflow-hidden rounded-2xl border border-site-border">
+              <PreviewStage className="block min-h-0 p-5 sm:p-6">
+                <ComponentVariantsDemo slug={comp.slug} />
+              </PreviewStage>
+            </div>
+          </DocSection>
         )}
 
-        <section id="api" className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{dict.docs.apiRef}</h2>
-          <div className="overflow-x-auto rounded-xl border border-zinc-200">
-            <table className="w-full border-collapse text-left text-sm">
+        <DocSection id="api" title={tr ? "API referansı" : "API reference"}>
+          <div className="overflow-x-auto rounded-xl border border-site-border bg-site-surface">
+            <table className="w-full border-collapse text-left text-[13px]">
               <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-500">
-                  <th className="px-4 py-2.5 font-medium">{dict.docs.propCol}</th>
-                  <th className="px-4 py-2.5 font-medium">{dict.docs.typeCol}</th>
-                  <th className="px-4 py-2.5 font-medium">{dict.docs.defaultCol}</th>
-                  <th className="px-4 py-2.5 font-medium">{dict.docs.descCol}</th>
+                <tr className="border-b border-site-border text-[12px] text-site-subtle">
+                  <th className="px-4 py-2.5 font-medium">Prop</th>
+                  <th className="px-4 py-2.5 font-medium">{tr ? "Tür" : "Type"}</th>
+                  <th className="px-4 py-2.5 font-medium">{tr ? "Varsayılan" : "Default"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody>
                 {comp.props.map((prop) => (
-                  <tr key={prop.name}>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-[13px] font-medium text-zinc-900">
-                      {prop.name}
+                  <tr key={prop.name} className="border-b border-site-border align-top last:border-b-0">
+                    <td className="px-4 py-3">
+                      <div className="font-site-mono text-[12.5px] text-site-fg">{prop.name}</div>
+                      <div className="mt-1 text-[13px] leading-relaxed text-site-subtle">{prop.description[locale]}</div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[12px] text-zinc-600">{prop.type}</td>
-                    <td className="whitespace-nowrap px-4 py-3 font-mono text-[12px] text-zinc-500">
+                    <td className="px-4 py-3 font-site-mono text-[12px] text-tok-tag">{prop.type}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-site-mono text-[12px] text-site-subtle">
                       {prop.defaultValue}
                     </td>
-                    <td className="px-4 py-3 text-zinc-600">{prop.description[locale]}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </section>
+        </DocSection>
 
-        <footer className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-6">
-          {prevComp ? (
-            <PagerLink href={`/${locale}/docs/components/${prevComp.slug}`} label={dict.docs.previous} title={prevComp.name} dir="prev" />
-          ) : (
-            <PagerLink href={`/${locale}/docs/design-tokens`} label={dict.docs.previous} title={dict.sidebar.designTokens} dir="prev" />
-          )}
-          {nextComp && (
-            <PagerLink href={`/${locale}/docs/components/${nextComp.slug}`} label={dict.docs.next} title={nextComp.name} dir="next" />
-          )}
-        </footer>
+        <PagerLinks prev={prev} next={next} labels={{ previous: dict.docs.previous, next: dict.docs.next }} />
       </article>
     </DocsShell>
-  );
-}
-
-function PagerLink({
-  href,
-  label,
-  title,
-  dir,
-}: {
-  href: string;
-  label: string;
-  title: string;
-  dir: "prev" | "next";
-}) {
-  return (
-    <Link
-      href={href}
-      className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
-    >
-      {dir === "prev" && <ArrowLeft className="h-4 w-4 text-zinc-400" />}
-      <div className={dir === "next" ? "text-right" : undefined}>
-        <div className="text-xs text-zinc-500">{label}</div>
-        <div className="text-sm font-medium text-zinc-900">{title}</div>
-      </div>
-      {dir === "next" && <ArrowRight className="h-4 w-4 text-zinc-400" />}
-    </Link>
   );
 }

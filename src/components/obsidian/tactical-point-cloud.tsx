@@ -309,7 +309,7 @@ export function TacticalPointCloud({
         let alpha = 0.18 + depth * 0.62;
         if (scanning) {
           const dist = y - planeY;
-          if (dist < -0.02) alpha *= 0.08; // not yet acquired
+          if (dist < -0.02) alpha *= 0.22; // not yet acquired: faint ghost
           else if (dist < 0.06) alpha = 1; // on the plane
         }
         const size = persp > 1.05 ? 2 : 1.4;

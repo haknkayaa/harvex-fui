@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { isValidLocale, type Locale } from "@/lib/i18n";
 import { dashboardExamples, getDashboardBySlug } from "@/lib/dashboard-examples";
 import { SiteHeader } from "@/components/docs/site-header";
+import { PageFrame } from "@/components/docs/docs-shell";
 import { DashboardBySlug } from "@/components/examples/dashboards";
 
 export function generateStaticParams() {
@@ -26,24 +27,25 @@ export default async function DashboardExamplePage({
   const next = dashboardExamples[(idx + 1) % dashboardExamples.length];
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900">
+    <div className="min-h-screen bg-site-bg text-site-fg">
       <SiteHeader locale={locale} />
+      <PageFrame>
       <main className="mx-auto max-w-[1480px] space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
             <Link
               href={`/${locale}/examples`}
-              className="inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+              className="inline-flex items-center gap-1.5 text-sm text-site-subtle transition-colors hover:text-site-fg"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {locale === "tr" ? "Tüm örnekler" : "All examples"}
             </Link>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{dash.title[locale]}</h1>
-            <p className="max-w-2xl text-sm text-zinc-600">{dash.summary[locale]}</p>
+            <h1 className="font-display text-[32px] leading-[1.1]">{dash.title[locale]}</h1>
+            <p className="max-w-2xl text-sm text-site-subtle">{dash.summary[locale]}</p>
           </div>
           <Link
             href={`/${locale}/examples/${next.slug}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-site-border px-3 py-2 text-sm font-medium text-site-fg transition-colors hover:bg-site-muted"
           >
             {next.title[locale]}
             <ArrowRight className="h-3.5 w-3.5" />
@@ -54,10 +56,11 @@ export default async function DashboardExamplePage({
           <DashboardBySlug slug={slug} />
         </div>
 
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-site-subtle">
           {locale === "tr" ? "Tüm değerler örnek veridir." : "All values are sample data."}
         </p>
       </main>
+      </PageFrame>
     </div>
   );
 }

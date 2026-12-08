@@ -1,6 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Documentation site chrome (neutral; never used inside .obs-stage) */
+  --font-site: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-site-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Cal Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --color-site-bg: #fbfbfc;
+  --color-site-fg: #0b0b0c;
+  --color-site-muted: #f3f3f5;
+  --color-site-subtle: #66666e;
+  --color-site-faint: #6e6e75;
+  --color-site-border: #00000014;
+  --color-site-border-strong: #00000024;
+  --color-site-code: #f6f6f7;
+  --color-site-surface: #ffffff;
+  --color-site-rail: #0a142813;
+  --color-site-node: #0a142833;
+  --color-site-new: #007044;
+  --color-site-improved: #1b5bcc;
+  --color-site-ring: #2788f5;
+  --color-tok-keyword: #b4237e;
+  --color-tok-string: #0a7d55;
+  --color-tok-tag: #2463d6;
+  --color-tok-attr: #8a4f00;
+  --color-tok-comment: #707078;
+
   --font-sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -57,8 +81,8 @@
 /* ------------------------------------------------------------------------ */
 
 html {
-  background-color: #ffffff;
-  color: #18181b;
+  background-color: #fbfbfc;
+  color: #0b0b0c;
   color-scheme: light;
   scroll-behavior: smooth;
 }
@@ -70,7 +94,10 @@ body {
 }
 
 .site {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-site);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
 }
 
 /* Themed island: everything inside renders with the Obsidian look. */

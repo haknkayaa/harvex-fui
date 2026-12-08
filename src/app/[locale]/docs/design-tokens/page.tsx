@@ -48,13 +48,13 @@ export default async function DesignTokensPage({
     <DocsShell locale={locale} toc={toc}>
       <article className="max-w-3xl space-y-12">
         <header className="space-y-3">
-          <div className="text-sm text-zinc-500">
+          <div className="text-sm text-site-subtle">
             {dict.tokens.eyebrow}
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
+          <h1 className="font-display text-[40px] leading-[1.1] tracking-[-0.01em] text-site-fg">
             {dict.tokens.title}
           </h1>
-          <p className="text-base leading-relaxed text-zinc-600">
+          <p className="text-base leading-relaxed text-site-subtle">
             {dict.tokens.lead}
           </p>
         </header>
@@ -69,7 +69,7 @@ export default async function DesignTokensPage({
 
         {/* Palette */}
         <section id="palette" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.tokens.paletteTitle}
           </h2>
           <PreviewStage className="block min-h-0 p-4 sm:p-4">
@@ -104,7 +104,7 @@ export default async function DesignTokensPage({
 
         {/* Typography */}
         <section id="typography" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.tokens.typographyTitle}
           </h2>
           <PreviewStage className="block min-h-0 p-4 sm:p-4">
@@ -139,7 +139,7 @@ export default async function DesignTokensPage({
 
         {/* Geometry */}
         <section id="geometry" className="space-y-4">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
+          <h2 className="font-display text-[24px] leading-tight text-site-fg">
             {dict.tokens.geometryTitle}
           </h2>
           <PreviewStage className="block min-h-0 p-4 sm:p-4">
@@ -165,17 +165,17 @@ export default async function DesignTokensPage({
         </section>
 
         {/* Pagination */}
-        <footer className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-6">
+        <footer className="flex items-center justify-between gap-4 border-t border-site-border pt-6">
           <Link
             href={`/${locale}/docs/installation`}
-            className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
+            className="flex items-center gap-3 rounded-lg border border-site-border px-4 py-3 transition-colors hover:bg-site-muted"
           >
-            <ArrowLeft className="h-4 w-4 text-zinc-400" />
+            <ArrowLeft className="h-4 w-4 text-site-faint" />
             <div>
-              <div className="text-xs text-zinc-500">
+              <div className="text-xs text-site-subtle">
                 {dict.docs.previous}
               </div>
-              <div className="text-sm font-medium text-zinc-900">
+              <div className="text-sm font-medium text-site-fg">
                 {dict.sidebar.installation}
               </div>
             </div>
@@ -183,17 +183,17 @@ export default async function DesignTokensPage({
 
           <Link
             href={`/${locale}/docs/components/button`}
-            className="flex items-center gap-3 rounded-lg border border-zinc-200 px-4 py-3 transition-colors hover:bg-zinc-50"
+            className="flex items-center gap-3 rounded-lg border border-site-border px-4 py-3 transition-colors hover:bg-site-muted"
           >
             <div className="text-right">
-              <div className="text-xs text-zinc-500">
+              <div className="text-xs text-site-subtle">
                 {dict.docs.next}
               </div>
-              <div className="text-sm font-medium text-zinc-900">
+              <div className="text-sm font-medium text-site-fg">
                 TacticalButton
               </div>
             </div>
-            <ArrowRight className="h-4 w-4 text-zinc-400" />
+            <ArrowRight className="h-4 w-4 text-site-faint" />
           </Link>
         </footer>
       </article>

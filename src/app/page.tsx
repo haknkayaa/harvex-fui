@@ -6,36 +6,38 @@ import { dashboardExamples } from "@/lib/dashboard-examples";
 import { LandingConsole } from "@/components/docs/landing-console";
 import { CodeBlock } from "@/components/docs/code-block";
 import { SiteHeader } from "@/components/docs/site-header";
+import { PageFrame } from "@/components/docs/docs-shell";
 
 export default function HomePage() {
   const dict = getDict("tr");
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900">
+    <div className="min-h-screen bg-site-bg text-site-fg">
       <SiteHeader locale="tr" />
+      <PageFrame>
 
       {/* Hero — neutral site typography; the themed product sits below */}
       <section className="mx-auto max-w-[1360px] px-4 pb-10 pt-16 sm:px-6 lg:pt-24">
         <div className="max-w-3xl space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1 text-xs font-medium text-zinc-600">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-site-border px-3 py-1 text-xs font-medium text-site-subtle">
+            <span className="h-1.5 w-1.5 rounded-full bg-site-new" />
             {componentCatalog.length} bileşen · React 19 · Tailwind CSS v4
           </span>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+          <h1 className="font-display text-5xl leading-[1.05] tracking-[-0.015em] sm:text-6xl lg:text-7xl">
             {dict.hero.title}
           </h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-600">{dict.hero.subtitle}</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-site-subtle">{dict.hero.subtitle}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/tr/docs"
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-700"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-site-fg px-4 text-sm font-medium text-site-bg transition-opacity hover:opacity-85"
             >
               {dict.hero.primaryCta}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/tr/docs/components/button"
-              className="inline-flex h-10 items-center rounded-lg border border-zinc-200 px-4 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50"
+              className="inline-flex h-10 items-center rounded-lg border border-site-border px-4 text-sm font-medium text-site-fg transition-colors hover:bg-site-muted"
             >
               {dict.hero.secondaryCta}
             </Link>
@@ -61,8 +63,8 @@ export default function HomePage() {
       {/* Examples */}
       <section className="mx-auto max-w-[1360px] px-4 pt-20 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight">Dashboard örnekleri</h2>
-          <Link href="/tr/examples" className="text-sm font-medium text-zinc-600 hover:text-zinc-900">
+          <h2 className="font-display text-[28px] leading-tight">Dashboard örnekleri</h2>
+          <Link href="/tr/examples" className="text-sm font-medium text-site-subtle hover:text-site-fg">
             Tümünü gör →
           </Link>
         </div>
@@ -71,10 +73,10 @@ export default function HomePage() {
             <Link
               key={d.slug}
               href={`/tr/examples/${d.slug}`}
-              className="rounded-xl border border-zinc-200 p-5 transition-colors hover:bg-zinc-50"
+              className="rounded-2xl border border-site-border p-5 transition-colors hover:bg-site-muted"
             >
               <div className="text-base font-semibold">{d.title.tr}</div>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{d.summary.tr}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-site-subtle">{d.summary.tr}</p>
             </Link>
           ))}
         </div>
@@ -83,8 +85,8 @@ export default function HomePage() {
       {/* Component index */}
       <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight">{dict.docs.allComponents}</h2>
-          <Link href="/tr/docs" className="text-sm font-medium text-zinc-600 hover:text-zinc-900">
+          <h2 className="font-display text-[28px] leading-tight">{dict.docs.allComponents}</h2>
+          <Link href="/tr/docs" className="text-sm font-medium text-site-subtle hover:text-site-fg">
             {dict.docs.exploreDocs} →
           </Link>
         </div>
@@ -93,25 +95,26 @@ export default function HomePage() {
             <Link
               key={comp.slug}
               href={`/tr/docs/components/${comp.slug}`}
-              className="rounded-xl border border-zinc-200 p-4 transition-colors hover:bg-zinc-50"
+              className="rounded-2xl border border-site-border p-4 transition-colors hover:bg-site-muted"
             >
               <div className="text-sm font-semibold">{comp.name}</div>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-600">{comp.summary.tr}</p>
+              <p className="mt-1 text-sm leading-relaxed text-site-subtle">{comp.summary.tr}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      <footer className="border-t border-zinc-200">
-        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-zinc-500 sm:flex-row sm:px-6">
+      <footer className="border-t border-site-border">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-site-subtle sm:flex-row sm:px-6">
           <span>Obsidian UI</span>
           <div className="flex items-center gap-4">
-            <Link href="/tr/docs" className="hover:text-zinc-900">Türkçe</Link>
-            <Link href="/en/docs" className="hover:text-zinc-900">English</Link>
-            <a href="/llms.txt" className="hover:text-zinc-900">llms.txt</a>
+            <Link href="/tr/docs" className="hover:text-site-fg">Türkçe</Link>
+            <Link href="/en/docs" className="hover:text-site-fg">English</Link>
+            <a href="/llms.txt" className="hover:text-site-fg">llms.txt</a>
           </div>
         </div>
       </footer>
+      </PageFrame>
     </div>
   );
 }
