@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useInView } from "@/components/obsidian/motion";
 import { ACCENT_PRESETS } from "@/components/obsidian";
 import { ATLAS_CATEGORIES, atlasByCategory, defaults, getAtlasEntry, type AtlasCommon, type AtlasEntry, type ParamValues } from "@/lib/atlas";
 import { CodeBlock, InstallCommand } from "@/components/docs/code-block";
@@ -16,13 +17,14 @@ const REGISTRY = "https://harvex-fui.vercel.app/r";
 /* -------------------------------------------------------------------------- */
 
 function SheetTile({ entry, locale, common }: { entry: AtlasEntry; locale: Locale; common: Omit<AtlasCommon, "size"> }) {
+  const [ref, inView] = useInView<HTMLDivElement>();
   const size = entry.wide ? 520 : 250;
   return (
     <Link
       href={`/${locale}/atlas/${entry.slug}`}
       className={cn("group relative flex flex-col justify-between border-b border-r border-[var(--obs-ink)]/[0.07] p-3 transition-colors hover:bg-[var(--obs-ink)]/[0.025]", entry.wide && "sm:col-span-2")}
     >
-      <div className="pointer-events-none flex min-h-[220px] items-center justify-center overflow-hidden">{entry.render(defaults(entry), { ...common, size })}</div>
+      <div ref={ref} className="pointer-events-none flex min-h-[220px] items-center justify-center overflow-hidden">{entry.render(defaults(entry), { ...common, size, animate: common.animate && inView })}</div>
       <div className="flex items-baseline justify-between gap-3 pt-2 font-mono text-[10.5px] tracking-[0.04em]">
         <span className="truncate text-[var(--obs-text)] group-hover:text-[var(--obs-ink)]">{entry.name}</span>
         <span className="shrink-0 text-[var(--obs-text-dim)]">{entry.slug}</span>
@@ -34,7 +36,7 @@ function SheetTile({ entry, locale, common }: { entry: AtlasEntry; locale: Local
 /** High-density browse view: every atlas entry on one dark canvas. */
 export function AtlasContactSheet({ locale }: { locale: Locale }) {
   const [mono, setMono] = React.useState(false);
-  const [animate, setAnimate] = React.useState(false);
+  const [animate, setAnimate] = React.useState(true);
   const groups = atlasByCategory();
   const common = { monochrome: mono, strokeScale: 1, animate };
   return (

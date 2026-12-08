@@ -8,6 +8,8 @@ export interface DashboardExample {
 }
 
 export const dashboardExamples: DashboardExample[] = [
+  { slug: "orbital-observatory", code: "SHW-06", title: { tr: "Yörüngesel Haberleşme", en: "Orbital Link Observatory" }, summary: { tr: "Gerçek koordinatlarla uydu haberleşme ağı, istasyon seçimi ve canlı örnek spektrum.", en: "Geographic communications links, station selection and a live simulated spectrum." }, uses: ["GeographicGlobe", "DiagnosticRings", "CircularSpectrum", "SpectrumAnalyzer", "AntennaIcon"] },
+  { slug: "sensor-fusion", code: "SHW-07", title: { tr: "Sensör Füzyon İstasyonu", en: "Sensor Fusion Station" }, summary: { tr: "Katmanlı HUD, nokta bulutu dönüşümleri, sinyal kazancı ve canlı dalga formları.", en: "Layered HUD, morphing particle clouds, signal gain and live waveform controls." }, uses: ["ParticleMorph", "Graphic", "ScanSweep", "Oscilloscope", "SpectrumAnalyzer", "RadarIcon"] },
   {
     slug: "ops-center",
     code: "DSH-01",

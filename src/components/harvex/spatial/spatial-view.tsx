@@ -93,11 +93,14 @@ export function SpatialView({
     last: 0,
   });
 
+  const requestDraw = React.useRef<() => void>(() => {});
+  const invalidate = React.useCallback(() => { st.current.dirty = true; requestDraw.current(); }, []);
+
   // Projection can change without resetting the orbit.
   React.useEffect(() => {
     st.current.cam.projection = projection;
-    st.current.dirty = true;
-  }, [projection]);
+    invalidate();
+  }, [projection, invalidate]);
 
   /* --- Size, DPR, palette ------------------------------------------------- */
   React.useEffect(() => {
@@ -116,12 +119,12 @@ export function SpatialView({
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${height}px`;
-      s.dirty = true;
+      invalidate();
     };
     resize();
     const readPalette = () => {
       s.palette = resolvePalette(wrap, { accent, monochrome });
-      s.dirty = true;
+      invalidate();
     };
     readPalette();
     const ro = new ResizeObserver(resize);
@@ -132,15 +135,15 @@ export function SpatialView({
       ro.disconnect();
       mo.disconnect();
     };
-  }, [height, wrapRef, accent, monochrome]);
+  }, [height, wrapRef, accent, monochrome, invalidate]);
 
   /* --- Static frame for a new scene when motion is off -------------------- */
   React.useEffect(() => {
     const s = st.current;
     if (!motion) scene.update?.(scene.staticTime ?? 0, 0);
     else scene.update?.(s.t, 0);
-    s.dirty = true;
-  }, [scene, motion]);
+    invalidate();
+  }, [scene, motion, invalidate]);
 
   /* --- Render loop -------------------------------------------------------- */
   React.useEffect(() => {
@@ -163,12 +166,16 @@ export function SpatialView({
       }
     };
 
+    const running = () => motion && inView && !document.hidden && (Boolean(scene.update) || autoRotate !== 0);
+    const schedule = () => {
+      if (alive && !raf && !document.hidden) raf = requestAnimationFrame(frame);
+    };
     const frame = (now: number) => {
-      if (!alive) return;
+      raf = 0;
+      if (!alive || document.hidden) return;
       const dt = s.last ? Math.min(64, now - s.last) : 16;
       s.last = now;
-      const running = motion && inView && !document.hidden;
-      if (running) {
+      if (running()) {
         if (scene.update) {
           s.t += dt;
           scene.update(s.t, dt);
@@ -183,13 +190,23 @@ export function SpatialView({
         draw();
         s.dirty = false;
       }
-      raf = requestAnimationFrame(frame);
+      if (running()) schedule();
+      else s.last = 0;
     };
+    requestDraw.current = schedule;
+    const visibility = () => {
+      s.last = 0;
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else { s.dirty = true; schedule(); }
+    };
+    document.addEventListener("visibilitychange", visibility);
     s.last = 0;
     s.dirty = true;
-    raf = requestAnimationFrame(frame);
+    schedule();
     return () => {
       alive = false;
+      requestDraw.current = () => {};
+      document.removeEventListener("visibilitychange", visibility);
       cancelAnimationFrame(raf);
     };
   }, [scene, motion, inView, autoRotate, pointSize, depthAttenuation, maxPoints]);
@@ -203,11 +220,11 @@ export function SpatialView({
       e.preventDefault();
       const s = st.current;
       s.cam.zoom = Math.max(0.4, Math.min(4, s.cam.zoom * Math.exp(-e.deltaY * 0.0015)));
-      s.dirty = true;
+      invalidate();
     };
     wrap.addEventListener("wheel", onWheel, { passive: false });
     return () => wrap.removeEventListener("wheel", onWheel);
-  }, [interactive, wrapRef]);
+  }, [interactive, wrapRef, invalidate]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (!interactive) return;
@@ -224,7 +241,7 @@ export function SpatialView({
     if (e.pointerType !== "touch") s.cam.pitch = Math.max(-1.45, Math.min(1.45, s.cam.pitch + (e.clientY - s.lastY) * 0.006));
     s.lastX = e.clientX;
     s.lastY = e.clientY;
-    s.dirty = true;
+    invalidate();
   };
   const endDrag = () => {
     st.current.dragging = false;
@@ -242,7 +259,7 @@ export function SpatialView({
     else if (e.key === "0") Object.assign(s.cam, DEFAULT_CAMERA, camera, { projection });
     else return;
     e.preventDefault();
-    s.dirty = true;
+    invalidate();
   };
 
   return (

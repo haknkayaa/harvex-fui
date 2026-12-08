@@ -69,6 +69,7 @@ export function SiteHeader({
     { href: `/${locale}/docs`, label: dict.nav.docs, active: pathname.includes("/docs") && !isComponents && !isTokens && !isAtlas },
     { href: `/${locale}/docs/components`, label: dict.nav.components, active: isComponents },
     { href: `/${locale}/atlas`, label: "Atlas", active: isAtlas },
+    { href: `/${locale}/icons`, label: locale === "tr" ? "İkonlar" : "Icons", active: pathname.includes("/icons") },
     { href: `/${locale}/examples`, label: locale === "tr" ? "Örnekler" : "Examples", active: isExamples },
     { href: `/${locale}/docs/design-tokens`, label: dict.nav.tokens, active: isTokens },
   ];

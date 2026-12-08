@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useCountUp, useMountCountUp } from "../../obsidian/motion";
+import { useCountUp, useAnimatedNumber } from "../../obsidian/motion";
 import { sectorPath } from "./math";
 import { tone, useDefId, useGraphic, useStroke, type Tone, type Weight } from "./graphic";
 
@@ -17,10 +17,7 @@ export type RevealMode = "fade" | "sweep" | "rise" | "draw";
 /** Value interpolation. `fromZero` counts up from 0 once on mount. */
 export function useTween(value: number, { duration = 700, fromZero = true } = {}) {
   const { animate } = useGraphic();
-  const mount = useMountCountUp(value, duration);
-  const follow = useCountUp(value, duration);
-  if (!animate) return value;
-  return fromZero ? mount : follow;
+  return useAnimatedNumber(value, duration, { enabled: animate, fromZero });
 }
 
 /** Interpolated angle, taking the short way round. */
@@ -31,7 +28,8 @@ export function useAngleTween(deg: number, duration = 600) {
   const diff = ((((deg - prev) % 360) + 540) % 360) - 180;
   target = prev + diff;
   ref.current = target;
-  return useCountUp(target, duration);
+  const { animate } = useGraphic();
+  return useCountUp(target, duration, animate);
 }
 
 /**

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ShowcaseThumbnail } from "@/components/examples/showcase-next";
 
 /** CSS device frame: the product remains a real, readable screenshot. */
 export function MacbookPreview({ slug, title, priority = false }: { slug: string; title: string; priority?: boolean }) {
@@ -6,8 +7,10 @@ export function MacbookPreview({ slug, title, priority = false }: { slug: string
     <div className="relative mx-auto w-[94%] rounded-t-[clamp(12px,2vw,24px)] rounded-b-lg border border-[#555b65] bg-[#17191e] p-[1.3%] pb-[2%] shadow-[0_24px_60px_-28px_rgb(0_0_0/0.5)]">
       <div className="pointer-events-none absolute left-1/2 top-[1.25%] z-10 flex h-[2.6%] w-[13%] -translate-x-1/2 items-center justify-center rounded-b-md bg-[#17191e]"><span className="h-1 w-1 rounded-full bg-[#2c3440] ring-1 ring-black/40" /></div>
       <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] bg-[var(--obs-bg)]">
+        {slug === "orbital-observatory" || slug === "sensor-fusion" ? <ShowcaseThumbnail slug={slug}/> : <>
         <Image src={`/previews/${slug}-light.png`} alt={`${title} — açık tema önizlemesi`} width={1440} height={900} priority={priority} className="device-light h-full w-full object-cover object-top" sizes="(max-width: 768px) 94vw, 60vw" />
         <Image src={`/previews/${slug}-dark.png`} alt={`${title} — koyu tema önizlemesi`} width={1440} height={900} priority={priority} className="device-dark h-full w-full object-cover object-top" sizes="(max-width: 768px) 94vw, 60vw" />
+        </>}
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[0.5%] text-center text-[clamp(3px,0.5vw,7px)] tracking-[0.2em] text-[#81858d]">HARVEX / STUDIO</div>
     </div>

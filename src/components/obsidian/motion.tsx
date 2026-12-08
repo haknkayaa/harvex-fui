@@ -7,24 +7,30 @@ import * as React from "react";
  * the kit's motion toggle (`<html data-obs-motion="off">`) is off.
  * One policy for CSS and JS animation alike.
  */
-export function useObsReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-
-  React.useEffect(() => {
+const motionListeners = new Set<() => void>();
+let stopMotionWatch: (() => void) | undefined;
+function motionSnapshot() {
+  return typeof window !== "undefined" &&
+    (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.obsMotion === "off");
+}
+function subscribeMotion(listener: () => void) {
+  motionListeners.add(listener);
+  if (!stopMotionWatch) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const read = () =>
-      setReduced(mq.matches || document.documentElement.dataset.obsMotion === "off");
-    read();
-    mq.addEventListener("change", read);
-    const mo = new MutationObserver(read);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-obs-motion"] });
-    return () => {
-      mq.removeEventListener("change", read);
-      mo.disconnect();
-    };
-  }, []);
-
-  return reduced;
+    const notify = () => motionListeners.forEach((fn) => fn());
+    mq.addEventListener("change", notify);
+    const observer = new MutationObserver(notify);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-obs-motion"] });
+    stopMotionWatch = () => { mq.removeEventListener("change", notify); observer.disconnect(); };
+  }
+  return () => {
+    motionListeners.delete(listener);
+    if (!motionListeners.size) { stopMotionWatch?.(); stopMotionWatch = undefined; }
+  };
+}
+export function useObsReducedMotion() {
+  return React.useSyncExternalStore(subscribeMotion, motionSnapshot, () => false);
 }
 
 /** Tracks whether an element is on screen (used to pause ambient work offscreen). */
@@ -50,44 +56,40 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
  * Interpolates a number toward `target`. Interruptible: a new target starts
  * from the currently displayed value. Snaps instantly under reduced motion.
  */
-export function useCountUp(target: number, duration = 240) {
+export function useAnimatedNumber(target: number, duration = 240, { enabled = true, fromZero = false } = {}) {
   const reduced = useObsReducedMotion();
-  const [display, setDisplay] = React.useState(target);
-  const fromRef = React.useRef(target);
-  const displayRef = React.useRef(target);
-
+  const active = enabled && !reduced;
+  const [display, setDisplay] = React.useState(() => fromZero && enabled ? 0 : target);
+  const current = React.useRef(display);
   React.useEffect(() => {
-    if (reduced || !Number.isFinite(target)) {
-      displayRef.current = target;
+    if (!active || duration <= 0 || !Number.isFinite(target) || !Number.isFinite(current.current) || Object.is(current.current, target)) {
+      current.current = target;
       setDisplay(target);
       return;
     }
-    fromRef.current = displayRef.current;
+    const from = current.current;
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      // rAF timestamps can precede `start`; clamp so easing never extrapolates.
-      const t = duration > 0 ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
-      const v = fromRef.current + (target - fromRef.current) * easeOut(t);
-      displayRef.current = v;
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      const v = t === 1 ? target : from + (target - from) * easeOut(t);
+      current.current = v;
       setDisplay(v);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, duration, reduced]);
-
-  return display;
+  }, [target, duration, active]);
+  return active ? display : target;
 }
 
-/**
- * Counts up from zero once on mount (for headline readouts), then follows
- * the value with short interpolations.
- */
-export function useMountCountUp(target: number, duration = 600) {
-  const [started, setStarted] = React.useState(false);
-  React.useEffect(() => setStarted(true), []);
-  return useCountUp(started ? target : 0, started ? duration : 0);
+export function useCountUp(target: number, duration = 240, enabled = true) {
+  return useAnimatedNumber(target, duration, { enabled });
+}
+
+/** Counts from zero once, then interpolates value changes. */
+export function useMountCountUp(target: number, duration = 600, enabled = true) {
+  return useAnimatedNumber(target, duration, { enabled, fromZero: true });
 }
 
 /**

@@ -2,9 +2,9 @@ import { chromium } from "@playwright/test";
 import fs from "node:fs/promises";
 
 const base = process.env.PREVIEW_BASE_URL ?? "http://localhost:3141";
-const slugs = ["ops-center", "threat-intel", "fleet-telemetry", "scientific-analysis", "network-operations", "embedded-diagnostics", "engineering-console", "spatial-exploration"];
+const slugs = process.env.PREVIEW_SLUGS?.split(",") ?? ["orbital-observatory", "sensor-fusion", "ops-center", "threat-intel", "fleet-telemetry", "scientific-analysis", "network-operations", "embedded-diagnostics", "engineering-console", "spatial-exploration"];
 await fs.mkdir("public/previews", { recursive: true });
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
 try {
   for (const theme of ["light", "dark"]) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
@@ -15,7 +15,7 @@ try {
       if (!response?.ok()) throw new Error(`${slug}: ${response?.status()}`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState("networkidle");
-      await page.addStyleTag({ content: "header{visibility:hidden!important} .obs-stage{scroll-margin:0!important}" });
+      await page.addStyleTag({ content: "header.sticky{visibility:hidden!important} .obs-stage{scroll-margin:0!important}" });
       const stage = page.locator(".obs-stage").first();
       await stage.evaluate((el) => { el.style.padding = "0"; el.style.borderRadius = "0"; });
       await stage.screenshot({ path: `public/previews/${slug}-${theme}.png`, animations: "disabled" });

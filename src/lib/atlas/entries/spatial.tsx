@@ -1,5 +1,6 @@
 import { SpatialView } from "@/components/harvex/spatial/spatial-view";
-import { buildShape } from "@/components/harvex/spatial/builders";
+import { ParticleMorph } from "@/components/harvex/spatial/particle-morph";
+import { buildShape, type ProceduralShape } from "@/components/harvex/spatial/builders";
 import type { SpatialScene } from "@/components/harvex/spatial/engine";
 import * as React from "react";
 import { PointCloud } from "@/components/harvex/spatial/point-cloud";
@@ -68,6 +69,13 @@ const SIZE = 460;
 const sampleScene: SpatialScene = { layers: [{ kind: "points", positions: buildShape("torus", 1800), tone: 4 }] };
 
 export const spatialEntries: AtlasEntry[] = [
+  {
+    slug: "particle-morph", name: "ParticleMorph", category: "particles", registry: "graphics-spatial-particle-morph", size: SIZE,
+    summary: { tr: "Sabit parçacık kimlikleriyle iki 3B geometri arasında kontrollü dönüşüm.", en: "Controlled morphing between 3D geometries with stable particle identities." },
+    params: [{key:"target",label:"Target",type:"select",options:["torus","helix","knot","terrain"],default:"torus"},{key:"duration",label:"Duration (s)",type:"number",min:0.5,max:8,step:0.5,default:3},{key:"manual",label:"Manual blend",type:"boolean",default:false},{key:"progress",label:"Blend",type:"number",min:0,max:100,default:60}],
+    render: (p,c)=><Box c={c}>{v=><ParticleMorph {...v} to={s(p,"target") as ProceduralShape} duration={n(p,"duration")} progress={b(p,"manual")?n(p,"progress")/100:undefined} count={c.size<300?1800:4800}/>}</Box>,
+    code: (p)=>code("particle-morph","ParticleMorph",'    <ParticleMorph from="sphere" to="'+s(p,"target")+'" duration={'+n(p,"duration")+'} height={360} />'),
+  },
   {
     slug: "spatial-view", name: "SpatialView", category: "spatial", registry: "graphics-spatial-spatial-view", size: SIZE,
     summary: { tr: "Nokta, çizgi ve etiket katmanları için ortak etkileşimli 3B görünüm.", en: "Shared interactive 3D viewport for point, line and label layers." },

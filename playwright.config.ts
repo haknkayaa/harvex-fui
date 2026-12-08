@@ -15,13 +15,13 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: `http://localhost:${PORT}`,
-    channel: "chrome",
+    ...(process.env.CHROME_PATH ? { launchOptions: { executablePath: process.env.CHROME_PATH } } : { channel: "chrome" }),
     viewport: { width: 1440, height: 1000 },
     reducedMotion: "reduce",
     deviceScaleFactor: 1,
   },
   webServer: {
-    command: `npx next dev --turbopack -p ${PORT}`,
+    command: `npx next dev --turbopack -H 127.0.0.1 -p ${PORT}`,
     url: `http://localhost:${PORT}/en/atlas`,
     reuseExistingServer: true,
     timeout: 120_000,

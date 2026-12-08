@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isValidLocale, type Locale } from "@/lib/i18n";
 import { dashboardExamples } from "@/lib/dashboard-examples";
 import { SiteHeader } from "@/components/docs/site-header";
+import { MacbookPreview } from "@/components/docs/macbook-preview";
 import { PageFrame } from "@/components/docs/docs-shell";
 
 export function generateStaticParams() {
@@ -34,13 +35,14 @@ export default async function ExamplesIndexPage({
           </p>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {dashboardExamples.map((d) => (
             <Link
               key={d.slug}
               href={`/${locale}/examples/${d.slug}`}
               className="flex flex-col justify-between gap-5 rounded-2xl border border-site-border p-5 transition-colors hover:bg-site-muted"
             >
+              <div className="rounded-xl bg-site-muted p-3"><MacbookPreview slug={d.slug} title={d.title[locale]}/></div>
               <div className="space-y-1.5">
                 <h2 className="text-lg font-semibold">{d.title[locale]}</h2>
                 <p className="text-sm leading-relaxed text-site-subtle">{d.summary[locale]}</p>

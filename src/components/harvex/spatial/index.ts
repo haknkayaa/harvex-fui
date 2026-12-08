@@ -12,3 +12,4 @@ export {
   type VolumetricSliceProps,
   type ScalarFn,
 } from "./scans";
+export * from "./particle-morph";

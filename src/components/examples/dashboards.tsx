@@ -1,5 +1,6 @@
 "use client";
 
+import { OrbitalObservatory, SensorFusionStation } from "./showcase-next";
 import { ProductDashboard } from "./product-dashboard";
 import { ScientificAnalysis } from "./showcase-scientific";
 import { NetworkOperations } from "./showcase-network";
@@ -13,6 +14,8 @@ export function FleetTelemetryDashboard() { return <ProductDashboard kind="fleet
 
 export function DashboardBySlug({ slug }: { slug: string }) {
   switch (slug) {
+    case "orbital-observatory": return <OrbitalObservatory />;
+    case "sensor-fusion": return <SensorFusionStation />;
     case "ops-center": return <OpsCenterDashboard />;
     case "threat-intel": return <ThreatIntelDashboard />;
     case "fleet-telemetry": return <FleetTelemetryDashboard />;

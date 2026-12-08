@@ -73,3 +73,10 @@ Single-series charts follow the kit accent (`--obs-accent`); multi-series charts
 - `TacticalSweep` — `/tr/docs/components/sweep` / `/r/sweep.json`
 
 Search accepts static layers or abortable async search callbacks. Date Reel supports local ISO values, min/max, date/time modes, segment keyboard input and wheel controls. Menu supports nested actions and checked options. Popups render in a portal with viewport placement and focus restoration. Sweep includes local `TacticalSweep` and async `tacticalSweepPage`.
+
+## Cinematic graphics additions
+
+- `/tr/atlas/particle-morph`, `/en/atlas/particle-morph`: ParticleMorph, blending two particle geometries with optional controlled progress.
+- `/tr/icons`, `/en/icons`: state-driven motion icon explorer and original technical glyph catalog.
+- `/tr/examples/orbital-observatory`, `/tr/examples/sensor-fusion`: interactive simulated technical showcases.
+- Registry: `/r/graphics-spatial-particle-morph.json`, `/r/graphics-icons-motion-icons.json`.

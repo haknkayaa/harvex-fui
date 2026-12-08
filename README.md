@@ -100,3 +100,24 @@ The [Liquid Glass component catalogue](https://liquidglass.onemorethink.dev/tr/d
 | sweep | `TacticalSweep` | `scan`, `shutter`, `fade` |
 
 Menu, dropdown, popover and select surfaces render above preview clipping and reposition at viewport edges. Search supports categorized static results and cancellable asynchronous sources. Date Reel accepts local ISO date/time values, keyboard entry and focused-wheel adjustment, with native form submission. `TacticalSweep` animates a local view; `tacticalSweepPage({ change, work, variant, direction })` provides a page cover, waits for optional work, calls `change` once, and skips animation for reduced motion.
+
+## Cinematic graphics and motion icons
+
+The home page now features a live composition of SVG and Canvas graphics, with playback and geometry controls. The example gallery puts the technical showcases first while retaining the existing product examples.
+
+- `/tr/examples/orbital-observatory`: simulated communication links, selectable ground stations and reactive spectrum.
+- `/tr/examples/sensor-fusion`: particle reconstruction, manual blending, receiver gain and live waveform.
+- `/tr/atlas/particle-morph`: a standalone, configurable morphology component.
+- `/tr/icons` and `/en/icons`: 12 state-driven motion icons and 67 existing technical glyphs, with search, controls and code copying.
+
+```tsx
+import { ParticleMorph } from "@/components/harvex/spatial/particle-morph";
+import { RadarIcon } from "@/components/harvex/icons/motion-icons";
+
+<ParticleMorph from="sphere" to="torus" duration={3} height={360} />;
+<RadarIcon size={32} state="active" speed={1} />;
+```
+
+Motion icons and particle effects follow reduced-motion and the global FX setting. The spatial renderer redraws on demand when idle, rather than keeping a permanent animation loop.
+
+The registry includes `graphics-spatial-particle-morph.json` and `graphics-icons-motion-icons.json`. On Linux or CI, set `CHROME_PATH` to a compatible Chromium executable for browser tests and preview capture.

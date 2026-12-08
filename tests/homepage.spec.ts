@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 for (const theme of ["light", "dark"] as const) {
-  test(`homepage device and everyday controls — ${theme}`, async ({ page }) => {
+  test(`homepage graphics and everyday controls — ${theme}`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem("harvex-color-theme-v1", value), theme);
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[data-device-preview="ops-center"]').first()).toBeVisible();
+    await expect(page.locator('[data-graphics-hero]')).toBeVisible();
     await expect(page).toHaveScreenshot(`home-${theme}.png`);
     await page.locator("#everyday").scrollIntoViewIfNeeded();
     await expect(page.locator("#everyday")).toHaveScreenshot(`everyday-${theme}.png`);
@@ -37,7 +37,7 @@ test("device gallery switches examples and every screenshot loads", async ({ pag
   await page.locator("#examples").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: /Teknik ekranlar/ }).click();
   const gallery = page.locator("#examples");
-  await expect(gallery.locator("[data-device-preview]")).toHaveCount(5);
+  await expect(gallery.locator("[data-device-preview]")).toHaveCount(7);
   for (const image of await gallery.locator("img.device-light").all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
