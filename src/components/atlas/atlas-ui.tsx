@@ -129,8 +129,8 @@ export function AtlasPlayground({ slug, locale, labels }: { slug: string; locale
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid overflow-hidden rounded-2xl border border-site-border lg:grid-cols-[1fr_300px]">
+    <div className="@container space-y-6">
+      <div className="grid overflow-hidden rounded-2xl border border-site-border @min-[800px]:grid-cols-[1fr_300px]">
         <div
           className={cn(
             "relative flex min-h-[520px] items-center justify-center overflow-auto p-6",
@@ -150,7 +150,7 @@ export function AtlasPlayground({ slug, locale, labels }: { slug: string; locale
           </button>
         </div>
 
-        <div className="space-y-5 border-t border-site-border bg-site-surface p-5 lg:border-l lg:border-t-0">
+        <div className="space-y-5 border-t border-site-border bg-site-surface p-5 @min-[800px]:border-l @min-[800px]:border-t-0">
           <Field label={tr ? "Renk" : "Colour"}>
             <div className="flex flex-wrap items-center gap-1.5">
               {[{ id: "theme", label: tr ? "Tema" : "Theme" }, { id: "mono", label: "Mono" }].map((o) => (

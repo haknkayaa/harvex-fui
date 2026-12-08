@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/docs/docs-shell";
 import { CodeBlock } from "@/components/docs/code-block";
@@ -55,6 +56,11 @@ export default async function DocsIntroPage({
           />
           <p className="text-[15px] leading-[1.75] text-site-subtle">{dict.intro.lead}</p>
         </div>
+
+        <Link href={`/${locale}/docs/components`} className="block rounded-2xl border border-site-border p-5 transition-colors hover:bg-site-muted">
+          <h2 className="text-lg font-semibold">{tr ? "Tüm komponentleri keşfet →" : "Explore all components →"}</h2>
+          <p className="mt-2 text-sm text-site-subtle">{tr ? "Arayüz bileşenleri, bilimsel grafikler, 3B görselleştirmeler ve haritalar; canlı önizleme ve kurulum örnekleriyle." : "Interface components, scientific graphics, 3D visualizations and maps, with live previews and installation examples."}</p>
+        </Link>
 
         <div className="grid gap-3 sm:grid-cols-2">
           {SHOWCASE.map(({ slug, wide }) => {

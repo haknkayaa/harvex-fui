@@ -6,6 +6,8 @@ import { dashboardExamples } from "@/lib/dashboard-examples";
 import { LandingConsole } from "@/components/docs/landing-console";
 import { ComponentCardPreview } from "@/components/docs/component-card-preview";
 import { CodeBlock } from "@/components/docs/code-block";
+import { atlasEntries } from "@/lib/atlas";
+import { GraphicsCatalog } from "@/components/docs/graphics-catalog";
 import { GraphicsShowcase } from "@/components/docs/graphics-showcase";
 import { SiteHeader } from "@/components/docs/site-header";
 import { PageFrame } from "@/components/docs/docs-shell";
@@ -23,7 +25,7 @@ export default function HomePage() {
         <div className="max-w-3xl space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-site-border px-3 py-1 text-xs font-medium text-site-subtle">
             <span className="h-1.5 w-1.5 rounded-full bg-site-new" />
-            {componentCatalog.length} bileşen · React 19 · Tailwind CSS v4
+            {componentCatalog.length} arayüz bileşeni · {atlasEntries.length} grafik · React 19 · Tailwind CSS v4
           </span>
           <h1 className="font-display text-5xl leading-[1.05] tracking-[-0.015em] sm:text-6xl lg:text-7xl">
             {dict.hero.title}
@@ -38,7 +40,7 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/tr/docs/components/button"
+              href="/tr/docs/components"
               className="inline-flex h-10 items-center rounded-lg border border-site-border px-4 text-sm font-medium text-site-fg transition-colors hover:bg-site-muted"
             >
               {dict.hero.secondaryCta}
@@ -73,6 +75,12 @@ export default function HomePage() {
         <div className="obs-stage overflow-hidden rounded-2xl p-6 sm:p-10">
           <GraphicsShowcase />
         </div>
+        <div className="my-6 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-site-subtle">Bilimsel diyagramlar, 3B veriler, haritalar ve birleşik enstrümanlar.</p>
+          <Link href="/tr/docs/components" className="text-sm font-medium hover:underline">Tüm komponentleri keşfet →</Link>
+          <Link href="/tr/atlas" className="text-sm font-medium hover:underline">Graphics Atlas →</Link>
+        </div>
+        <GraphicsCatalog locale="tr" featured />
       </section>
 
       {/* Examples */}
@@ -100,9 +108,9 @@ export default function HomePage() {
       {/* Component index */}
       <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="font-display text-[28px] leading-tight">{dict.docs.allComponents}</h2>
-          <Link href="/tr/docs" className="text-sm font-medium text-site-subtle hover:text-site-fg">
-            {dict.docs.exploreDocs} →
+          <h2 className="font-display text-[28px] leading-tight">Arayüz bileşenleri</h2>
+          <Link href="/tr/docs/components" className="text-sm font-medium text-site-subtle hover:text-site-fg">
+            Tüm komponentler →
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
