@@ -20,7 +20,7 @@ export interface TacticalButtonProps
 const variantStyles: Record<NonNullable<TacticalButtonProps["variant"]>, string> = {
   soft: "border border-transparent bg-[var(--obs-accent)]/12 text-[var(--obs-accent)] hover:bg-[var(--obs-accent)]/22",
   primary:
-    "bg-[var(--obs-text)] text-[var(--obs-bg)] border border-[var(--obs-text)] hover:bg-[var(--obs-text-muted)] active:bg-[var(--obs-text-dim)]",
+    "bg-[var(--obs-accent)] text-[var(--obs-bg)] border border-[var(--obs-accent)] hover:brightness-110 active:brightness-95",
   tactical:
     "bg-[var(--obs-surface-elevated)] text-[var(--obs-text)] border border-[var(--obs-ink)]/18 hover:border-[rgb(var(--obs-accent-rgb)/0.75)] hover:bg-[var(--obs-surface-hover)] active:bg-[var(--obs-surface)]",
   outline:
@@ -62,11 +62,12 @@ export const TacticalButton = React.forwardRef<
     return (
       <button
         ref={ref}
+        data-fui-button={variant}
         type={type}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={cn(
-          "group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] obs-press select-none cursor-pointer",
+          "obs-fui-button group relative inline-flex items-center justify-center font-mono uppercase tracking-[0.14em] obs-press select-none cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--obs-bg)]",
           "disabled:pointer-events-none disabled:opacity-40",
           variantStyles[variant],

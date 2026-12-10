@@ -16,13 +16,13 @@ export function generateStaticParams() {
 }
 
 const palette = [
-  { name: "Obsidian Void", token: "--obs-bg", hex: "#060709", role: "Base Canvas" },
-  { name: "Carbon Surface", token: "--obs-surface", hex: "#0B0D11", role: "Panel Chassis" },
-  { name: "Elevated Slate", token: "--obs-surface-elevated", hex: "#101319", role: "Controls / Inputs" },
+  { name: "Obsidian Void", token: "--obs-bg", hex: "#080F17", role: "Base Canvas" },
+  { name: "Carbon Surface", token: "--obs-surface", hex: "#101B25", role: "Panel Chassis" },
+  { name: "Elevated Slate", token: "--obs-surface-elevated", hex: "#172631", role: "Controls / Inputs" },
   { name: "Tungsten White", token: "--obs-text", hex: "#E6E9EE", role: "Primary Type / Vectors" },
-  { name: "Titanium Muted", token: "--obs-text-muted", hex: "#8E98A6", role: "Secondary Copy" },
-  { name: "Graphite Dim", token: "--obs-text-dim", hex: "#545E6C", role: "Micro Indices" },
-  { name: "Tactical Steel", token: "--obs-steel", hex: "#8A9DB0", role: "Primary Instrumentation" },
+  { name: "Titanium Muted", token: "--obs-text-muted", hex: "#A0B0BD", role: "Secondary Copy" },
+  { name: "Graphite Dim", token: "--obs-text-dim", hex: "#8193A2", role: "Micro Indices" },
+  { name: "Ice Cyan", token: "--obs-accent", hex: "#67C6DB", role: "Primary Instrumentation" },
   { name: "Nominal Sage", token: "--obs-nominal", hex: "#6D8C7D", role: "Verified / Nominal" },
   { name: "Matte Amber", token: "--obs-amber", hex: "#B89254", role: "Standby / Warning" },
   { name: "Matte Crimson", token: "--obs-crimson", hex: "#A84A4A", role: "Override / Alert" },

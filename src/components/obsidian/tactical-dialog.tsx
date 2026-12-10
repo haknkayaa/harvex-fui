@@ -70,14 +70,14 @@ export function TacticalDialog({
       <div
         ref={panelRef} tabIndex={-1}
         className={cn(
-          "obs-anim-pop relative z-10 w-full max-w-lg border border-[var(--obs-ink)]/18 bg-[var(--obs-surface)] shadow-2xl",
+          "obs-fui-panel obs-anim-pop relative z-10 w-full max-w-lg border border-[var(--obs-ink)]/18 bg-[var(--obs-surface)] shadow-2xl",
           className
         )}
       >
         <CornerBrackets size="md" color="steel" />
 
         {/* Classification strip */}
-        <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <div className="obs-fui-header flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
           <span className="flex items-center gap-2 text-[var(--obs-accent)]">
             <span className="h-1.5 w-1.5 bg-[var(--obs-accent)] animate-obs-pulse" />
             {classification}

@@ -80,10 +80,10 @@ export function TacticalSwitch({
 
         <span
           className={cn(
-            "relative flex h-6 w-12 items-center border p-0.5 transition-colors duration-150",
+            "obs-fui-switch relative flex h-6 w-12 items-center border p-0.5 transition-colors duration-150",
             "group-focus-visible:ring-1 group-focus-visible:ring-[var(--obs-accent)]",
             isChecked
-              ? "border-[rgb(var(--obs-accent-rgb)/0.75)] bg-[rgb(var(--obs-accent-rgb)/0.16)]"
+              ? "border-[rgb(var(--obs-accent-rgb)/0.75)] bg-[rgb(var(--obs-accent-rgb)/0.25)]"
               : "border-[var(--obs-ink)]/16 bg-[var(--obs-bg)]"
           )}
         >

@@ -44,7 +44,7 @@ export const TacticalInput = React.forwardRef<
 
         <div
           className={cn(
-            "group relative flex items-center border bg-[var(--obs-bg)] transition-colors duration-150",
+            "obs-fui-field group relative flex items-center border bg-[var(--obs-bg)] transition-colors duration-150",
             variant === "filled" && "bg-[var(--obs-surface-elevated)]",
             variant === "underline" && "border-x-0 border-t-0 bg-transparent",
             error
@@ -73,7 +73,7 @@ export const TacticalInput = React.forwardRef<
           />
 
           {prefixTag && (
-            <span className="flex h-10 items-center border-r border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obs-accent)] select-none">
+            <span className="obs-fui-tag flex h-10 items-center border-r border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)] px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obs-accent)] select-none">
               {prefixTag}
             </span>
           )}

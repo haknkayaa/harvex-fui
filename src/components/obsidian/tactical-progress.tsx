@@ -196,7 +196,7 @@ export function TacticalProgress({
             return (
               <span
                 key={i}
-                className={cn("h-3 transition-colors duration-150", isIndeterminate && "obs-anim-blink")}
+                className={cn("obs-fui-segments h-3 transition-colors duration-150", isIndeterminate && "obs-anim-blink")}
                 style={{
                   backgroundColor: on ? color : "rgb(var(--obs-ink-rgb) / 0.05)",
                   opacity: head ? 0.7 : 1,
@@ -335,7 +335,7 @@ export function TacticalProgress({
             </div>
           ) : (
             <div className="absolute inset-y-0 left-0 transition-[width] duration-200" style={{ width: `${pct}%` }}>
-              <div className="h-full w-full" style={{ background: `linear-gradient(90deg, rgb(var(--obs-accent-rgb, 138 157 176) / 0.15), ${color})` }} />
+              <div className="obs-fui-progress-fill h-full w-full" style={{ backgroundColor: color }} />
               <div className="absolute inset-y-0 right-0 w-px bg-[var(--obs-text)]" />
             </div>
           )

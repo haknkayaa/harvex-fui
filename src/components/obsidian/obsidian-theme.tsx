@@ -3,6 +3,7 @@
 import * as React from "react";
 
 export type AccentPresetId =
+  | "cyan"
   | "steel"
   | "crimson"
   | "cobalt"
@@ -18,6 +19,7 @@ export interface AccentPreset {
 }
 
 export const ACCENT_PRESETS: AccentPreset[] = [
+  { id: "cyan", hex: "#67C6DB", label: { tr: "Buz mavisi", en: "Ice Cyan" }, code: "CYN" },
   {
     id: "steel",
     hex: "#8A9DB0",
@@ -78,7 +80,8 @@ export function applyAccentToDocument(hex: string) {
   const root = document.documentElement;
   if (root.dataset.theme === "light") {
     const channels = hexToRgbString(hex).split(" ").map(Number);
-    hex = "#" + channels.map((v, i) => Math.round(v * 0.65 + [24, 36, 52][i] * 0.35).toString(16).padStart(2, "0")).join("");
+    const ratio = hex.toUpperCase() === "#67C6DB" ? 0.50 : 0.65;
+    hex = "#" + channels.map((v, i) => Math.round(v * ratio + [24, 36, 52][i] * (1 - ratio)).toString(16).padStart(2, "0")).join("");
   }
   const rgb = hexToRgbString(hex);
   root.style.setProperty("--obs-accent", hex);
@@ -108,7 +111,7 @@ export function ObsidianThemeProvider({
   children: React.ReactNode;
 }) {
   const [themeReady, setThemeReady] = React.useState(false);
-  const [accentHex, setAccentHex] = React.useState<string>("#8A9DB0");
+  const [accentHex, setAccentHex] = React.useState<string>("#67C6DB");
   const [colorTheme, setColorThemeState] = React.useState<ColorTheme>("system");
   React.useEffect(() => {
     let preference: ColorTheme = "system";
@@ -137,7 +140,7 @@ export function ObsidianThemeProvider({
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* Keep in-memory preference. */ }
   }, []);
 
-  const [preset, setPresetState] = React.useState<AccentPresetId>("steel");
+  const [preset, setPresetState] = React.useState<AccentPresetId>("cyan");
   const [motionEnabled, setMotionState] = React.useState<boolean>(true);
 
   React.useEffect(() => {
@@ -239,8 +242,8 @@ export function useObsidianTheme() {
     return {
       colorTheme: "system" as ColorTheme,
       setColorTheme: (_theme: ColorTheme) => {},
-      preset: "steel" as AccentPresetId,
-      accentHex: "#8A9DB0",
+      preset: "cyan" as AccentPresetId,
+      accentHex: "#67C6DB",
       motionEnabled: true,
       setPreset: () => {},
       setCustomHex: () => {},

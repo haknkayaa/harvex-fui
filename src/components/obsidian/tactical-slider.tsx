@@ -52,9 +52,9 @@ export function TacticalSlider({
 
       <div className="relative flex h-7 items-center">
         {/* Track Base */}
-        <div className="relative h-1.5 w-full border border-[var(--obs-ink)]/14 bg-[var(--obs-bg)]">
+        <div className="obs-fui-slider-track relative h-2.5 w-full border border-[var(--obs-ink)]/14 bg-[var(--obs-bg)]">
           <div
-            className="obs-anim-grow-x h-full bg-[var(--obs-accent)] transition-[width] duration-75"
+            className="obs-fui-segments obs-anim-grow-x h-full bg-[var(--obs-accent)] transition-[width] duration-75"
             style={{ width: `${pct}%` }}
           />
         </div>

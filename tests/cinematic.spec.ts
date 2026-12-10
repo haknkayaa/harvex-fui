@@ -77,3 +77,28 @@ test("mobile icon catalog supports category filters and Turkish queries", async 
   await expect(page.getByRole("navigation", { name: "Mobil gezinme" }).getByRole("link", { name: "İkonlar" })).toHaveAttribute("aria-current", "page");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("cinematic surfaces follow the accent and retain static geometry when paused", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, reducedMotion: "no-preference", colorScheme: "dark" });
+  try {
+    const page = await ctx.newPage();
+    await page.goto("/");
+    const hero = page.locator("[data-graphics-hero]");
+    await expect(hero.locator(".obs-fui-instrument")).toBeVisible();
+    const node = hero.locator(".obs-fui-particle").first();
+    await expect(node).toHaveCSS("animation-name", "obs-fui-particle-travel");
+    await hero.getByRole("button", { name: "Pause", exact: true }).click();
+    await expect(node).toHaveCSS("animation-play-state", "paused");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(node).toHaveCSS("animation-name", "none");
+    await page.goto("/en/docs/components/button");
+    const button = page.locator('main [data-fui-button="primary"]').first();
+    await expect(button).toBeVisible();
+    const color = await button.evaluate(el => getComputedStyle(el).backgroundColor);
+    await page.locator("html").evaluate(el => {
+      el.style.setProperty("--obs-accent", "#C2954E");
+      el.style.setProperty("--obs-accent-rgb", "194 149 78");
+    });
+    await expect.poll(() => button.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(color);
+  } finally { await ctx.close(); }
+});

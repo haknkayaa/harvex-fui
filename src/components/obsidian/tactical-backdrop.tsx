@@ -5,15 +5,19 @@ export interface TacticalBackdropProps {
   /** Subtle geometric density */
   density?: "minimal" | "schematic";
   className?: string;
+  /** Pause ambient geometry without removing its static composition. */
+  animate?: boolean;
 }
 
 export function TacticalBackdrop({
   density = "schematic",
   className,
+  animate = true,
 }: TacticalBackdropProps) {
   return (
     <div
       aria-hidden="true"
+      data-fui-paused={!animate}
       className={cn(
         "obs-anim-fade pointer-events-none absolute inset-0 overflow-hidden select-none",
         className
@@ -66,6 +70,15 @@ export function TacticalBackdrop({
           className="animate-obs-dash-flow"
         />
 
+        {/* Sparse filled topology fragments and moving sample nodes. */}
+        {density === "schematic" && <g>
+          <path d="M780 92h160l30 30H810Z" fill="var(--obs-accent)" opacity=".10"/>
+          <path d="M1020 416h180v18h-160Z" fill="var(--obs-amber)" opacity=".16"/>
+          <g fill="var(--obs-accent)" opacity=".42">
+            {Array.from({length: 14}, (_, i) => <rect key={i} x={780 + i * 24} y={452 + (i % 3) * 6} width={i % 4 === 0 ? 6 : 2} height={i % 4 === 0 ? 6 : 2} className="obs-fui-particle" style={{animationDelay: `${-i * .47}s`}}/>)}
+          </g>
+          <path d="M820 396h-45l-22 22H650" fill="none" stroke="var(--obs-accent)" opacity=".28" strokeDasharray="2 6" className="animate-obs-dash-flow"/>
+        </g>}
         {/* Large rotating geometric octagon & calibration rings (right flank) */}
         {density === "schematic" && (
           <g transform="translate(990, 265)">

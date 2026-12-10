@@ -49,7 +49,7 @@ export function TacticalTabs({
       <div
         role="tablist"
         className={cn(
-          "inline-flex items-center",
+          "obs-fui-tabs inline-flex items-center",
           variant === "segmented" &&
             "border border-[var(--obs-ink)]/12 bg-[var(--obs-bg)] p-1 gap-1",
           variant === "pill" && "gap-1 rounded-full border border-[var(--obs-ink)]/12 bg-[var(--obs-surface-elevated)] p-1",
@@ -78,7 +78,7 @@ export function TacticalTabs({
               }}
               onClick={() => setActive(item.id)}
               className={cn(
-                "obs-press relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
+                "obs-fui-tab obs-press relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] cursor-pointer select-none",
                 "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--obs-accent)]",
                 variant === "pill" && "h-8 rounded-full px-4 transition-colors",
                 variant === "pill" && (isActive ? "bg-[var(--obs-text)] text-[var(--obs-bg)]" : "text-[var(--obs-text-muted)] hover:text-[var(--obs-text)]"),
@@ -124,7 +124,7 @@ export function TacticalTabs({
           aria-labelledby={`${uid}-${activeId}`}
           role="tabpanel"
           className={cn(
-            "obs-anim-rise mt-3 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4 text-sm text-[var(--obs-text)]",
+            "obs-fui-panel relative obs-anim-rise mt-3 border border-[var(--obs-ink)]/10 bg-[var(--obs-surface)] p-4 text-sm text-[var(--obs-text)]",
             contentClassName
           )}
         >

@@ -1,6 +1,6 @@
 # HARVEX FUI
 
-Cinematic Batman / Tactical Steel Sci-Fi UI Kit for **React 19** and **Tailwind CSS v4**.
+Cinematic Functional Futuristic UI Kit for **React 19** and **Tailwind CSS v4**.
 
 Matte obsidian surfaces, hairline 1px architectural framing, 45° chamfer geometry, user-selectable matte tactical accent colors (Steel, Crimson, Cobalt, Emerald, Amber, Custom Hex), geometric SVG motion primitives, and zero neon or arcade game UI clichés.
 
@@ -22,7 +22,7 @@ Matte obsidian surfaces, hairline 1px architectural framing, 45° chamfer geomet
   - `composition/`: `Surface` modes (transparent, frameless, instrument, panel, overlay, dense) and `GraphicStack` annotations.
 - **Graphics Atlas (`/tr/atlas`, `/en/atlas`):** a contact sheet of every graphic plus per-entry playgrounds (colour, mono, stroke scale, size, motion, parameters, code and registry install).
 - **Showcases (`/[locale]/examples/*`):** Scientific Analysis, Network Operations, Embedded Diagnostics, Spatial Exploration, Engineering Console.
-- **User-Selectable Matte Accents & Motion Toggle:** Live theme switcher (`Steel`, `Crimson`, `Cobalt`, `Emerald`, `Amber`, or custom hex) powered by `--obs-accent` / `--obs-accent-rgb` CSS tokens plus `FX: ON/OFF` motion control.
+- **User-Selectable Matte Accents & Motion Toggle:** Live theme switcher (`Ice Cyan`, `Steel`, `Crimson`, `Cobalt`, `Emerald`, `Amber`, or custom hex) powered by `--obs-accent` / `--obs-accent-rgb` CSS tokens plus `FX: ON/OFF` motion control.
 - **Bilingual Documentation (`/tr/docs` & `/en/docs`):** Interactive live previews, copyable code tabs, prop tables, dashboard examples, and `⌘K` search.
 - **Shadcn Registry & AI Ready:** Static registry JSONs in `public/r/` and `/llms.txt`.
 
@@ -51,6 +51,10 @@ npm run geo:data             # regenerate geo datasets
 - Land, coastlines and borders: [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain), via the `world-atlas` TopoJSON package (ISC).
 - Elevation grid (1°): derived from [Mapzen Terrarium terrain tiles](https://registry.opendata.aws/terrain-tiles/) on AWS Open Data (sources include ETOPO1 and SRTM; see the tiles' attribution notes).
 - All other sample data is synthetic and deterministic.
+
+## Cinematic surfaces
+
+Technical panels, active tabs, segmented fills, field focus states and ambient backdrop geometry share the same accent tokens. Import the updated theme stylesheet from `src/app/globals.css` when installing the components. The backdrop's `animate={false}` prop pauses its ambient layers; all effects respect the global motion preference and reduced-motion settings. Icon geometry is unchanged.
 
 ## Colour themes
 

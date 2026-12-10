@@ -75,5 +75,5 @@ export function useFloatingSurface({ open: controlled, defaultOpen = false, onOp
 
 export function FloatingSurface({ children, className, variant = "panel", ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement>; variant?: SurfaceVariant }) {
   if (typeof document === "undefined") return null;
-  return createPortal(<div {...props} data-surface-variant={variant} className={cn("obs-floating obs-stage obs-anim-drop fixed z-[80] max-h-[min(460px,calc(100dvh-24px))] max-w-[calc(100vw-24px)] overflow-auto text-sm", className)}>{children}</div>, document.body);
+  return createPortal(<div {...props} data-surface-variant={variant} className={cn("obs-fui-panel obs-floating obs-stage obs-anim-drop fixed z-[80] max-h-[min(460px,calc(100dvh-24px))] max-w-[calc(100vw-24px)] overflow-auto text-sm", className)}>{children}</div>, document.body);
 }

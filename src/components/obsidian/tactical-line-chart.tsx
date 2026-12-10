@@ -120,8 +120,8 @@ export function TacticalLineChart({
             <defs>
               {series.map((s, i) => (
                 <linearGradient key={s.id} id={`${gradId}-${i}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={colors[i]} stopOpacity={series.length > 1 ? 0.14 : 0.22} />
-                  <stop offset="100%" stopColor={colors[i]} stopOpacity={0} />
+                  <stop offset="0%" stopColor={colors[i]} stopOpacity={series.length > 1 ? 0.24 : 0.34} />
+                  <stop offset="100%" stopColor={colors[i]} stopOpacity={0.035} />
                 </linearGradient>
               ))}
             </defs>

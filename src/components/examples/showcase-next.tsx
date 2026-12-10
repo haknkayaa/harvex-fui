@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { TacticalBackdrop } from "@/components/obsidian/tactical-backdrop";
 import { GeographicGlobe, type GlobeMarkerSpec } from "@/components/harvex/geo/globes";
 import { Graphic } from "@/components/harvex/core/graphic";
 import { ScanSweep, Spin } from "@/components/harvex/core/motion";
@@ -34,18 +35,19 @@ function useFrameClock(run: boolean) {
   }, [run, reduced]);
   return tick;
 }
-const control = "border border-current/20 px-3 py-2 text-xs uppercase tracking-widest transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2";
+const control = "obs-fui-field border border-current/20 px-3 py-2 text-xs uppercase tracking-widest transition-colors hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2";
 const faint = "text-[var(--obs-text-muted)]";
 function Metric({ label, value, unit }: { label: string; value: string; unit?: string }) {
-  return <div className="min-w-0"><div className="text-[9px] tracking-[.17em] text-[var(--obs-text-muted)]">{label}</div><div className="mt-1 text-2xl font-light tabular-nums tracking-tight">{value}<span className="ml-1 text-[10px] text-[var(--obs-text-muted)]">{unit}</span></div></div>;
+  return <div className="obs-fui-metric min-w-0"><div className="text-[9px] tracking-[.17em] text-[var(--obs-text-muted)]">{label}</div><div className="mt-1 text-2xl font-light tabular-nums tracking-tight">{value}<span className="ml-1 text-[10px] text-[var(--obs-text-muted)]">{unit}</span></div></div>;
 }
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.18em] text-[var(--obs-text-muted)]"><span className="h-px w-5 bg-current"/>{children}</div>;
+  return <div className="obs-fui-section mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[.18em] text-[var(--obs-text-muted)]"><span className="h-px w-5 bg-current"/>{children}</div>;
 }
 
 /** An original composition: particle geometry and independently layered vector elements. */
 export function SignatureInstrument({ shape = "torus", gain = 76, running = true, height = 390, progress }: { shape?: ProceduralShape; gain?: number; running?: boolean; height?: number; progress?: number }) {
-  return <div className="relative mx-auto w-full max-w-[570px] overflow-hidden" style={{ height }}>
+  return <div className="obs-fui-instrument relative mx-auto w-full max-w-[570px] overflow-hidden" style={{ height }}>
+    <TacticalBackdrop animate={running} density="schematic" className="opacity-60"/>
     <div className="absolute inset-0 flex items-center justify-center">
       <ParticleMorph from="sphere" to={shape} count={3800} progress={progress} height={Math.round(height * .78)} autoRotate={.22} animate={running} interactive={false} description="Particle geometry morphing between a sphere and the selected shape"/>
     </div>
@@ -55,8 +57,10 @@ export function SignatureInstrument({ shape = "torus", gain = 76, running = true
           <RadialTicks r={185} start={0} end={360} count={96} length={3} tone="ink-3"/>
           <Arc r={174} start={18} end={135} tone="ink-2" weight="fine"/>
           <Arc r={174} start={198} end={315} tone="ink-2" weight="fine"/>
-          <SegmentedArc r={165} start={-112} end={-21} segments={15} thickness={3} value={gain} tone="accent"/>
-          <DataArc r={165} start={110} end={200} value={gain} thickness={3} tone="accent"/>
+          <SegmentedArc r={165} start={-112} end={-21} segments={15} thickness={10} value={gain} tone="accent" partial/>
+          <SegmentedArc r={165} start={28} end={77} segments={7} thickness={7} value={100 - gain} tone="warn" partial/>
+          <Arc r={181} start={-110} end={-24} tone="accent" opacity={0.5} weight="fine"/>
+          <DataArc r={165} start={110} end={200} value={gain} thickness={7} tone="accent"/>
           <Spin period={24}><Arc r={153} start={34} end={102} tone="accent-2"/><Arc r={153} start={214} end={282} tone="ink-3"/></Spin>
           <ScanSweep r0={140} r1={182} period={9} trail={30}/>
           <path d="M34 200h20m292 0h20M200 34v15m0 302v15" stroke="currentColor" opacity=".45"/>
@@ -77,7 +81,7 @@ export function OrbitalObservatory() {
   const quality = Math.max(0, Math.min(100, gain + (site.rate - 70) * .7 + 2 * Math.sin(tick / 5)));
   const markers: GlobeMarkerSpec[] = sites.map((s, i) => ({ ...s, label: s.label, pulse: running && i === selected, tone: i === selected ? "accent" : "ink-2" }));
   const db = spectralData(gain, tick, selected);
-  return <div data-showcase="orbital-observatory" className="relative overflow-hidden p-3 font-mono text-[var(--obs-text)] md:p-6">
+  return <div data-showcase="orbital-observatory" className="obs-fui-panel relative overflow-hidden p-3 font-mono text-[var(--obs-text)] md:p-6">
     <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--obs-ink)]/15 pb-4">
       <div><div className="flex items-center gap-2 text-[10px] tracking-[.2em] text-[var(--obs-accent)]"><SatelliteIcon state={running ? "active" : "idle"} size={20}/> HARVEX / TELEMETRY LAB · SIMULATED</div><h2 className="mt-2 text-2xl font-light tracking-tight sm:text-4xl">Orbital link observatory</h2></div>
       <button className={control} onClick={() => setRunning(v=>!v)} aria-pressed={running}>{running ? "Pause playback" : "Resume playback"}</button>
@@ -116,7 +120,7 @@ export function SensorFusionStation() {
   const [progress,setProgress] = React.useState(60);
   const tick=useFrameClock(running);
   const traces = React.useMemo(()=>[{label:"A / RAW",values:Array.from({length:160},(_,i)=> Math.sin(i*.16+tick*.08)*gain/45),voltsPerDiv:1},{label:"B / REF",values:Array.from({length:160},(_,i)=>Math.cos(i*.13+tick*.06)*.55),voltsPerDiv:1,offset:-2,tone:"ink-2" as const}], [gain,tick]);
-  return <div data-showcase="sensor-fusion" className="overflow-hidden p-3 font-mono text-[var(--obs-text)] md:p-6">
+  return <div data-showcase="sensor-fusion" className="obs-fui-panel relative overflow-hidden p-3 font-mono text-[var(--obs-text)] md:p-6">
     <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--obs-ink)]/15 pb-4">
       <div><div className="flex items-center gap-2 text-[10px] tracking-[.18em] text-[var(--obs-accent)]"><RadarIcon size={20} state={running?"active":"idle"}/> HARVEX / SENSOR LAB · SIMULATED</div><h2 className="mt-2 text-2xl font-light sm:text-4xl">Spatial signal synthesis</h2></div>
       <button className={control} aria-pressed={running} onClick={()=>setRunning(v=>!v)}>{running?"Pause playback":"Resume playback"}</button>

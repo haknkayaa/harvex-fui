@@ -33,8 +33,9 @@ export function TacticalCard({
 }: TacticalCardProps) {
   return (
     <div
+      data-fui-panel={variant}
       className={cn(
-        "group relative border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] transition-colors duration-200 hover:border-[var(--obs-ink)]/20",
+        "obs-fui-panel group relative border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] transition-colors duration-200 hover:border-[var(--obs-ink)]/20",
         // Chamfered cards already use clip-path for their corners, so they fade instead.
         chamfer ? "obs-anim-fade" : "obs-anim-frame",
         variant === "elevated" && "bg-[var(--obs-surface-elevated)] shadow-[0_12px_32px_-20px_rgb(0_0_0/0.4)]",
@@ -64,7 +65,7 @@ export function TacticalCard({
       )}
 
       {(classification || code) && (
-        <div className="obs-anim-scan flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)]/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <div className="obs-fui-header obs-anim-scan flex items-center justify-between border-b border-[var(--obs-ink)]/10 bg-[var(--obs-surface-elevated)]/80 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
           <span className="flex items-center gap-2 text-[var(--obs-text-muted)]">
             <span className="h-1.5 w-1.5 bg-[var(--obs-accent)]" />
             {classification}
@@ -73,7 +74,7 @@ export function TacticalCard({
         </div>
       )}
 
-      <div className="p-5">{children}</div>
+      <div className="relative p-5">{children}</div>
     </div>
   );
 }

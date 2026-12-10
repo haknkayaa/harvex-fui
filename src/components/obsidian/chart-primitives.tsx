@@ -137,12 +137,12 @@ export function ChartFrame({
   return (
     <div
       className={cn(
-        "obs-anim-frame w-full min-w-0 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4 space-y-3",
+        "obs-fui-panel relative obs-anim-frame w-full min-w-0 border border-[var(--obs-ink)]/12 bg-[var(--obs-surface)] p-4 space-y-3",
         className
       )}
     >
       {(title || code) && (
-        <div className="flex items-center justify-between border-b border-[var(--obs-ink)]/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+        <div className="obs-fui-chart-header flex items-center justify-between border-b border-[var(--obs-ink)]/10 pb-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
           <span className="text-[var(--obs-text-muted)]">{title}</span>
           {code && <span className="obs-tabular text-[var(--obs-text-dim)]">{code}</span>}
         </div>
